@@ -1,0 +1,1336 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "id": "JP_S001_29",
+      "audio": "audio/JP_S001_29.wav",
+      "reference_text": "着る の が 嫌 だ",
+      "target": {
+        "text": "着る",
+        "start": 0.07,
+        "end": 0.46
+      },
+      "speaker": "JP_S001",
+      "context_id": 14,
+      "utterance_onset": 0.07,
+      "surface_kana": "きる",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 22880,
+        "duration_seconds": 1.43,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 68640,
+          "duration_seconds": 1.43
+        },
+        "original_encoded_sha256": "be086c9405f2cac1cc5d01063fec99b8f1b023e11eb3eb10050bba17ec64e60d",
+        "sha256": "f734f8f92ed16451df0d53e5d52be271feb33995e774f97b355ad575f94bbee8"
+      }
+    },
+    {
+      "id": "JP_S001_30",
+      "audio": "audio/JP_S001_30.wav",
+      "reference_text": "切る の が 嫌 だ",
+      "target": {
+        "text": "切る",
+        "start": 0.17,
+        "end": 0.5
+      },
+      "speaker": "JP_S001",
+      "context_id": 14,
+      "utterance_onset": 0.17,
+      "surface_kana": "きる",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 25440,
+        "duration_seconds": 1.59,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 76320,
+          "duration_seconds": 1.59
+        },
+        "original_encoded_sha256": "d9a862d93ffbdda146a91115d732aba618f5914663d6c15ea4d0d8e43f6acd15",
+        "sha256": "afb2da56c7157c23ef5c90341be306891cbf821254690a1d99773ce3c5e9e7ea"
+      }
+    },
+    {
+      "id": "JP_S001_81",
+      "audio": "audio/JP_S001_81.wav",
+      "reference_text": "時間 を かけて 着て 怒られた",
+      "target": {
+        "text": "着て",
+        "start": 1.09,
+        "end": 1.36
+      },
+      "speaker": "JP_S001",
+      "context_id": 40,
+      "utterance_onset": null,
+      "surface_kana": "きて",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35520,
+        "duration_seconds": 2.22,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 106560,
+          "duration_seconds": 2.22
+        },
+        "original_encoded_sha256": "d07829424f26e4aece4ee29c3e9c2f58d424fc024bb3f96d05d13de1e4bc5b8b",
+        "sha256": "e3b4a8b08bc3d94a3deb6bc41d77378eef39a8bc4d4f9b8093d2a76a13894623"
+      }
+    },
+    {
+      "id": "JP_S001_82",
+      "audio": "audio/JP_S001_82.wav",
+      "reference_text": "時間 を かけて 来て 怒られた",
+      "target": {
+        "text": "来て",
+        "start": 1.1335510839067977,
+        "end": 1.352067774800988
+      },
+      "speaker": "JP_S001",
+      "context_id": 40,
+      "utterance_onset": null,
+      "surface_kana": "きて",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35040,
+        "duration_seconds": 2.19,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 105120,
+          "duration_seconds": 2.19
+        },
+        "original_encoded_sha256": "52639e31336c600866cc0c388318899bf8f82337bb6eb3702ba630b7a06f4c85",
+        "sha256": "a64ee8d7e566bedef2a8719aa484bf8d1b8bdf1f338ebf9fa406426fb73b06ad"
+      }
+    },
+    {
+      "id": "JP_S002_25",
+      "audio": "audio/JP_S002_25.wav",
+      "reference_text": "違憲 と 聞きました",
+      "target": {
+        "text": "違憲",
+        "start": 0.19,
+        "end": 0.57
+      },
+      "speaker": "JP_S002",
+      "context_id": 12,
+      "utterance_onset": 0.19,
+      "surface_kana": "いけん",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 25920,
+        "duration_seconds": 1.62,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 77760,
+          "duration_seconds": 1.62
+        },
+        "original_encoded_sha256": "282ef1325d7d9fda897ff97f1b1c76fc622da5714bca62b55e2a34daeb20f79a",
+        "sha256": "402705a9b63fdb8d41711c66c61fdf2a7f09f57d5da9928e1b9a4730d0ab9040"
+      }
+    },
+    {
+      "id": "JP_S002_26",
+      "audio": "audio/JP_S002_26.wav",
+      "reference_text": "意見 と 聞きました",
+      "target": {
+        "text": "意見",
+        "start": 0.18,
+        "end": 0.55
+      },
+      "speaker": "JP_S002",
+      "context_id": 12,
+      "utterance_onset": 0.18,
+      "surface_kana": "いけん",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 27040,
+        "duration_seconds": 1.69,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 81120,
+          "duration_seconds": 1.69
+        },
+        "original_encoded_sha256": "633620b8fb956c6cdeb07222dc8a58dc63d7d76592daf237cbfb4adf6a47ef9e",
+        "sha256": "080c3665ef25532a37e0677d28a2d5ba61830f178d4515c1b241a77e0638be8d"
+      }
+    },
+    {
+      "id": "JP_S002_79",
+      "audio": "audio/JP_S002_79.wav",
+      "reference_text": "そこで 買って ほしい です",
+      "target": {
+        "text": "買って",
+        "start": 0.56,
+        "end": 0.97
+      },
+      "speaker": "JP_S002",
+      "context_id": 39,
+      "utterance_onset": null,
+      "surface_kana": "かって",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 31520,
+        "duration_seconds": 1.97,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 94560,
+          "duration_seconds": 1.97
+        },
+        "original_encoded_sha256": "ce022915be0595a992594d2cbb348301c8fb4b368ac75d30da9cba55422e572f",
+        "sha256": "a89fa2f57e397c2380c35d2ba90bbb96423c492c828d3db6aa4ac2e8bee3278f"
+      }
+    },
+    {
+      "id": "JP_S002_80",
+      "audio": "audio/JP_S002_80.wav",
+      "reference_text": "そこで 勝って ほしい です",
+      "target": {
+        "text": "勝って",
+        "start": 0.51,
+        "end": 0.93
+      },
+      "speaker": "JP_S002",
+      "context_id": 39,
+      "utterance_onset": null,
+      "surface_kana": "かって",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 28000,
+        "duration_seconds": 1.75,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 84000,
+          "duration_seconds": 1.75
+        },
+        "original_encoded_sha256": "ba6274d13512c85513540f5542d9a7960d1a3526f34d3554ab86396414296ced",
+        "sha256": "8fbe4657e52a98e76064587d1e4ef18813cfa098ecfe87ee9ff756d44b2882de"
+      }
+    },
+    {
+      "id": "JP_S003_43",
+      "audio": "audio/JP_S003_43.wav",
+      "reference_text": "厚い ベーコン です ね",
+      "target": {
+        "text": "厚い",
+        "start": 0.18,
+        "end": 0.56
+      },
+      "speaker": "JP_S003",
+      "context_id": 21,
+      "utterance_onset": 0.18,
+      "surface_kana": "あつい",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 26080,
+        "duration_seconds": 1.63,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 78240,
+          "duration_seconds": 1.63
+        },
+        "original_encoded_sha256": "1943c6459d9a1499d1ae27a7dfebf2524f3808cbdb818861d05feea2707fcd0d",
+        "sha256": "98327cd2841afe24bf57e7db32875b77ece49f34bad1902ba0287f2fa0990496"
+      }
+    },
+    {
+      "id": "JP_S003_44",
+      "audio": "audio/JP_S003_44.wav",
+      "reference_text": "熱い ベーコン です ね",
+      "target": {
+        "text": "熱い",
+        "start": 0.16,
+        "end": 0.56
+      },
+      "speaker": "JP_S003",
+      "context_id": 21,
+      "utterance_onset": 0.16,
+      "surface_kana": "あつい",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 25760,
+        "duration_seconds": 1.61,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 77280,
+          "duration_seconds": 1.61
+        },
+        "original_encoded_sha256": "b714ac83b2731f7b2cdb33fb0a3311c63645570565b7904229c70b025cd69e9e",
+        "sha256": "070654815da4acab616b6bcfe8e28b50c7ca5ac78ed8f782f1a8ee05b04e64e1"
+      }
+    },
+    {
+      "id": "JP_S003_57",
+      "audio": "audio/JP_S003_57.wav",
+      "reference_text": "近所 の 石 を 探して います",
+      "target": {
+        "text": "石",
+        "start": 1.06,
+        "end": 1.32
+      },
+      "speaker": "JP_S003",
+      "context_id": 28,
+      "utterance_onset": null,
+      "surface_kana": "いし",
+      "accent_label": 2,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 36960,
+        "duration_seconds": 2.31,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 110880,
+          "duration_seconds": 2.31
+        },
+        "original_encoded_sha256": "96e70217cd766308777717085907fb83282e442c3cab02c940dad39da50724e6",
+        "sha256": "11aaf3326fe0251fbd3fbbfe3405f0a020884f746e8a2907e1fb09657cb0cdb8"
+      }
+    },
+    {
+      "id": "JP_S003_58",
+      "audio": "audio/JP_S003_58.wav",
+      "reference_text": "近所 の 医師 を 探して います",
+      "target": {
+        "text": "医師",
+        "start": 0.57,
+        "end": 0.86
+      },
+      "speaker": "JP_S003",
+      "context_id": 28,
+      "utterance_onset": null,
+      "surface_kana": "いし",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 28320,
+        "duration_seconds": 1.77,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 84960,
+          "duration_seconds": 1.77
+        },
+        "original_encoded_sha256": "84738be29a01170b7836c668f8fe01cce9eee42aab40276262b84aa2af43d801",
+        "sha256": "c12aa2d965f5ae0202bcd868164c49c3e0f1d21ab5ec07fc1332cb57c90e4e31"
+      }
+    },
+    {
+      "id": "JP_S004_51",
+      "audio": "audio/JP_S004_51.wav",
+      "reference_text": "端 を 触って ください",
+      "target": {
+        "text": "端",
+        "start": 0.1717498872897722,
+        "end": 0.4053120998496423
+      },
+      "speaker": "JP_S004",
+      "context_id": 25,
+      "utterance_onset": 0.1717498872897722,
+      "surface_kana": "はし",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 27040,
+        "duration_seconds": 1.69,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 81120,
+          "duration_seconds": 1.69
+        },
+        "original_encoded_sha256": "04f1b30e7c425028f24771f5571d7d155ea39e3c980c14040bdd382339124520",
+        "sha256": "82a5971bba88454ee55ce1b50404006af6c5d18819b6e485439fbefaa4f36f6b"
+      }
+    },
+    {
+      "id": "JP_S004_52",
+      "audio": "audio/JP_S004_52.wav",
+      "reference_text": "箸 を 触って ください",
+      "target": {
+        "text": "箸",
+        "start": 0.1794770390674565,
+        "end": 0.42861617112898465
+      },
+      "speaker": "JP_S004",
+      "context_id": 25,
+      "utterance_onset": 0.1794770390674565,
+      "surface_kana": "はし",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 27360,
+        "duration_seconds": 1.71,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 82080,
+          "duration_seconds": 1.71
+        },
+        "original_encoded_sha256": "12936474f7defe865e2ee2541fe9b0ccf386c8f2a2ab65fd47736442fe83f27c",
+        "sha256": "8ea527c1419a091f625bb7b174e59b1c424d9b6686e947d330f062b4b29519aa"
+      }
+    },
+    {
+      "id": "JP_S004_65",
+      "audio": "audio/JP_S004_65.wav",
+      "reference_text": "最近 両 唇 を 痛めて いる",
+      "target": {
+        "text": "両唇",
+        "start": 0.6706984954927528,
+        "end": 1.061728295147418
+      },
+      "speaker": "JP_S004",
+      "context_id": 32,
+      "utterance_onset": null,
+      "surface_kana": "りょうしん",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 32960,
+        "duration_seconds": 2.06,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 98880,
+          "duration_seconds": 2.06
+        },
+        "original_encoded_sha256": "3f617b19972cf9730c20322d47e76cb5d1a444a07a7a17ed48599b39697bd1b7",
+        "sha256": "cf830e6c936dc135010842a1c8387c895ba7c518424bfdf36087d4d8f4b613d5"
+      }
+    },
+    {
+      "id": "JP_S004_66",
+      "audio": "audio/JP_S004_66.wav",
+      "reference_text": "最近 良心 を 痛めて いる",
+      "target": {
+        "text": "良心",
+        "start": 0.6665756768202912,
+        "end": 1.0412629267604052
+      },
+      "speaker": "JP_S004",
+      "context_id": 32,
+      "utterance_onset": null,
+      "surface_kana": "りょうしん",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 32640,
+        "duration_seconds": 2.04,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 97920,
+          "duration_seconds": 2.04
+        },
+        "original_encoded_sha256": "0c268a1ef6e4cac95919d42e93be51079405e389d9d15d44f702cd789db6e70a",
+        "sha256": "7680ae34aa6476ebc3fa8ee44c981467a8b4d5c5c9634554eaf826f2f224d684"
+      }
+    },
+    {
+      "id": "JP_S005_35",
+      "audio": "audio/JP_S005_35.wav",
+      "reference_text": "着て ください",
+      "target": {
+        "text": "着て",
+        "start": 0.04,
+        "end": 0.28
+      },
+      "speaker": "JP_S005",
+      "context_id": 17,
+      "utterance_onset": 0.04,
+      "surface_kana": "きて",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 15840,
+        "duration_seconds": 0.99,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 47520,
+          "duration_seconds": 0.99
+        },
+        "original_encoded_sha256": "37f968322d8da8231b07322889de6b6d8d09d3e3f6dfdb28072d0c5e5747156d",
+        "sha256": "1d7ff4970ce76354a3830f27d7f2bd244f875d585714d9c95c9eca54a98fdb05"
+      }
+    },
+    {
+      "id": "JP_S005_36",
+      "audio": "audio/JP_S005_36.wav",
+      "reference_text": "来て ください",
+      "target": {
+        "text": "来て",
+        "start": 0.1958780591531163,
+        "end": 0.4224635434701272
+      },
+      "speaker": "JP_S005",
+      "context_id": 17,
+      "utterance_onset": 0.1958780591531163,
+      "surface_kana": "きて",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 17920,
+        "duration_seconds": 1.12,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 53760,
+          "duration_seconds": 1.12
+        },
+        "original_encoded_sha256": "d9c1a737f42c3bddcb7a44e058036473dec558009655ba29394ba7128096d534",
+        "sha256": "c1d4dc043e935476d78d96526a9286289f0d42877092bc83d8dc2149e73fb4da"
+      }
+    },
+    {
+      "id": "JP_S005_63",
+      "audio": "audio/JP_S005_63.wav",
+      "reference_text": "今夜 の 酒 を 出す",
+      "target": {
+        "text": "酒",
+        "start": 0.64,
+        "end": 0.97
+      },
+      "speaker": "JP_S005",
+      "context_id": 31,
+      "utterance_onset": null,
+      "surface_kana": "さけ",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 26080,
+        "duration_seconds": 1.63,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 78240,
+          "duration_seconds": 1.63
+        },
+        "original_encoded_sha256": "a60587a51d83055b8fc745cab3454bea4c0b868046cb16d9ce5d19b55faacc91",
+        "sha256": "46febc7a9a875a6d59a6c466d666f47018b9f35d90b76100bc43b7cee844cf1e"
+      }
+    },
+    {
+      "id": "JP_S005_64",
+      "audio": "audio/JP_S005_64.wav",
+      "reference_text": "今夜 の 鮭 を 出す",
+      "target": {
+        "text": "鮭",
+        "start": 0.63,
+        "end": 0.96
+      },
+      "speaker": "JP_S005",
+      "context_id": 31,
+      "utterance_onset": null,
+      "surface_kana": "さけ",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 24960,
+        "duration_seconds": 1.56,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 74880,
+          "duration_seconds": 1.56
+        },
+        "original_encoded_sha256": "45b4b0e5105feb4b2984408bb8147771acc9054060c8e1aae11ce3c4cf33022e",
+        "sha256": "aba141d8d94fcefa9b5f87326cbdcd1c02b9f26b914980c4d66cea56c16d755d"
+      }
+    },
+    {
+      "id": "JP_S006_07",
+      "audio": "audio/JP_S006_07.wav",
+      "reference_text": "橋 が 長い です",
+      "target": {
+        "text": "橋",
+        "start": 0.15,
+        "end": 0.47
+      },
+      "speaker": "JP_S006",
+      "context_id": 3,
+      "utterance_onset": 0.15,
+      "surface_kana": "はし",
+      "accent_label": 2,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 22080,
+        "duration_seconds": 1.38,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 66240,
+          "duration_seconds": 1.38
+        },
+        "original_encoded_sha256": "8365d7ebe64baad154e4677513cd490a883ae9115f5c67c0916874f7690187a0",
+        "sha256": "56fc9a33c90cd891ecb3af13aaeb1f12f5a314b4e1f59e669ae3b7b7da4c263a"
+      }
+    },
+    {
+      "id": "JP_S006_08",
+      "audio": "audio/JP_S006_08.wav",
+      "reference_text": "箸 が 長い です",
+      "target": {
+        "text": "箸",
+        "start": 0.16,
+        "end": 0.44
+      },
+      "speaker": "JP_S006",
+      "context_id": 3,
+      "utterance_onset": 0.16,
+      "surface_kana": "はし",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 21440,
+        "duration_seconds": 1.34,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 64320,
+          "duration_seconds": 1.34
+        },
+        "original_encoded_sha256": "f498b6fa7bb219c8936de9ef3e9723c5bd4d01316d7d2c9975ca051e18a04cf8",
+        "sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246"
+      }
+    },
+    {
+      "id": "JP_S006_89",
+      "audio": "audio/JP_S006_89.wav",
+      "reference_text": "かなり 厚い よう です",
+      "target": {
+        "text": "厚い",
+        "start": 0.48,
+        "end": 0.93
+      },
+      "speaker": "JP_S006",
+      "context_id": 44,
+      "utterance_onset": null,
+      "surface_kana": "あつい",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 24960,
+        "duration_seconds": 1.56,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 74880,
+          "duration_seconds": 1.56
+        },
+        "original_encoded_sha256": "c01b00db9c31ab96fbc4faed7502b62aa0af620f0e859d61cefde2bb294c9f0b",
+        "sha256": "b0c3ee226dc73baf6a40bd617021b782b2cf26f092c8285c9d43b69ec3227ba0"
+      }
+    },
+    {
+      "id": "JP_S006_90",
+      "audio": "audio/JP_S006_90.wav",
+      "reference_text": "かなり 暑い よう です",
+      "target": {
+        "text": "暑い",
+        "start": 0.49,
+        "end": 0.9
+      },
+      "speaker": "JP_S006",
+      "context_id": 44,
+      "utterance_onset": null,
+      "surface_kana": "あつい",
+      "accent_label": 2,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 24000,
+        "duration_seconds": 1.5,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 72000,
+          "duration_seconds": 1.5
+        },
+        "original_encoded_sha256": "e371e0028f8b974d2d9541e77c3c93e1ce30d1ce7555c859967ea79049e2b791",
+        "sha256": "d10b080c038a6482a431ad1b12b4bc4a221f745c03ed3a2293ff6faa1bf13494"
+      }
+    },
+    {
+      "id": "JP_S007_09",
+      "audio": "audio/JP_S007_09.wav",
+      "reference_text": "柿 を 見ました",
+      "target": {
+        "text": "柿",
+        "start": 0.1309503011803201,
+        "end": 0.43959975959024605
+      },
+      "speaker": "JP_S007",
+      "context_id": 4,
+      "utterance_onset": 0.1309503011803201,
+      "surface_kana": "かき",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 20960,
+        "duration_seconds": 1.31,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 62880,
+          "duration_seconds": 1.31
+        },
+        "original_encoded_sha256": "5487ea70fc56ed9416f614494214ee7141a9afeafc7f00cc86198b1e5ff460eb",
+        "sha256": "717e1175db45a2e1a140000d89ef6440a3f823f19bc1cbdc26136061e16095d0"
+      }
+    },
+    {
+      "id": "JP_S007_10",
+      "audio": "audio/JP_S007_10.wav",
+      "reference_text": "下記 を 見ました",
+      "target": {
+        "text": "下記",
+        "start": 0.15276298375345976,
+        "end": 0.41451517463113546
+      },
+      "speaker": "JP_S007",
+      "context_id": 4,
+      "utterance_onset": 0.15276298375345976,
+      "surface_kana": "かき",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 20960,
+        "duration_seconds": 1.31,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 62880,
+          "duration_seconds": 1.31
+        },
+        "original_encoded_sha256": "649f31a1f990107b2517753a52d87a26904e011ea680612655b746a3f5a0569f",
+        "sha256": "63f88c9ae89755182aa9144fd44ef8e7e766578a65ac4a6aa3b162fed0ff896e"
+      }
+    },
+    {
+      "id": "JP_S007_49",
+      "audio": "audio/JP_S007_49.wav",
+      "reference_text": "この 飴 が 好き です",
+      "target": {
+        "text": "飴",
+        "start": 0.47,
+        "end": 0.67
+      },
+      "speaker": "JP_S007",
+      "context_id": 24,
+      "utterance_onset": null,
+      "surface_kana": "あめ",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 23680,
+        "duration_seconds": 1.48,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 71040,
+          "duration_seconds": 1.48
+        },
+        "original_encoded_sha256": "153650f87b4a5d7c63bb1fbe3f1ca885697eb6873de2f8f2ad42246b6fc651ba",
+        "sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df"
+      }
+    },
+    {
+      "id": "JP_S007_50",
+      "audio": "audio/JP_S007_50.wav",
+      "reference_text": "この 雨 が 好き です",
+      "target": {
+        "text": "雨",
+        "start": 0.52,
+        "end": 0.72
+      },
+      "speaker": "JP_S007",
+      "context_id": 24,
+      "utterance_onset": null,
+      "surface_kana": "あめ",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 22880,
+        "duration_seconds": 1.43,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 68640,
+          "duration_seconds": 1.43
+        },
+        "original_encoded_sha256": "78d0c5d529fdf515d44c07b878f91961e6600f4335745c2980790354e8fee18f",
+        "sha256": "7cf4cb2ca6c98880417166f49a94ff8e42eddc90508dbabccb41348cc6b77118"
+      }
+    },
+    {
+      "id": "JP_S008_17",
+      "audio": "audio/JP_S008_17.wav",
+      "reference_text": "酒 が いい です",
+      "target": {
+        "text": "酒",
+        "start": 0.11,
+        "end": 0.45
+      },
+      "speaker": "JP_S008",
+      "context_id": 8,
+      "utterance_onset": 0.11,
+      "surface_kana": "さけ",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 19200,
+        "duration_seconds": 1.2,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 57600,
+          "duration_seconds": 1.2
+        },
+        "original_encoded_sha256": "95cd9ccf87052e3ab30035e0f40789b272fb02d75a5957b4a2c2886fa5ef9390",
+        "sha256": "16c34bd4881615f67ddce0bbc4d023b6ad3c040efd8deb313262ca0daa67cf7e"
+      }
+    },
+    {
+      "id": "JP_S008_18",
+      "audio": "audio/JP_S008_18.wav",
+      "reference_text": "鮭 が いい です",
+      "target": {
+        "text": "鮭",
+        "start": 0.13,
+        "end": 0.49
+      },
+      "speaker": "JP_S008",
+      "context_id": 8,
+      "utterance_onset": 0.13,
+      "surface_kana": "さけ",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 20320,
+        "duration_seconds": 1.27,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 60960,
+          "duration_seconds": 1.27
+        },
+        "original_encoded_sha256": "ec5a9386733d84914a04959ae9190e3e8eb83cb9911bd2111b88cd784ced3be8",
+        "sha256": "4061f4ec3cfff434f516823f6d3e32c7ac51dc793275a298bb1c78b692879b45"
+      }
+    },
+    {
+      "id": "JP_S008_53",
+      "audio": "audio/JP_S008_53.wav",
+      "reference_text": "古い 橋 が 壊れ ました",
+      "target": {
+        "text": "橋",
+        "start": 0.49,
+        "end": 0.76
+      },
+      "speaker": "JP_S008",
+      "context_id": 26,
+      "utterance_onset": null,
+      "surface_kana": "はし",
+      "accent_label": 2,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 28480,
+        "duration_seconds": 1.78,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 85440,
+          "duration_seconds": 1.78
+        },
+        "original_encoded_sha256": "cf4fe9a579012bfbfeaed120a3f98b0a7202413635f01307f10df0ff709e91f5",
+        "sha256": "9de3b7245dd811340b5ada878b38a4941a40937e0e2fcd37b7d2e6af92d8ef09"
+      }
+    },
+    {
+      "id": "JP_S008_54",
+      "audio": "audio/JP_S008_54.wav",
+      "reference_text": "古い 箸 が 壊れ ました",
+      "target": {
+        "text": "箸",
+        "start": 0.5485843973023912,
+        "end": 0.7908300556346982
+      },
+      "speaker": "JP_S008",
+      "context_id": 26,
+      "utterance_onset": null,
+      "surface_kana": "はし",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 29280,
+        "duration_seconds": 1.83,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 87840,
+          "duration_seconds": 1.83
+        },
+        "original_encoded_sha256": "f860be0834a21c67a811daab41bbfc9747abbcff03e4d83e991b5253cd061e6d",
+        "sha256": "0d96edb0e1f929eb43fd3d346832b753704ca9ddea3e562a101060d6bcf70166"
+      }
+    },
+    {
+      "id": "JP_S009_43",
+      "audio": "audio/JP_S009_43.wav",
+      "reference_text": "厚い ベーコン です ね",
+      "target": {
+        "text": "厚い",
+        "start": 0.17,
+        "end": 0.62
+      },
+      "speaker": "JP_S009",
+      "context_id": 21,
+      "utterance_onset": 0.17,
+      "surface_kana": "あつい",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 26880,
+        "duration_seconds": 1.68,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 80640,
+          "duration_seconds": 1.68
+        },
+        "original_encoded_sha256": "270b3487faaa965a814ee0c2fa9f989ae1b867ae10ab23b3ff4249d1ea47e551",
+        "sha256": "8b2079916c8839bea9b1e65bb1b138b7f1cd2dfc26b867f2ab5fc40639dd614c"
+      }
+    },
+    {
+      "id": "JP_S009_44",
+      "audio": "audio/JP_S009_44.wav",
+      "reference_text": "熱い ベーコン です ね",
+      "target": {
+        "text": "熱い",
+        "start": 0.17,
+        "end": 0.71
+      },
+      "speaker": "JP_S009",
+      "context_id": 21,
+      "utterance_onset": 0.17,
+      "surface_kana": "あつい",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 28800,
+        "duration_seconds": 1.8,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 86400,
+          "duration_seconds": 1.8
+        },
+        "original_encoded_sha256": "400104db25469221d43a38679bf51d6e18386ba669b407412f8893a9bb9ff756",
+        "sha256": "a1041b7d13c9ff6a55887e6190f1f7840c257cb40b406fceed2d5e3fb6221192"
+      }
+    },
+    {
+      "id": "JP_S009_91",
+      "audio": "audio/JP_S009_91.wav",
+      "reference_text": "毎日 履く 習慣 が ある",
+      "target": {
+        "text": "履く",
+        "start": 0.8,
+        "end": 1.14
+      },
+      "speaker": "JP_S009",
+      "context_id": 45,
+      "utterance_onset": null,
+      "surface_kana": "はく",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35360,
+        "duration_seconds": 2.21,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 106080,
+          "duration_seconds": 2.21
+        },
+        "original_encoded_sha256": "cbb69f4b19ac68cca6a0638a651737c6df35281f9496d9f71b4c8a16549282a3",
+        "sha256": "b8e4cfc5d806647ae3498a9701a51d08ea4a62f3714fa8fb4461ddd075773611"
+      }
+    },
+    {
+      "id": "JP_S009_92",
+      "audio": "audio/JP_S009_92.wav",
+      "reference_text": "毎日 掃く 習慣 が ある",
+      "target": {
+        "text": "掃く",
+        "start": 0.85,
+        "end": 1.21
+      },
+      "speaker": "JP_S009",
+      "context_id": 45,
+      "utterance_onset": null,
+      "surface_kana": "はく",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35680,
+        "duration_seconds": 2.23,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 107040,
+          "duration_seconds": 2.23
+        },
+        "original_encoded_sha256": "b0eba68694065d59afd3a33749e1673cd93fda88f89b7cb0782568ee770fd233",
+        "sha256": "006b0e04ebd4d958d489e682096ab54521053161e2a94a42e4e785f9709e13ac"
+      }
+    },
+    {
+      "id": "JP_S010_31",
+      "audio": "audio/JP_S010_31.wav",
+      "reference_text": "変える はず だ",
+      "target": {
+        "text": "変える",
+        "start": 0.08,
+        "end": 0.49
+      },
+      "speaker": "JP_S010",
+      "context_id": 15,
+      "utterance_onset": 0.08,
+      "surface_kana": "かえる",
+      "accent_label": 0,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 18880,
+        "duration_seconds": 1.18,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 56640,
+          "duration_seconds": 1.18
+        },
+        "original_encoded_sha256": "bd7dc4181a6a4ced75bdd51ab8e7872e4b0019ff68ffcb55d9280f371549c2ed",
+        "sha256": "7d04f1dc3c17360d4ca22dca3d7d90fcd02e3989827a8290fbde8076ecd65afa"
+      }
+    },
+    {
+      "id": "JP_S010_32",
+      "audio": "audio/JP_S010_32.wav",
+      "reference_text": "帰る はず だ",
+      "target": {
+        "text": "帰る",
+        "start": 0.16,
+        "end": 0.47
+      },
+      "speaker": "JP_S010",
+      "context_id": 15,
+      "utterance_onset": 0.16,
+      "surface_kana": "かえる",
+      "accent_label": 1,
+      "target_position": "initial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 18400,
+        "duration_seconds": 1.15,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 55200,
+          "duration_seconds": 1.15
+        },
+        "original_encoded_sha256": "55ac7fb6c0ae951df6fb3302149cab76b2bde0a636b2191e993a46d59277024f",
+        "sha256": "43c9fc3f2deb9f9d43bddc6f82b06bbe1af5abdd7e3827a609ac22cf4dc3508e"
+      }
+    },
+    {
+      "id": "JP_S010_49",
+      "audio": "audio/JP_S010_49.wav",
+      "reference_text": "この 飴 が 好き です",
+      "target": {
+        "text": "飴",
+        "start": 0.42,
+        "end": 0.61
+      },
+      "speaker": "JP_S010",
+      "context_id": 24,
+      "utterance_onset": null,
+      "surface_kana": "あめ",
+      "accent_label": 0,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 23520,
+        "duration_seconds": 1.47,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 70560,
+          "duration_seconds": 1.47
+        },
+        "original_encoded_sha256": "f4b3c193ff9a74f7ca06cc9bc6b1e80d39bdb4e4f87ed0a2894de473848566ad",
+        "sha256": "66cd414c1267084b1b0fca5000c639d768a6bd9975ab1ebb6a0ef9112b5e6405"
+      }
+    },
+    {
+      "id": "JP_S010_50",
+      "audio": "audio/JP_S010_50.wav",
+      "reference_text": "この 雨 が 好き です",
+      "target": {
+        "text": "雨",
+        "start": 0.52,
+        "end": 0.71
+      },
+      "speaker": "JP_S010",
+      "context_id": 24,
+      "utterance_onset": null,
+      "surface_kana": "あめ",
+      "accent_label": 1,
+      "target_position": "medial",
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 22720,
+        "duration_seconds": 1.42,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 68160,
+          "duration_seconds": 1.42
+        },
+        "original_encoded_sha256": "89668da79eb2d14752db6a91c02398821712c3a762bb4fcc9f102b47fd8332d3",
+        "sha256": "14a774331e5ead83ee94b7d592da13ffd715ddc49c20101c5242bf5167d7f74b"
+      }
+    }
+  ],
+  "provenance": {
+    "created_utc": "2026-12-09T15:36:36.217987+00:00",
+    "dataset": {
+      "id": "HaitongSUN/prosodic-abx",
+      "revision": "d607806619aba678030dac10ea086fb19347205a",
+      "config": "japanese_pitch_accent",
+      "split": "train",
+      "file": "japanese_pitch_accent/japanese_pitch_accent.parquet",
+      "url": "https://huggingface.co/datasets/HaitongSUN/prosodic-abx/resolve/d607806619aba678030dac10ea086fb19347205a/japanese_pitch_accent/japanese_pitch_accent.parquet",
+      "sha256": "38f50187296269d92e374c2d624e4473678a4ea95591a71b78e84e2e03bd2490",
+      "bytes": 213257838,
+      "license": "CC-BY-4.0",
+      "paper": "https://arxiv.org/abs/2604.02102",
+      "reference_boundaries": "MFA target boundaries manually checked and adjusted by native speakers"
+    },
+    "selection": {
+      "seed": 20261210,
+      "algorithm": "sha256(seed NUL speaker NUL position NUL context_id), lowest rank",
+      "count": 40,
+      "speakers": [
+        "JP_S001",
+        "JP_S002",
+        "JP_S003",
+        "JP_S004",
+        "JP_S005",
+        "JP_S006",
+        "JP_S007",
+        "JP_S008",
+        "JP_S009",
+        "JP_S010"
+      ],
+      "clips_per_speaker": 4,
+      "complete_pairs_per_speaker": {
+        "initial": 1,
+        "medial": 1
+      },
+      "available_rows": 909,
+      "selected_ids": [
+        "JP_S001_29",
+        "JP_S001_30",
+        "JP_S001_81",
+        "JP_S001_82",
+        "JP_S002_25",
+        "JP_S002_26",
+        "JP_S002_79",
+        "JP_S002_80",
+        "JP_S003_43",
+        "JP_S003_44",
+        "JP_S003_57",
+        "JP_S003_58",
+        "JP_S004_51",
+        "JP_S004_52",
+        "JP_S004_65",
+        "JP_S004_66",
+        "JP_S005_35",
+        "JP_S005_36",
+        "JP_S005_63",
+        "JP_S005_64",
+        "JP_S006_07",
+        "JP_S006_08",
+        "JP_S006_89",
+        "JP_S006_90",
+        "JP_S007_09",
+        "JP_S007_10",
+        "JP_S007_49",
+        "JP_S007_50",
+        "JP_S008_17",
+        "JP_S008_18",
+        "JP_S008_53",
+        "JP_S008_54",
+        "JP_S009_43",
+        "JP_S009_44",
+        "JP_S009_91",
+        "JP_S009_92",
+        "JP_S010_31",
+        "JP_S010_32",
+        "JP_S010_49",
+        "JP_S010_50"
+      ]
+    },
+    "audio": {
+      "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "sample_rate": 16000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "trimmed": false,
+      "time_origin_seconds": 0
+    },
+    "onset_definition": "First reference word onset for initial targets only; no utterance-end ground truth",
+    "scope": "Natural short Japanese pitch-accent minimal-pair read speech, not an anime-domain benchmark"
+  }
+}

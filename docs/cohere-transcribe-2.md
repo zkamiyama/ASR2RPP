@@ -1,6 +1,6 @@
 # Cohere Transcribe 2
 
-[モデル一覧](models.md) · [日本語ガイド](../README.ja.md) · [開発手順](development.md)
+[モデル一覧](models.md) · [日本語ガイド](../README.ja.md) · [発話内容・時刻の精度比較](cohere-transcribe-2-comparison.md) · [開発手順](development.md)
 
 `cohere-transcribe-2`はCohere Transcribe 2.0の2BモデルをQ8 GGUFで実行します。音声認識はローカルで行い、APIキーは不要です。GUIとCLIの既定モデルは引き続きAnime Whisperです。
 
@@ -49,7 +49,7 @@ Cohereのネイティブ整列が失敗した音声でQwenの時刻を使う場�
 python -m asr2rpp.cli run recording.wav --asr cohere-transcribe-2 --asr-device cpu --align qwen-forced-aligner --align-device cpu --asr-language ja --timing alignment --vad-before-alignment --format json
 ```
 
-通常の`--timing auto --align qwen-forced-aligner`は、まずCohereのネイティブ時刻を取得します。ネイティブ整列の失敗を避ける目的では、上記の明示設定を使ってください。Qwenは本文の誤認識を訂正しません。
+通常の`--timing auto --align qwen-forced-aligner`はまずCohereのネイティブ時刻を取得します。ネイティブ整列の失敗を避ける目的では、上記の明示設定を使ってください。Qwenは本文の誤認識を訂正しません。
 
 ## 依存とモデルの固定
 
@@ -61,9 +61,15 @@ python -m asr2rpp.cli run recording.wav --asr cohere-transcribe-2 --asr-device c
 | モデルrevision | `445cb2157d72040b54cff1809424bd072fa9707b` |
 | モデルSHA-256 | `a06f3d11426cc7bc380d056bb97f6e66dc6d34a0a0bbbca5b0426612ca5c03c4` |
 
-Python依存はPySide6 6.11.3、sherpa-onnx 2.0.4、safetensors 0.8以降、NumPy 2.3以降へ更新しています。任意のfaster-whisper環境ではCTranslate2 4.9.2を使います。OpenTimelineIO 0.18.1、faster-whisper 1.2.1、PyInstaller 6.22.3は、確認時点の最新バージョンを継続しています。
+Python依存はPySide6 6.11.3、sherpa-onnx 2.0.4、safetensors 0.8以降、NumPy 2.3以降へ更新しています。任意のfaster-whisper環境ではCTranslate2 4.9.2を使います。OpenTimelineIO 0.18.1、faster-whisper 1.2.1、PyInstaller 6.22.3は確認時点の最新バージョンを継続しています。
 
-Qt 6.12の公式サポート対象はmacOS 14.4以降です。ASR2RPPのmacOS 14.0対応を保つため、Qt 6.11系の6.11.3を選んでいます。NumPy 2.5系はPython 3.12以降を必要とするため、Python 3.11では条件を満たす2.3系を依存解決します。
+Qt 6.12の公式サポート対象はmacOS 14.4以降です。ASR2RPPのmacOS 14.0対応を保つため、Qt 6.11系の6.11.3を選んでいます。NumPyの条件は`>=2.3,<3`とし、Python 3.11でもPython要件を満たす版を選べる範囲を残しました。今回のPython 3.12環境ではNumPy 2.5.5で検証しています。
+
+## 実行確認
+
+Linux CPUでCohereの実モデルを動かし、日本語音声からRPP・OpenTimelineIO・JSONの3形式を書き出しました。JSONの時刻が音声の範囲内にあること、OpenTimelineIOを読み戻せること、RPPのヘッダーと参照音声のパスを確認しています。依存更新後のPythonテストは711件、ネイティブPCMテストは1件が通過しました。
+
+同じ環境で、公開の日本語40音声をAnime Whisper、Anime Whisper＋Qwen Forced Aligner、Cohere Transcribe 2へ入力しています。本文の誤りと時刻の誤差、出力失敗の扱い、モデル・音声の識別情報は[比較レポート](cohere-transcribe-2-comparison.md)を参照してください。Cohere自身のGPU推論は今回の実音声検証に含みません。
 
 ## 出典
 
@@ -71,3 +77,4 @@ Qt 6.12の公式サポート対象はmacOS 14.4以降です。ASR2RPPのmacOS 14
 - [audio.cpp v0.9.8のモデル文書](https://github.com/0xShug0/audio.cpp/blob/v0.9.8/docs/models/cohere_asr2.md): GGUF、ローカル推論、トークン片の時刻と整列診断。
 - [Qt 6.11の対応プラットフォーム](https://doc.qt.io/qt-6.11/supported-platforms.html)、[Qt 6.12の対応プラットフォーム](https://doc.qt.io/qt-6.12/supported-platforms.html)。
 - [NumPyのPyPIメタデータ](https://pypi.org/pypi/numpy/json)、[sherpa-onnx v2.0.4](https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4)。
+- [NumPy 2.4.0の対応Python](https://numpy.org/doc/2.4/release/2.4.0-notes.html): Python 3.11対応を含む版の例。

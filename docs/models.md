@@ -19,7 +19,7 @@ Download size is not a memory requirement. VibeVoice alone downloads about 9.86 
 | [`whisper-large-v3-q5`](../models/whisper-large-v3-q5.toml) | `whisper_cpp` · `asr` | 1.08 GB | 多言語 / multilingual · Q5量子化 | RTX 4080 / Vulkan |
 | [`whisper-large-v3-turbo-q5`](../models/whisper-large-v3-turbo-q5.toml) | `whisper_cpp` · `asr` | 574.0 MB | 多言語 / multilingual · Turbo、Q5量子化 | RTX 4080 / Vulkan |
 | [`anime-whisper`](../models/anime-whisper.toml) | `whisper_cpp` · `asr` | 1.52 GB | 日本語 / Japanese · 実験的なGGML変換、初期プロンプト非対応 | RTX 4080 / Vulkan |
-| [`cohere-transcribe-2`](../models/cohere-transcribe-2.toml) | `audio_cpp` · `asr` | 2.37 GB | 14言語 / multilingual · 2B Q8、日本語はトークン片の時刻 | 新規追加。検証範囲は[Cohereの説明](cohere-transcribe-2.md)を参照 |
+| [`cohere-transcribe-2`](../models/cohere-transcribe-2.toml) | `audio_cpp` · `asr` | 2.37 GB | 14言語 / multilingual · 2B Q8、日本語はトークン片の時刻 | Linux CPUで実音声・3形式の書き出しを確認。[精度比較](cohere-transcribe-2-comparison.md) |
 | [`qwen3-asr-06b`](../models/qwen3-asr-06b.toml) | `audio_cpp` · `asr` | 1.15 GB | 日本語を含む多言語 / multilingual | RTX 4080 / Vulkan |
 | [`qwen3-asr-17b`](../models/qwen3-asr-17b.toml) | `audio_cpp` · `asr` | 2.47 GB | 日本語を含む多言語 / multilingual · 0.6Bより大きい | RTX 4080 / Vulkan |
 | [`sensevoice-small`](../models/sensevoice-small.toml) | `audio_cpp` · `asr` | 254.2 MB | ja/zh/en/yue/ko等 · ITN、タグの保持を変更可能 | RTX 4080 / Vulkan |

@@ -40,7 +40,7 @@ Background removal can save a continuous `*_vocals.wav`; choose **Reference audi
 
 The source catalog contains **22 model definitions**; an older release ZIP may contain fewer. Only selected weights are downloaded. The [model table](docs/models.md) lists languages, sizes and validation scope. Canary and Moonshine's included models are English-oriented, not Japanese ASR.
 
-Cohere Transcribe 2 is available as a local 2B/Q8 model with native timestamps and verbatim transcription by default. Japanese timestamps describe tokenizer pieces. See [Cohere setup and timing limits](docs/cohere-transcribe-2.md).
+Cohere Transcribe 2 is available as a local 2B/Q8 model with native timestamps and verbatim transcription by default. Japanese timestamps describe tokenizer pieces. See [Cohere setup and timing limits](docs/cohere-transcribe-2.md) and the [Japanese speech accuracy comparison](docs/cohere-transcribe-2-comparison.md).
 
 Choose timing under **Settings → Timing**:
 

@@ -42,7 +42,7 @@ OTIOではトラックとクリップに `enabled=false` を記録します。�
 
 現在のソースには22種類のモデル定義があり、選んだモデルの重みだけを取得します。旧リリースのZIPは定義数が異なる場合があります。[モデル一覧](docs/models.md)で言語・サイズ・検証範囲を確認できます。同梱のCanary・Moonshineは日本語用ではありません。
 
-Cohere Transcribe 2の2B/Q8モデルを選択できます。日本語ではトークン片の時刻を返し、逐語の文字起こしが既定です。必要な実行環境と時刻の制限は[Cohereの使い方](docs/cohere-transcribe-2.md)を参照してください。
+Cohere Transcribe 2の2B/Q8モデルを選択できます。日本語ではトークン片の時刻を返し、逐語の文字起こしが既定です。必要な実行環境と時刻の制限は[Cohereの使い方](docs/cohere-transcribe-2.md)、Anime Whisperとの比較条件・実測結果は[日本語音声の精度比較](docs/cohere-transcribe-2-comparison.md)を参照してください。
 
 時刻の付け方は **設定 → 時刻付与**で選びます。TOMLの編集は不要です。
 
