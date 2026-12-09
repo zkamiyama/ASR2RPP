@@ -2,8 +2,8 @@
 
 [使い始め方](../README.ja.md) · [English](../README.md) · [カスタマイズ](custom-models.ja.md)
 
-**21定義：whisper.cpp 7、audio.cppのASR 10と補助工程3、sherpa-onnxのReazonSpeech 1。**
-All 21 definitions are bundled; weights are downloaded only when selected. The table is not a quality ranking.
+22定義：whisper.cpp 7、audio.cppのASR 11と補助工程3、sherpa-onnxのReazonSpeech 1。
+All 22 definitions are bundled; weights are downloaded only when selected. The table is not a quality ranking.
 
 ## 一覧 / Catalog
 
@@ -19,6 +19,7 @@ Download size is not a memory requirement. VibeVoice alone downloads about 9.86 
 | [`whisper-large-v3-q5`](../models/whisper-large-v3-q5.toml) | `whisper_cpp` · `asr` | 1.08 GB | 多言語 / multilingual · Q5量子化 | RTX 4080 / Vulkan |
 | [`whisper-large-v3-turbo-q5`](../models/whisper-large-v3-turbo-q5.toml) | `whisper_cpp` · `asr` | 574.0 MB | 多言語 / multilingual · Turbo、Q5量子化 | RTX 4080 / Vulkan |
 | [`anime-whisper`](../models/anime-whisper.toml) | `whisper_cpp` · `asr` | 1.52 GB | 日本語 / Japanese · 実験的なGGML変換、初期プロンプト非対応 | RTX 4080 / Vulkan |
+| [`cohere-transcribe-2`](../models/cohere-transcribe-2.toml) | `audio_cpp` · `asr` | 2.37 GB | 14言語 / multilingual · 2B Q8、日本語はトークン片の時刻 | 新規追加。検証範囲は[Cohereの説明](cohere-transcribe-2.md)を参照 |
 | [`qwen3-asr-06b`](../models/qwen3-asr-06b.toml) | `audio_cpp` · `asr` | 1.15 GB | 日本語を含む多言語 / multilingual | RTX 4080 / Vulkan |
 | [`qwen3-asr-17b`](../models/qwen3-asr-17b.toml) | `audio_cpp` · `asr` | 2.47 GB | 日本語を含む多言語 / multilingual · 0.6Bより大きい | RTX 4080 / Vulkan |
 | [`sensevoice-small`](../models/sensevoice-small.toml) | `audio_cpp` · `asr` | 254.2 MB | ja/zh/en/yue/ko等 · ITN、タグの保持を変更可能 | RTX 4080 / Vulkan |
@@ -34,7 +35,7 @@ Download size is not a memory requirement. VibeVoice alone downloads about 9.86 
 | [`mel-big-beta7`](../models/mel-big-beta7.toml) | `audio_cpp` · `sep` | 約945 MB + 変換領域 | 音声・背景音の分離 / separation · 初回に自動変換 | RTX 4080 / Vulkan |
 | [`nemotron-transcribe-iq4-nl`](../models/nemotron-transcribe-iq4-nl.toml) | `audio_cpp` · `asr` | 22.04 GB / 2 files | 30B ASR・用語/実験的な読みヒント。内蔵話者OFF、独立時刻が通常経路 | native CTC不具合を短音声で確認。新経路の検証は別途 |
 
-[Nemotron Transcribe setup and limits](nemotron-transcribe.md). This new entry requires rebuilt audio.cpp v0.9.5 runtimes. Native speakers are OFF by default; automatic timing uses independent VAD windows, optionally followed by Qwen forced alignment. The historical results below do not cover this model or the new runtime revision.
+[Nemotron Transcribe setup and limits](nemotron-transcribe.md). The source now pins audio.cpp v0.9.8; rebuild native runtimes when updating from an earlier revision. Nemotron native speakers are OFF by default; automatic timing uses independent VAD windows, optionally followed by Qwen forced alignment. The historical results below do not cover Nemotron Transcribe, Cohere Transcribe 2 or the updated runtime revision.
 
 ## 確認したこと・していないこと / Validation scope
 
@@ -54,6 +55,8 @@ Functional tests used source code with native binaries and an isolated CPU worke
 
 Whisperは通常ネイティブ区間、`nemotron-asr`（0.6B）は出力フレーム推定、VibeVoiceはネイティブ区間・話者を返します。Anime Whisper、Qwen3-ASR、SenseVoice、Fun-ASR、Canary、Moonshine、Voxtral、ReazonSpeechは、この構成ではVAD発話区間か強制アライメントを使います。設定 → 時刻付与で変更します。VAD時刻を単語境界として扱わないでください。
 
+Cohere Transcribe 2は日本語・中国語にトークン片の時刻を返します。整列の失敗や本文の一部に時刻がない場合は、診断と全文を保存して時刻付き出力をエラーにします。[設定と再実行の手順](cohere-transcribe-2.md)を確認してください。
+
 Moonshine/Realtime/Streamingというモデル名でも、ASR2RPPは録音済みファイルを処理します。このアプリにマイク入力のリアルタイムUIが付くわけではありません。
 
 ## 用語ヒント / Glossary hints
@@ -71,6 +74,7 @@ For 30B, automatic timing uses bounded VAD audio windows with text-only ASR; an 
 - Whisper: [original model](https://github.com/openai/whisper) / [GGML publisher](https://huggingface.co/ggerganov/whisper.cpp)。Anime Whisper: [GGML conversion and source references](https://huggingface.co/Aratako/anime-whisper-ggml)。
 - audio.cpp GGUFs: [aggregate packages](https://huggingface.co/audio-cpp/audio.cpp-gguf) / [upstream model docs](https://github.com/0xShug0/audio.cpp/tree/9bdd1d908bbd128e9eb405f5a8e38d0defb84c72/docs/models)。SenseVoice: [compatible GGUF](https://huggingface.co/FunAudioLLM/SenseVoiceSmall-GGUF-audiocpp)。
 - [Nemotron diarization](https://huggingface.co/audio-cpp/Nemotron-3-Diarization-GGUF) / [Mel-Band RoFormer checkpoint](https://huggingface.co/pcunwa/Mel-Band-Roformer-big) / [ReazonSpeech K2](https://huggingface.co/reazon-research/reazonspeech-k2-v2)。
+- Cohere Transcribe 2: [Cohere公式モデルカード](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) / [audio.cpp v0.9.8の実装仕様](https://github.com/0xShug0/audio.cpp/blob/v0.9.8/docs/models/cohere_asr2.md)。
 
 ## 他のモデル / Other models
 

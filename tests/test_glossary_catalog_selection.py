@@ -18,7 +18,7 @@ MODEL_ID = 'nemotron-transcribe-iq4-nl'
 def catalog():
     models, errors = load_catalog(ROOT / 'models')
     assert not errors
-    assert len(models) == 21
+    assert len(models) == 22
     return models
 
 
@@ -48,7 +48,7 @@ def test_cli_models_list_includes_exact_30b_source_without_acquisition(monkeypat
     monkeypatch.setattr(cli, 'resolve_model', lambda *a, **k: pytest.fail('Listing must not acquire weights'))
     assert cli.main(['models', 'list', '--json']) == 0
     records = json.loads(capsys.readouterr().out)
-    assert len(records) == 21
+    assert len(records) == 22
     selected = next(row for row in records if row['id'] == MODEL_ID)
     assert selected['task'] == 'asr'
     assert Path(selected['definition']).resolve() == ROOT / 'models' / f'{MODEL_ID}.toml'
@@ -89,7 +89,7 @@ def test_gui_can_select_30b_without_enabling_native_speakers(tmp_path, monkeypat
 
 
 @pytest.mark.parametrize('platform', ['windows', 'macos'])
-def test_packager_document_copy_preserves_21_tomls_and_new_docs(tmp_path, platform):
+def test_packager_document_copy_preserves_22_tomls_and_new_docs(tmp_path, platform):
     """Execute only packager data-copy code, never PyInstaller/native/download steps."""
     package = tmp_path / 'resources'
     package.mkdir()
@@ -108,7 +108,7 @@ def test_packager_document_copy_preserves_21_tomls_and_new_docs(tmp_path, platfo
         assert len(nodes) == 2
         exec(compile(ast.Module(body=nodes, type_ignores=[]), str(source), 'exec'), namespace)
     copied, errors = load_catalog(package / 'models')
-    assert not errors and len(copied) == 21 and MODEL_ID in copied
+    assert not errors and len(copied) == 22 and MODEL_ID in copied
     for path in (ROOT / 'models').glob('*.toml'):
         assert (package / 'models' / path.name).read_bytes() == path.read_bytes()
     for name in ('glossary.md', 'nemotron-transcribe.md', 'models.md'):

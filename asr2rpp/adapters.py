@@ -177,6 +177,9 @@ def parse_whisper(data: dict) -> Result:
 
 
 def parse_audio(data, task: str, family: str, sample_rate: int | None = None) -> Result:
+    if family == 'cohere_asr2':
+        from .cohere_transcribe import parse_result
+        return parse_result(data, sample_rate, task=task)
     if family == 'nemotron_transcribe':
         from .nemotron_transcribe import parse_result
         return parse_result(data)
@@ -346,7 +349,7 @@ def infer(model: Model, weights: Path, audio: Path, work: Path, options: dict,
     if model.runtime in {'sherpa_onnx', 'faster_whisper', 'external_json'}:
         from .worker_client import infer_requests
         return infer_requests(model, weights, [{'id':'single', 'audio':audio}], work, options, cancel, progress)['single']
-    if model.runtime == 'audio_cpp' and model.family == 'nemotron_transcribe':
+    if model.runtime == 'audio_cpp' and model.family in {'nemotron_transcribe', 'cohere_asr2'}:
         from .native_batches import audio_many
         from .providers import Request
         batch = audio_many(model, weights, [Request('single', audio, transcript)], work,

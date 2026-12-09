@@ -8,7 +8,7 @@ This inventory describes the standard **0.3 CPU/Vulkan (Windows) and CPU/Metal (
 | Component | Source / terms |
 |---|---|
 | Python runtime | [Python source and PSF license](https://www.python.org/downloads/source/) |
-| PySide6, Shiboken, Qt | [Qt for Python 6.8.3](https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.8.3), [Qt 6.8.3 sources](https://download.qt.io/archive/qt/6.8/6.8.3/); applicable licenses include LGPL v3 |
+| PySide6, Shiboken, Qt | [Qt for Python 6.11.3](https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.11.3), [Qt 6.11.3 sources](https://download.qt.io/archive/qt/6.11/6.11.3/); applicable licenses include LGPL v3 |
 | NumPy | [NumPy](https://github.com/numpy/numpy); BSD and dependency notices |
 | safetensors | [safetensors](https://github.com/huggingface/safetensors); Apache-2.0 |
 | OpenTimelineIO 0.18.1 | [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO); Apache-2.0 |
@@ -37,6 +37,8 @@ See [imageio-ffmpeg sources](https://github.com/imageio/imageio-ffmpeg) and [FFm
 ## Model weights
 
 Only TOMLs are included. Selected recognition, alignment, diarization, separation and VAD weights are obtained on demand. Shipped catalog definitions pin source revisions and SHA-256; installations record actual hashes. Conversion does not replace the original model's license. Read both publishers' model cards before use or redistribution; [the model table](docs/models.md) links them.
+
+Cohere Transcribe 2 uses the [CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) model under Apache-2.0, converted to Q8 GGUF by [audio-cpp](https://huggingface.co/audio-cpp/audio.cpp-gguf). The local native runtime does not require the Cohere API or an API key.
 
 Silero VAD v5.1.2 is downloaded separately from [ggml-org/whisper-vad](https://huggingface.co/ggml-org/whisper-vad) at `e5614ed76a5dd4b03fad5068c89efcd2617a9d1e`, SHA-256 `29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf`. [Silero VAD](https://github.com/snakers4/silero-vad) and that repository declare MIT licensing. Anime Whisper's community conversion is experimental; a functional test does not establish accuracy parity.
 
