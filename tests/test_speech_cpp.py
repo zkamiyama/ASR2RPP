@@ -432,3 +432,48 @@ def test_invalid_native_schema_does_not_trigger_recovery(tmp_path, monkeypatch):
     batch = infer(tmp_path, [Request('file', pcm(tmp_path / 'long.wav', seconds=8))])
     assert not batch.results and 'file' in batch.errors
     assert len(calls) == 2 and not (tmp_path / 'work/file/recovery').exists()
+
+
+def test_recovery_near_minimum_does_not_create_tiny_tail(tmp_path):
+    from asr2rpp.speech_recovery import _split
+    source = pcm(tmp_path / 'short.wav', seconds=4)
+    assert _split(source, 0, 64000, 16000, threading.Event()) == [(0, 32000), (32000, 64000)]
+
+
+def test_reported_24_minute_duration_recovery_exports_rpp(tmp_path, monkeypatch):
+    """Simulated native failure on the reported duration, not a model benchmark."""
+    from asr2rpp.media import wave_info
+    from asr2rpp.rpp_export import write_reference
+    from asr2rpp.transcript import group_units
+    from asr2rpp.export_timeline import build_timeline
+    def emit(argv, paths, output, cancel):
+        rows = []
+        for p in paths:
+            row = native(p)
+            if wave_info(p).duration > 20:
+                row.update(stop='model_limit', text='あ' * 503,
+                           untimed='430 frames of the CTC head are too few for 503 labels with 470 adjacent repeats')
+            rows.append(row)
+        output.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+    fake_engine(monkeypatch, emit=emit)
+    source = pcm(tmp_path / 'recording.wav', seconds=1439.92)
+    frames = wave_info(source).frames
+    batch = infer(tmp_path, [Request('long', source)])
+    assert not batch.errors
+    result = batch.results['long']
+    windows = result.raw['windows']
+    assert windows[0]['start_frame'] == 0 and windows[-1]['end_frame'] == frames
+    assert sum(w['end_frame'] - w['start_frame'] for w in windows) == frames
+    assert all(a['end_frame'] == b['start_frame'] for a, b in zip(windows, windows[1:]))
+    assert all(0 < w['end_frame'] - w['start_frame'] <= 20 * 16000 for w in windows)
+    assert result.units[-1].start > 1400
+    units = group_units(result.units)
+    duration = wave_info(source).duration
+    timeline = build_timeline(source, units, 0, 0, False, reference_duration=duration)
+    assert timeline['tracks'][0]['clips'][0]['duration_seconds'] == float(duration)
+    assert timeline['tracks'][1]['clips'][-1]['source_start_seconds'] > 1400
+    output = tmp_path / 'recording.rpp'
+    write_reference(output, source, units, 0, 0, False, reference_duration=duration)
+    rpp = output.read_text(encoding='utf-8')
+    assert 'REAPER_PROJECT' in rpp and 'ORIGINAL' in rpp and source.name in rpp
+    assert wave_info(source).frames == frames

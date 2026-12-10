@@ -25,6 +25,14 @@ def _split(audio, left, right, rate, cancel):
     maximum = min(MAX_WINDOW_SECONDS, (right - left) / (2 * rate))
     windows, _ = bounded_windows([(left / rate, right / rate)], audio, maximum, 0, cancel)
     ranges = [(round(w.start * rate), round(w.end * rate)) for w in windows]
+    # A low-energy cut near the beginning of the search range can leave a
+    # very short tail. Prefer balanced sample-exact cuts in that case.
+    if any(b - a < 2 * rate for a, b in ranges):
+        size = right - left
+        cap = min(round(MAX_WINDOW_SECONDS * rate), (size + 1) // 2)
+        count = (size + cap - 1) // cap
+        ranges = [(left + size * i // count, left + size * (i + 1) // count)
+                  for i in range(count)]
     if (len(ranges) < 2 or ranges[0][0] != left or ranges[-1][1] != right or
             any(a >= b for a, b in ranges) or
             any(a[1] != b[0] for a, b in zip(ranges, ranges[1:])) or
