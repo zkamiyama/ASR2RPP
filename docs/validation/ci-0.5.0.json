@@ -1,0 +1,327 @@
+{
+  "schema_version": 3,
+  "passed": true,
+  "validation_mode": "ci-package",
+  "recorded_at_utc": "2026-12-10T05:29:44.635190+00:00",
+  "package_commit": "10ea727622fce5d35445ee30123c6d7b182a7aed",
+  "package_version": "0.5.0",
+  "packages": {
+    "windows": {
+      "artifact_id": 16369392562,
+      "run_id": 48474616915,
+      "sha256": "9eb284cc111a1c525d16f9451a75146bf8ec2e16bf40daac2da78d8051797690"
+    },
+    "macos": {
+      "artifact_id": 16368203613,
+      "run_id": 48474616915,
+      "sha256": "f8ca98387c4b956c8568acffd64cef429cb21d04786fdd954ff23cf5ff43415f"
+    }
+  },
+  "definition_hashes": {
+    "anime-whisper": "294509beca8679aee531ac3acca69c6069d895f89b8a8621f71f117177864495",
+    "canary-180m-flash": "1d13108326e250f3bbde33baecd158600b236536c4cd00567e783b38923c9714",
+    "cohere-transcribe-2": "4b6c60c54ffaa2b722d56543262661adcd9efeb7b483da05fa2dfced50c8b591",
+    "fun-asr-nano": "15f1a4520586b49d3e2908ca9b563c8282d9ba42e960ea589fb6e5e8fc514ff3",
+    "mel-big-beta7": "8d4f8b769ac07fedb347f43f12df9f6d9877f3fbba3e4277c5652bb404990b12",
+    "moonshine-streaming-tiny": "c0a623efa59696f519b6a25f8787b058ac5cb60eed13f676c53d2f2093785a0d",
+    "nemotron-asr": "a9f7c9069cce80e8b9b50ebcc286a15b47809479e0a1c558a0be5449042e89b5",
+    "nemotron-diarization": "08d7ffa32b64bde8e2719804fbb1c1a585f00cd186429efdbcb7443805df3c6b",
+    "nemotron-transcribe-iq4-nl": "68a8437e8f3eda3c846ab2622eec44a292e7202ea755cc55772a1e2aa3c912a9",
+    "qwen-forced-aligner": "c52596fd645c4022f16f0329969b5f7bde348019b361a00128fc7cbc34cc40ef",
+    "qwen3-asr-06b": "48690c5030906691f356a8151c5311ab8f8ffe2949a1dcde47ca3b605c9ef012",
+    "qwen3-asr-17b": "195759ef8cbba1e032bc598e0cb884c55ba5bcbfaaba4431ca6c61caa01919b7",
+    "reazonspeech-k2": "f3feb79ec3831a216d37ed1bafb60ee3508bbc45a3b5b78ac726c6764e692e70",
+    "sensevoice-small": "bad7da9d22eb1ed0e949ee8ce36ece552b2e9b5beabffa844a72c8266cb486a2",
+    "vibevoice-asr": "d96293b2e35a29198f3a05ebc4348f25d716933f3fd484ea25dfdafd2dd1fa9d",
+    "voxtral-mini-realtime-q4": "bee2ef99603aeab337b55878d7c2bf04f336d0446e19f7f6ac61786ff7aac14b",
+    "whisper-base": "a466979c96efdde484d362ffd64b32fbbd84b4bd5d0cf9c4d046b743a26c027f",
+    "whisper-large-v3-q5": "dbd3871e702e2f3a4643f2d141774d579ae4416818cc54064c4aa2ea0b45b970",
+    "whisper-large-v3-turbo-q5": "5b1098cc3f4be83a5b743e2d143c968ac924e3ab24d43b89d96a7a009f8609a5",
+    "whisper-medium-q5": "b867d052a9d2c8b68773ae41b369d465d6fef2c3624dd87f48fb127c16b56164",
+    "whisper-small": "5025ba8fa132efe71e19cfafee75df47ef6cea20c944f7c843865769013842df",
+    "whisper-tiny": "72aa55e5fad9c0581e55c2b7622030fb10e16f42cac0c4f2ecf902cc31ffce62"
+  },
+  "physical_hardware": false,
+  "full_catalog_inference": false,
+  "cohere_model_inference_in_ci": false,
+  "ci": {
+    "repository": "zkamiyama/ASR2RPP",
+    "run_id": 48474616915,
+    "run_url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48474616915",
+    "source_commit": "10ea727622fce5d35445ee30123c6d7b182a7aed",
+    "branch": "main",
+    "event": "push",
+    "workflow": ".github/workflows/app.yml",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 148907397305,
+        "name": "linux-native",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48474616915/job/148907397305"
+      },
+      {
+        "id": 148907397270,
+        "name": "macos-arm64",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48474616915/job/148907397270"
+      },
+      {
+        "id": 148907019939,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48474616915/job/148907019939"
+      },
+      {
+        "id": 148907397281,
+        "name": "windows",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48474616915/job/148907397281"
+      }
+    ]
+  },
+  "pytest": {
+    "test": {
+      "total": 871,
+      "passed": 870,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "skip_reasons": [
+        {
+          "test": "tests.test_benchmark_tools.test_resampling_preserves_full_timeline_and_silence",
+          "reason": "FFmpeg not installed"
+        }
+      ],
+      "report_sha256": "e873afe942be98d0ccc913205fc35e8bd6b606411a696cf0d336b070789b4293"
+    },
+    "windows": {
+      "total": 871,
+      "passed": 870,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "skip_reasons": [
+        {
+          "test": "tests.test_benchmark_tools.test_resampling_preserves_full_timeline_and_silence",
+          "reason": "FFmpeg not installed"
+        }
+      ],
+      "report_sha256": "cd6fb9d6ffb7c3270b5f9ccc6d21397dec8301d76ee74f604405bb789e1e1dcf"
+    },
+    "macos-arm64": {
+      "total": 871,
+      "passed": 871,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skip_reasons": [],
+      "report_sha256": "558a0adf7de106d168b9de327efafc2e46a3602f4277e249bb7928b823a18e8b"
+    }
+  },
+  "package_checks": {
+    "windows": {
+      "speech_cpu_probe_sha256": "85cef3f4976d6ef33b64dac9b71c591ae22c69f9ccbeae9fa6877db8f518d8d1",
+      "export_formats": [
+        "rpp",
+        "otio",
+        "json"
+      ],
+      "export_report_sha256": "e2b6db562edf9fdf1e207c9874dd20da7fc84aeb419d69780f60a4266ffa6a83",
+      "frozen_lifecycle_passed": true,
+      "frozen_smoke": {
+        "cli_doctor": "passed",
+        "cli_models_list": "passed",
+        "cli_model_download": "passed",
+        "cli_asr_to_rpp": "passed",
+        "gui_startup_5s": "passed",
+        "window_icon": "passed"
+      },
+      "optional_stage_checks": [
+        "align-only",
+        "asr-only",
+        "both",
+        "diar-only",
+        "download",
+        "pcm-equivalence",
+        "policy-requires-align",
+        "unicode-whisper",
+        "vad-policy",
+        "vad-region-times"
+      ]
+    },
+    "macos-arm64": {
+      "speech_cpu_probe_sha256": "cd603a8b8dcdb42ef7f7128689de3c2f61446d728e5cb8417d726bcf6d136a1a",
+      "export_formats": [
+        "rpp",
+        "otio",
+        "json"
+      ],
+      "export_report_sha256": "a1d48954eb76279c44240326d69308932e267ed6909711e13282e1ae9b2aabba",
+      "frozen_lifecycle_passed": true,
+      "relocated_signed_package_passed": true,
+      "metal_inference_verified_models": [
+        "whisper-base"
+      ],
+      "skipped": {
+        "qwen3-asr-06b-metal-vad": "Device lacks the Apple7 SIMD-group matrix support required by the pinned Qwen Metal encoder"
+      }
+    },
+    "linux-native": {
+      "synthetic_alignment": {
+        "schema_version": 1,
+        "status": "passed",
+        "word_cases": 20,
+        "ctc_cases": 4,
+        "model_weights": false,
+        "neural_inference": false
+      },
+      "report_sha256": "aab15fc54c4d09ba818426d6a1ce5e71f3ae3b830128d67fa038653df826c1fc"
+    }
+  },
+  "report_artifacts": {
+    "test": {
+      "artifact_id": 16367088575,
+      "run_id": 48474616915,
+      "name": "app-tests-48474616915",
+      "sha256": "95603bab286991f78c841c5b275fb8b6364984a21370b1becea4c9570fdb89e6",
+      "bytes": 1048063
+    },
+    "windows": {
+      "artifact_id": 16370000600,
+      "run_id": 48474616915,
+      "name": "windows-reports-48474616915",
+      "sha256": "a568a8c2a08b31e8772b1cce0ebff3c8311993a3ba92bc9ccf4fde23e2a58e17",
+      "bytes": 450296
+    },
+    "macos-arm64": {
+      "artifact_id": 16368978114,
+      "run_id": 48474616915,
+      "name": "macos-reports-48474616915",
+      "sha256": "56ea2f4dc789571c792023313f93ebec4b061239bed93cd893d4df267513f1ce",
+      "bytes": 126171
+    },
+    "linux-native": {
+      "artifact_id": 16367936017,
+      "run_id": 48474616915,
+      "name": "linux-native-reports-48474616915",
+      "sha256": "b8ecdcf1755b6c3f383b46dcd156f1e940e99e5958c0878f14d55649409e895e",
+      "bytes": 877785
+    }
+  },
+  "package_audits": {
+    "windows": {
+      "artifact_id": 16369392562,
+      "run_id": 48474616915,
+      "sha256": "9eb284cc111a1c525d16f9451a75146bf8ec2e16bf40daac2da78d8051797690",
+      "bytes": 177772845,
+      "archive": "ASR2RPP-Windows-x64.zip",
+      "wrapper_sha256": "53573d041d40dc8141d74081b4fd9c39c0f6b6adf0a721eab4643b00b4075f42",
+      "wrapper_bytes": 177773216,
+      "original_checksum_verified": true,
+      "zip_crc_verified": true,
+      "model_count": 22,
+      "default_asr": "anime-whisper",
+      "default_language": "ja",
+      "native_manifests_verified": 2,
+      "speech_runtimes": {
+        "speech_cpp-cpu": {
+          "files_verified": 9,
+          "executable_sha256": "85cef3f4976d6ef33b64dac9b71c591ae22c69f9ccbeae9fa6877db8f518d8d1",
+          "manifest_sha256": "28f34cf81517aaedd8bb14307faec58d904c64cf353c333e59400e9265d017ae",
+          "patches": [
+            {
+              "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+              "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+            }
+          ],
+          "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+          "upstream_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "version": "speech.cpp 0.15.0, C API 4.6",
+          "code_signing": null
+        },
+        "speech_cpp-vulkan": {
+          "files_verified": 9,
+          "executable_sha256": "222ca1256641ee077540c8973db15e694ce76c721d932d3f76aa715eba320cec",
+          "manifest_sha256": "9ac5f2d2264698d2e3b27de2bfc6eaab61ef52b0557544bbb49d7f06380a1d5e",
+          "patches": [
+            {
+              "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+              "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+            }
+          ],
+          "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+          "upstream_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "version": "speech.cpp 0.15.0, C API 4.6",
+          "code_signing": null
+        }
+      }
+    },
+    "macos": {
+      "artifact_id": 16368203613,
+      "run_id": 48474616915,
+      "sha256": "f8ca98387c4b956c8568acffd64cef429cb21d04786fdd954ff23cf5ff43415f",
+      "bytes": 109291515,
+      "archive": "ASR2RPP-macOS-arm64.zip",
+      "wrapper_sha256": "60575a42e76df1d04270cd7b94ed2bd94bbfd931082e56fee6378c21e4f6362c",
+      "wrapper_bytes": 109291897,
+      "original_checksum_verified": true,
+      "zip_crc_verified": true,
+      "model_count": 22,
+      "default_asr": "anime-whisper",
+      "default_language": "ja",
+      "native_manifests_verified": 2,
+      "speech_runtimes": {
+        "speech_cpp-cpu": {
+          "files_verified": 9,
+          "executable_sha256": "cd603a8b8dcdb42ef7f7128689de3c2f61446d728e5cb8417d726bcf6d136a1a",
+          "manifest_sha256": "3bf988462c3b4e343014dc3417cb821d437b90565b5fa0d34dc5167df13f5316",
+          "patches": [
+            {
+              "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+              "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+            }
+          ],
+          "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+          "upstream_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "version": "speech.cpp 0.15.0, C API 4.6",
+          "code_signing": "ad-hoc"
+        },
+        "speech_cpp-metal": {
+          "files_verified": 9,
+          "executable_sha256": "00875ed56e7b385fa0ce49a9f205b8e20e8f7576ab6c2dca4b8211728499926b",
+          "manifest_sha256": "99b7a7bedec63e953c394d9524bc8ee719dc842c7178104875a04462a686ecea",
+          "patches": [
+            {
+              "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+              "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+            }
+          ],
+          "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+          "upstream_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "version": "speech.cpp 0.15.0, C API 4.6",
+          "code_signing": "ad-hoc"
+        }
+      }
+    }
+  },
+  "evidence_inputs_sha256": {
+    "build-run.json": "a7efb5376c336a5431778c2e96c97513f7c8f391c74573b86e5f5d4d9993bfe7",
+    "build-jobs.json": "13d1141b5844afaeb2b8142f57511d525982dbc590abea3ccd7289229136b28e",
+    "artifacts.json": "4df7b58465f0feca9c6814325c65d35a87f1cae4808da4793227add0e99b8584",
+    "audit-summary.json": "661bee7506cf4d37d5967882820ba81e2b3c1397ce47c5a1fd9019119caf3059"
+  },
+  "limits": {
+    "cohere_gpu_inference_tested": false,
+    "all_catalog_models_tested": false,
+    "recognition_quality_remeasured_in_ci": false,
+    "reaper_playback_tested": false,
+    "windows_signed": false,
+    "macos_notarized": false
+  }
+}
