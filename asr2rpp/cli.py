@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 import threading
-from .catalog import load_catalog, resolve_model
+from .catalog import load_catalog, resolve_model, DEFAULT_ASR_MODEL
 from .pipeline import Stage
 from .timing import TimingSettings
 from .preprocessing import Settings, run_job
@@ -27,8 +27,8 @@ def main(argv=None):
     run.add_argument('files', nargs='+', type=Path)
     run.add_argument('--format', dest='formats', action='append', metavar='RPP,OTIO,JSON',
                      help='Output formats, comma-separated or repeatable; default: rpp')
-    run.add_argument('--asr', default='anime-whisper',
-                     help='ASR model ID (default: anime-whisper, language ja)')
+    run.add_argument('--asr', default=DEFAULT_ASR_MODEL,
+                     help=f'ASR model ID (default: {DEFAULT_ASR_MODEL}, language ja)')
     run.add_argument('--terms-file', type=Path, metavar='TXT',
                      help='UTF-8 glossary: one term per line, optionally TAB kana reading; model support required')
     run.add_argument('--diar', help='omit to disable diarization')

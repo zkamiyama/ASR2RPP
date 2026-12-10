@@ -1,22 +1,20 @@
-## ASR2RPP 0.5.0
+## ASR2RPP 0.6.0
 
 ### 新機能・修正
 
-- 音声認識モデルに **Cohere Transcribe 2.0（2B、Q8 GGUF）** を追加しました。モデル一覧では1項目だけ表示し、実行には `speech_cpp` providerを使います。初回のモデル取得は約2.29 GBです。
-- 日本語・中国語の文字がUTF-8のバイトトークンに分割されたとき、タイムスタンプ付与の対象から抜ける不具合に対応しました。speech.cpp v0.15.0の前処理にパッチを適用し、文字を復元してからCTCで時刻を推定します。隣接するトークンの時刻を補間する修正ではありません。
-- Cohereのnativeタイムスタンプ、VADによる発話区間、Qwen Forced Alignerによる整列を選べます。既定のASRは従来どおりAnime Whisper／jaです。
-- audio.cpp v0.9.8、whisper.cpp v1.9.6、PySide6 6.11.3、sherpa-onnx 2.0.4、オプションのCTranslate2 4.9.2などへ依存を更新しました。
+- Cohere Transcribe 2（2B Q8）をGUI・CLIの初期ASRに変更しました。初期言語は日本語です。保存済みのモデル・言語設定は維持し、Anime Whisperも引き続き選べます。
+- Cohereで異常な反復を検出した場合、該当する音声区間のデコードを打ち切り、温度と乱数シードを変えて最大9回再試行します。通常の区間はgreedy decodingのまま処理します。
+- 全試行に失敗したときは、最初のgreedy結果の反復末尾を1周期に縮約してCTC整列を試みます。整列できた場合は `repetition_truncated` として出力し、発話が欠落している可能性を警告します。整列できない結果に時刻を補うことはありません。
+- モデルパラメーターの「異常ループからの自動復旧」（`temperature_fallback`）でON/OFFを切り替えられます。Cohereの同梱TOMLでは既定でONです。v0.5.0のUTF-8 byte fallback修正も維持しています。
 
-### 精度と検証範囲
+### 検証範囲
 
-公開データの日本語読み上げ40音声で、修正前に時刻が欠けていた8種類の漢字（11出現）すべてに独立した区間が付きました。パッチ適用後のCohereはRPP・OTIO・JSONの全40件を書き出せました。文字誤り率はAnime Whisperが6.95%、Cohereが7.85%です。正解の対象語の両端が100 ms以内だった音声は、Anime Whisper＋Qwenが15/40件、修正後Cohereが21/40件でした。これは短い自然読み上げ音声のLinux CPUでの結果であり、長尺音声、アニメ演技、雑音下の性能やGPU上の精度を保証しません。
+通常音声でON/OFFの本文と時刻が一致すること、異常反復からの復旧、全試行失敗時の警告付き出力、既存の設定の保持を確認しました。反復検出やCTC整列の成立は、認識内容と時刻の正しさを保証するものではありません。音声条件によっては別のモデルや強制アライメントが適しています。
 
-[実測結果と再現手順](https://github.com/zkamiyama/ASR2RPP/tree/main/docs/validation/cohere-transcribe-2-speech-provider-20261210) · [原因と修正内容](https://github.com/zkamiyama/ASR2RPP/blob/main/docs/cohere-transcribe-2-timestamp-diagnosis.md) · [使い方](https://github.com/zkamiyama/ASR2RPP/blob/main/docs/cohere-transcribe-2.md)
-
-配布版はWindowsのCIテストとWindows・macOSの配布ジョブの成功を条件に、ZIPのcommit・バージョン・SHA-256を照合して公開します。Windows実機での全22モデル推論は必須にせず、CohereのGPU推論は未評価です。
+Windows・macOSの配布CIと、公開するZIPのバージョン・commit・SHA-256の照合を公開条件とします。全モデルの実機推論やCohereのGPU上の精度は検証範囲に含みません。配布物の検証記録は `VALIDATION-CI.json` を参照してください。
 
 ### インストール
 
-OSに合うZIPを新しいフォルダーに全展開し、ASR2RPP.exe / ASR2RPP.appを起動します。Windows x64（AVX2、CPU/Vulkan）とApple Silicon（macOS 14以降、CPU/Metal）向けです。Windows版は未署名、macOS版はad-hoc署名・未公証です。モデルの重みと未導入のFFmpegは別途取得します。音声は書き出しに埋め込まず参照するため、素材ファイルは同じ場所に置いてください。
+OSに合うZIPを新しいフォルダーに全展開して起動してください。Windows x64（AVX2、CPU/Vulkan）およびApple Silicon（macOS 14以降、CPU/Metal）向けです。Windows版は未署名、macOS版はad-hoc署名・未公証です。モデルの重みと未導入のFFmpegは別途取得します。Cohereの初回モデル取得は約2.29 GBです。
 
-English: Adds Cohere Transcribe 2.0 via a patched speech.cpp provider, fixes missing timestamps for UTF-8 byte-fallback characters, and updates native and Python dependencies. Anime Whisper remains the default ASR. Extract the complete ZIP before launching; model weights are downloaded separately.
+English: Makes Cohere Transcribe 2 the first-run ASR and adds optional, bounded temperature/seed fallback for repetitive decoding, with explicitly warned partial recovery when all retries fail. Saved settings and other models are preserved. Extract the complete ZIP; model weights are downloaded separately.

@@ -1,10 +1,10 @@
-"""The shipped first-run experience is Anime Whisper / ja, never a saved override."""
+"""The shipped first-run experience is Cohere Transcribe 2 / ja, never a saved override."""
 import json
 from pathlib import Path
 import pytest
 
 
-@pytest.mark.parametrize('extra,expected,language', [([], 'anime-whisper', 'ja'),
+@pytest.mark.parametrize('extra,expected,language', [([], 'cohere-transcribe-2', 'ja'),
     (['--asr','whisper-base','--asr-language','en'], 'whisper-base', 'en')])
 def test_cli_initial_model_and_explicit_override(tmp_path, monkeypatch, extra, expected, language):
     from asr2rpp import cli, providers
@@ -32,7 +32,7 @@ def test_first_run_gui_and_saved_choice(tmp_path, monkeypatch):
     window=MainWindow(prefs)
     try:
         config=window.current_settings()
-        assert config.asr.model_id=='anime-whisper' and config.asr.language=='ja'
+        assert config.asr.model_id=='cohere-transcribe-2' and config.asr.language=='ja'
         assert config.output_formats==('rpp',)
         window.asr.model.setCurrentIndex(window.asr.model.findData('whisper-base'))
         window.asr.language.setCurrentText('en')

@@ -13,6 +13,8 @@ import threading
 import tomllib
 from .atomic import file_lock, json_replace
 
+DEFAULT_ASR_MODEL = 'cohere-transcribe-2'
+
 
 class Cancelled(Exception):
     pass

@@ -19,6 +19,7 @@ from portable_runtime import copy_runtime_packs, audit_lightweight, verify_manif
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from asr2rpp import __version__
+from asr2rpp.catalog import DEFAULT_ASR_MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
 MACHO_MAGICS = {b'\xcf\xfa\xed\xfe', b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xcf',
@@ -152,7 +153,7 @@ def main():
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     meta = dict(version=__version__, commit=commit, platform='macos-arm64', minimum_macos='14.0',
                 output_formats=['rpp','otio','json'], export_schema_version=1,
-                default_asr='anime-whisper', default_language='ja',
+                default_asr=DEFAULT_ASR_MODEL, default_language='ja',
                 native_backends=['cpu', 'metal'], cuda_bundled=False, ctranslate2_bundled=False,
                 native_runtimes=['whisper_cpp', 'audio_cpp', 'speech_cpp'],
                 faster_whisper_bundled=False, model_weights_included=False, ffmpeg_bundled=False,

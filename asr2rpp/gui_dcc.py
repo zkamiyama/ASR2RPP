@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 
 from .catalog import (
     Cancelled, assets_root, cache_root, data_root, load_catalog, model_directory,
-    resolve_model, weights_root, custom_model_directory, checkpoint,
+    resolve_model, weights_root, custom_model_directory, checkpoint, DEFAULT_ASR_MODEL,
 )
 from .run_state import RETRYABLE, TERMINAL, RunLedger
 from .pipeline import MEDIA_EXTENSIONS, Stage
@@ -423,7 +423,8 @@ class StagePanel(QFrame):
             # A removed/broken selected model must not become a different model.
             self.model.setCurrentIndex(self.model.findData(selected))
         elif self.model.count():
-            self.model.setCurrentIndex(0)
+            preferred = self.model.findData(DEFAULT_ASR_MODEL) if self.task == 'asr' else -1
+            self.model.setCurrentIndex(preferred if preferred >= 0 else 0)
         self.model.blockSignals(False)
         self._model_changed()
 

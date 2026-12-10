@@ -21,6 +21,7 @@ INFO = {
     'options': [
         {'name': 'language', 'type': 'string', 'choices': ['ja', 'en'], 'default': 'auto'},
         {'name': 'timestamps', 'type': 'bool', 'default': False},
+        {'name': 'temperature_fallback', 'type': 'bool', 'default': False},
         {'name': 'transcript_mode', 'type': 'string', 'choices': ['verbatim', 'clean'], 'default': 'verbatim'},
     ],
 }
@@ -358,3 +359,68 @@ def test_stdout_capture_timeout_retains_output_file(tmp_path):
         adapters.run_process([sys.executable, '-c', 'import time; time.sleep(30)'], threading.Event(), lambda _: None,
             tmp_path / 'engine.log', timeout=.1, stdout_path=tmp_path / 'native.jsonl')
     assert (tmp_path / 'native.jsonl').is_file()
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_temperature_fallback_toml_default_and_override(tmp_path, monkeypatch, enabled):
+    from asr2rpp.catalog import load_catalog
+    shipped = Path(__file__).resolve().parents[1] / 'models'
+    models, errors = load_catalog(shipped)
+    assert not errors
+    selected = models['cohere-transcribe-2']
+    assert selected.parameters['temperature_fallback']['default'] is True
+    calls = fake_engine(monkeypatch)
+    params = {} if enabled else {'temperature_fallback': False}
+    req = Request('one', pcm(tmp_path / 'one.wav'))
+    batch = infer(tmp_path, [req], {'parameters': params}, selected=selected)
+    assert not batch.errors
+    assert ('--temperature-fallback=' + str(enabled).lower()) in calls[-1]
+    payload = json.loads((tmp_path/'work'/'one'/'request.json').read_text())
+    assert payload['temperature_fallback'] is enabled
+
+
+def test_temperature_fallback_rejects_old_binary_and_nonboolean(tmp_path, monkeypatch):
+    selected = model(parameters={'temperature_fallback': {'type': 'bool', 'default': True}})
+    info = deepcopy(INFO)
+    info['options'] = [o for o in info['options'] if o['name'] != 'temperature_fallback']
+    calls = fake_engine(monkeypatch, info=info)
+    req = Request('one', pcm(tmp_path/'one.wav'))
+    batch = infer(tmp_path, [req], selected=selected)
+    assert 'temperature_fallback' in str(batch.errors['one'])
+    assert [c[1] for c in calls] == ['info']
+    with pytest.raises(ValueError):
+        infer(tmp_path, [req], {'parameters': {'temperature_fallback': 1}}, selected=selected)
+
+
+@pytest.mark.parametrize('text_only', [True, False])
+def test_repetition_truncated_is_explicit_partial_with_warning(text_only):
+    raw = native()
+    raw['stop'] = 'repetition_truncated'
+    if text_only:
+        raw.pop('tokens')
+        raw.pop('segments')
+    with pytest.raises(ValueError):
+        speech_cpp.parse_result(raw, text_only=text_only)
+    result = speech_cpp.parse_result(raw, text_only=text_only, allow_truncated=True, duration=2)
+    assert result.text == raw['text']
+    assert any('Speech may be missing' in w for w in result.warnings)
+    assert len(result.units) == (0 if text_only else 4)
+    with pytest.raises(ValueError):
+        speech_cpp.parse_result(dict(raw, untimed='alignment failed'), text_only=text_only,
+                                allow_truncated=True)
+    with pytest.raises(ValueError):
+        speech_cpp.parse_result(dict(raw, stop='model_limit'), text_only=text_only,
+                                allow_truncated=True)
+
+
+def test_truncated_result_is_exportable_only_when_enabled(tmp_path, monkeypatch):
+    selected = model(parameters={'temperature_fallback': {'type': 'bool', 'default': True}})
+    def emit(argv, audio, output, cancel):
+        output.write_text(json.dumps(dict(native(audio[0]), stop='repetition_truncated')) + '\n')
+    fake_engine(monkeypatch, emit=emit)
+    req = Request('one', pcm(tmp_path/'one.wav'))
+    batch = infer(tmp_path, [req], selected=selected)
+    assert 'one' in batch.results and not batch.errors
+    assert any('Speech may be missing' in w for w in batch.results['one'].warnings)
+    batch = infer(tmp_path, [req], {'parameters': {'temperature_fallback': False}}, selected=selected)
+    assert 'one' in batch.errors and not batch.results

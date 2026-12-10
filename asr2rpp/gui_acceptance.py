@@ -15,7 +15,7 @@ def exercise(fixture, destination):
     from PySide6.QtCore import QSettings
     from PySide6.QtWidgets import QApplication
     from .gui_dcc import MainWindow, STYLE
-    from .catalog import digest
+    from .catalog import digest, DEFAULT_ASR_MODEL
 
     fixture = Path(fixture).resolve()
     if not fixture.is_file():
@@ -48,7 +48,7 @@ def exercise(fixture, destination):
         settings = window.current_settings()
         result.update(default_asr=settings.asr.model_id, default_language=settings.asr.language,
                       default_formats=list(settings.output_formats))
-        assert settings.asr.model_id == 'anime-whisper' and settings.asr.language == 'ja'
+        assert settings.asr.model_id == DEFAULT_ASR_MODEL and settings.asr.language == 'ja'
         assert settings.output_formats == ('rpp',)
         assert settings.preprocess is None and settings.align is None and settings.diar is None
         for key in ('otio', 'json'):

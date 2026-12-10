@@ -14,6 +14,10 @@
       {
         "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
         "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+      },
+      {
+        "path": "native/patches/speech-cpp-cohere-temperature-fallback.patch",
+        "sha256": "c045421215bd329b71b948b2675ff041ccb9a133e8df42f489883152e0be5a28"
       }
     ]
   },

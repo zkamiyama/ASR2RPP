@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "cohere-transcribe/alignment.h"
+#include "cohere-transcribe/decoder.h"
 #include "cohere-transcribe/words.h"
 #include "gguf.h"
 #include "model-file.h"
@@ -166,9 +167,41 @@ int main(int argc, char ** argv) {
             require(fallback.timed[i].word == full.ctc[i].word && near(fallback.timed[i].start, full.ctc[i].start)
                         && near(fallback.timed[i].end, full.ctc[i].end), "CTC fallback must not interpolate boundaries");
         }
+        require(fallback_attempt_count == 10, "one greedy plus nine retries");
+        std::vector<int32_t> cycle(15, 7);
+        require(!repetitive_suffix(cycle), "ordinary shorter repetition must not trigger");
+        cycle.push_back(7);
+        require(repetition_period(cycle) == 1 && trim_repetition(cycle) == std::vector<int32_t>{7},
+                "single-token loop is trimmed to one token");
+        cycle = {91, 92};
+        for (int i = 0; i < 8; ++i) { cycle.push_back(4); cycle.push_back(5); }
+        require(repetition_period(cycle) == 2 && trim_repetition(cycle) == std::vector<int32_t>({91,92,4,5}),
+                "cycle trim preserves the nonrepeating prefix");
+        cycle.push_back(6);
+        require(!repetitive_suffix(cycle) && trim_repetition(cycle) == cycle,
+                "do not trim nonrepetitive output");
+        std::mt19937_64 rng1(123), rng2(123);
+        const std::vector<float> choices{-10000.0f,-10000.1f,-10000.2f,-std::numeric_limits<float>::infinity()};
+        require(sample_token(choices, 0.0, rng1) == 0, "greedy is argmax");
+        bool alternative = false;
+        for (int i = 0; i < 100; ++i) {
+            const int32_t got = sample_token(choices, 0.4, rng1);
+            require(got == sample_token(choices, 0.4, rng2) && got >= 0 && got < 3,
+                    "seeded sampling must be deterministic and respect masked logits");
+            alternative |= got != 0;
+        }
+        require(alternative, "positive temperature permits alternatives");
+        const std::vector<double> expected_temperatures{0.,.2,.4,.4,.6,.6,.6,.8,.8,1.};
+        std::vector<uint64_t> seeds;
+        for (size_t i = 0; i < fallback_attempt_count; ++i) {
+            require(fallback_attempts[i].temperature == expected_temperatures[i], "temperature schedule");
+            seeds.push_back(fallback_seed(0, fallback_attempts[i]));
+        }
+        std::sort(seeds.begin(), seeds.end());
+        require(std::adjacent_find(seeds.begin(), seeds.end()) == seeds.end(), "attempt seeds must differ");
         std::filesystem::remove(path);
         std::cout << "{\"schema_version\":1,\"status\":\"passed\",\"word_cases\":" << word_cases
-                  << ",\"ctc_cases\":4,\"model_weights\":false,\"neural_inference\":false}\n";
+                  << ",\"ctc_cases\":4,\"fallback_checks\":true,\"model_weights\":false,\"neural_inference\":false}\n";
         return 0;
     } catch (const std::exception & e) {
         std::fprintf(stderr, "Cohere alignment regression: %s\n", e.what());

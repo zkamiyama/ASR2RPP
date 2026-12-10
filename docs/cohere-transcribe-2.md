@@ -2,7 +2,7 @@
 
 [モデル一覧](models.md) · [日本語ガイド](../README.ja.md) · [発話内容・時刻の精度比較](cohere-transcribe-2-comparison.md) · [上流の修正状況](cohere-transcribe-2-upstream-fix.md) · [開発手順](development.md)
 
-`cohere-transcribe-2`はspeech.cpp v0.15.0にUTF-8のbyte fallback前処理を修正するパッチを加え、Cohere Transcribe 2.0の2BモデルをQ8 GGUFで実行します。Cohereのモデル選択肢はこの1項目です。音声認識はローカルで行い、APIキーは不要です。GUIとCLIの既定モデルは引き続きAnime Whisperです。
+`cohere-transcribe-2`はspeech.cpp v0.15.0にUTF-8のbyte fallback前処理を修正するパッチを加え、Cohere Transcribe 2.0の2BモデルをQ8 GGUFで実行します。Cohereのモデル選択肢はこの1項目です。音声認識はローカルで行い、APIキーは不要です。GUIとCLIの初期モデルはCohere Transcribe 2です。保存済みのGUI設定は維持します。
 
 上流の未修正v0.15.0は日本語の時刻付き本文に文字を残しますが、byte fallbackで分割された文字は隣のtokenの時刻を共有します。本リポジトリのパッチはバイト列を復号してからCTCラベル化へ渡す修正です。文字を時刻付けの対象に戻すことと、正確な開始・終了時刻を得ることは分けて評価します。[原因診断と同じ40音声での比較](cohere-transcribe-2-timestamp-diagnosis.md)
 
@@ -23,7 +23,7 @@ WindowsのVulkan、macOSのMetal用ビルド手順は[開発ガイド](developme
 
 ## 発話内容と時刻
 
-逐語の`verbatim`を既定にしています。フィラーや繰り返しを省きたい場合は、モデルパラメーターの`transcript_mode`を`clean`に変更できます。speech.cpp経路で公開するモデルパラメーターはこの1項目で、旧audio.cppの`num_beams`や`max_tokens`などは受け付けません。言語・時刻の付け方・スレッド数はアプリの設定で選びます。精度を比較する際は、これらの設定を記録してください。
+逐語の`verbatim`を既定にしています。フィラーや繰り返しを省きたい場合は、モデルパラメーターの`transcript_mode`を`clean`に変更できます。speech.cpp経路では文字起こしモードに加えて異常ループからの自動復旧を設定できます。旧audio.cppの`num_beams`や`max_tokens`などは受け付けません。言語・時刻の付け方・スレッド数はアプリの設定で選びます。精度を比較する際は、これらの設定を記録してください。
 
 ```sh
 python -m asr2rpp.cli run recording.wav --asr cohere-transcribe-2 --asr-device cpu --asr-language ja --asr-params '{"transcript_mode":"clean"}' --format json
@@ -35,7 +35,26 @@ speech.cpp経路では言語を明示した場合も`auto`の場合も`token`と
 
 上流はCTCと境界推定を組み合わせて10 ms間隔の時刻を計算します。10 msは時刻の刻み幅であり、誤差が10 ms以内という意味ではありません。Cohere公式カードで時刻の評価対象とされている言語は英語・フランス語・オランダ語です。日本語の精度は別の音声と正解時刻で確認する必要があります。
 
-ASR2RPPは本文、時刻、上流の出力を一緒に保存します。認識が未完了の場合、要求した時刻を取得できない場合、tokenを連結した本文が全文を覆わない場合、不正な区間や音声長を超える区間がある場合は、時刻付きの書き出しをエラーにします。保存した診断用の`raw.json`とネイティブ出力には全文と失敗理由が残ります。全文を覆う検査に通ることは、各文字の時刻が正しいことの保証にはなりません。
+ASR2RPPは本文、時刻、上流の出力を一緒に保存します。認識が未完了の場合（警告付き反復縮約を除く）、要求した時刻を取得できない場合、tokenを連結した本文が全文を覆わない場合、不正な区間や音声長を超える区間がある場合は、時刻付きの書き出しをエラーにします。保存した診断用の`raw.json`とネイティブ出力には全文と失敗理由が残ります。全文を覆う検査に通ることは、各文字の時刻が正しいことの保証にはなりません。
+
+## 異常ループからの復旧
+
+モデルTOMLの temperature_fallback は既定でONです。各音声区間はgreedy decodingから始めます。同じtokenが16回連続するか、2〜8 tokenの列が8周期連続すると、その試行を打ち切ります。生成上限や要求した時刻付与に失敗した場合にも再試行します。正常な区間は再推論しません。
+
+| Temperature | 試行回数 |
+|---|---:|
+| 0.0（greedy） | 1 |
+| 0.2 | 1 |
+| 0.4 | 2 |
+| 0.6 | 3 |
+| 0.8 | 2 |
+| 1.0 | 1 |
+
+再試行は最大9回です。固定の乱数系列を使い、元の音響エンコーダー出力を再利用します。異常反復がなく正常終了し、CTCで時刻付けできる最初の再試行結果を採用します。CTC整列の成立は認識精度の保証ではありません。
+
+全試行に失敗した場合、最初のgreedy認識で検出した反復の末尾を1周期に縮約し、CTC整列を試みます。整列できた場合に限り、stop が "repetition_truncated" の結果と発話欠落の警告を出力します。反復が検出されなかった生成上限到達や、切り詰めても整列できない場合は失敗として扱います。時刻の補間は行いません。ログには該当区間と試行の結果を保存します。検出条件は経験則であり、本来の反復を誤検出する可能性もあります。
+
+比較するときはGUIのモデルパラメーターで「異常ループからの自動復旧」をOFFにするか、CLIの --asr-params に '{"temperature_fallback":false}' を指定してください。OFFでは従来のgreedy認識を行い、生成上限で停止した結果を復旧扱いにしません。この設定は対応するspeech.cpp実行環境が必要です。他のモデルのデコード設定は変更しません。
 
 ## VAD・Qwenとの組み合わせ
 
@@ -57,7 +76,7 @@ python -m asr2rpp.cli run recording.wav --asr cohere-transcribe-2 --asr-device c
 
 | 対象 | 固定値 |
 |---|---|
-| speech.cppの基点 | v0.15.0 / `13bb86b506776965308efc64808303d2fdc37cb7`。本リポジトリのUTF-8前処理パッチを適用 |
+| speech.cppの基点 | v0.15.0 / `13bb86b506776965308efc64808303d2fdc37cb7`。本リポジトリのUTF-8前処理・異常ループ復旧パッチを適用 |
 | audio.cpp（Qwenなど） | v0.9.8 / `423d43fc58b0ba993bbf23348b1bf2176c6f9c26` |
 | whisper.cpp | v1.9.6 / `96ec4d9823e9d0211944172da35f9f29134af990` |
 | speech.cpp用モデル | `sakasegawa/cohere-transcribe-2.0-GGUF` / `cohere-transcribe-2.1B-v2.0-Q8_0.gguf` |
@@ -72,7 +91,7 @@ Qt 6.12の公式サポート対象はmacOS 14.4以降です。ASR2RPPのmacOS 14
 
 ## 実行確認
 
-現行のパッチを適用したspeech.cppで、同じ日本語40音声をASR2RPPから実行し、RPP・OTIO・JSONを各40件生成しました。以前に欠けた8文字・11出現はすべて独立した1文字のnative区間を得ています。対象語の両境界を取得できた件数は未修正時の18/40から24/40へ増え、両端の誤差が100 ms以内の件数は15/40から21/40になりました。ASR本文は全件同じで、正規化CERは7.85%です。[修正後の結果・制限・再現手順](validation/cohere-transcribe-2-speech-provider-20261210/README.md)
+v0.5.0のUTF-8前処理パッチを適用したspeech.cppで、同じ日本語40音声をASR2RPPから実行し、RPP・OTIO・JSONを各40件生成しました。以前に欠けた8文字・11出現はすべて独立した1文字のnative区間を得ています。対象語の両境界を取得できた件数は未修正時の18/40から24/40へ増え、両端の誤差が100 ms以内の件数は15/40から21/40になりました。ASR本文は全件同じで、正規化CERは7.85%です。[修正後の結果・制限・再現手順](validation/cohere-transcribe-2-speech-provider-20261210/README.md)
 
 同じ修正済み実行環境で、VADとVAD後のQwenを各2音声で動かし、3形式すべての書き出しを確認しました。これは接続の確認であり、この2音声だけで精度の順位は決めません。Cohere自身のGPU推論とREAPERでの再生は今回の検証に含みません。[任意の時刻経路の記録](validation/cohere-transcribe-2-speech-provider-20261210/optional-smoke.json)
 

@@ -37,7 +37,8 @@ def test_shipped_cohere_has_one_model_using_speech_weights():
     assert selected.source['files'] == [filename]
     assert selected.source['sha256'][filename] == '1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a'
     assert selected.capabilities == {'timestamps':'token', 'speakers':False}
-    assert {s['key'] for s in specs_for(selected)} == {'transcript_mode'}
+    assert {s['key'] for s in specs_for(selected)} == {'transcript_mode', 'temperature_fallback'}
+    assert selected.parameters['temperature_fallback']['default'] is True
     assert [name for name in models if name.startswith('cohere-')] == ['cohere-transcribe-2']
     assert models['anime-whisper'].runtime == 'whisper_cpp'
 

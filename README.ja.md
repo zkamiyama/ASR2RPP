@@ -16,7 +16,7 @@
 3. 音声をウィンドウへドラッグします。初回は同梱の `examples/sample.wav`、**Whisper Base**、言語 **en**、追加工程OFF、**設定 → 時刻付与 → 自動**で試せます。
 4. **GO** を押します。必要なモデルと、未導入ならFFmpegを初回取得します。完了行をダブルクリックすると出力フォルダーが開きます。
 
-GUI・CLIの初期ASRは **Anime Whisper／ja** です。保存済みのモデル・言語設定は維持します。同梱サンプルは英語なので、その動作確認では明示的にWhisper Base／enを選んでください。Anime Whisperは比較的大きな日本語モデルの実験的変換版で、初回取得のサイズも異なります。
+GUI・CLIの初期ASRは **Cohere Transcribe 2 · 2B Q8／ja** です。時刻付与が「自動」の場合はモデルの時刻を使い、異常ループからの自動復旧を有効にします。保存済みのモデル・言語設定は維持します。同梱サンプルは英語なので、その動作確認ではWhisper Base／enを明示的に選んでください。Cohereのモデル重みは初回に約2.29 GBを取得します。
 
 自分の録音では言語を音声に合わせてください。標準の出力先は入力ファイルと同じ場所です。歯車が設定、地球ボタンが表示言語の切り替えです。初回取得にはネット接続が必要ですが、取得後の認識で録音をクラウドへ送信することはありません。
 
@@ -42,7 +42,7 @@ OTIOではトラックとクリップに `enabled=false` を記録します。�
 
 現在のソースには22種類のモデル定義があり、選んだモデルの重みだけを取得します。旧リリースのZIPは定義数が異なる場合があります。[モデル一覧](docs/models.md)で言語・サイズ・検証範囲を確認できます。同梱のCanary・Moonshineは日本語用ではありません。
 
-Cohere Transcribe 2の2B Q8モデルは`cohere-transcribe-2`の1項目です。speech.cpp v0.15.0にUTF-8のbyte fallback前処理を修正するパッチを加え、逐語の文字起こしを既定にしています。上流の未修正リリースが隣のtokenへ付けていた文字を、CTCで時刻を求める対象へ戻す修正です。本文の文字保持と時刻の精度は分けて評価します。[Cohereの使い方](docs/cohere-transcribe-2.md)、[日本語音声の精度比較](docs/cohere-transcribe-2-comparison.md)、[上流の修正状況](docs/cohere-transcribe-2-upstream-fix.md)を参照してください。
+Cohere Transcribe 2の2B Q8モデルは`cohere-transcribe-2`の1項目です。speech.cpp v0.15.0にUTF-8のbyte fallback前処理の修正と異常ループからの復旧処理を加え、逐語の文字起こしを既定にしています。異常があった区間だけ温度と乱数シードを変えて再試行します。再試行に失敗して反復を切り詰めた場合は、発話が欠落している可能性を警告します。上流の未修正リリースが隣のtokenへ付けていた文字を、CTCで時刻を求める対象へ戻す修正です。本文の文字保持と時刻の精度は分けて評価します。[Cohereの使い方](docs/cohere-transcribe-2.md)、[日本語音声の精度比較](docs/cohere-transcribe-2-comparison.md)、[上流の修正状況](docs/cohere-transcribe-2-upstream-fix.md)を参照してください。
 
 時刻の付け方は **設定 → 時刻付与**で選びます。TOMLの編集は不要です。
 

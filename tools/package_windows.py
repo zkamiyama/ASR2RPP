@@ -15,6 +15,7 @@ from package_worker import build_worker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from asr2rpp import __version__
+from asr2rpp.catalog import DEFAULT_ASR_MODEL
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -126,7 +127,7 @@ commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=Tr
     'native_runtimes': ['whisper_cpp', 'audio_cpp', 'speech_cpp'],
     'model_weights_included': False, 'cuda_bundled': False, 'ctranslate2_bundled': False, 'faster_whisper_bundled': False,
     'output_formats': ['rpp','otio','json'], 'export_schema_version': 1,
-    'default_asr': 'anime-whisper', 'default_language': 'ja',
+    'default_asr': DEFAULT_ASR_MODEL, 'default_language': 'ja',
     'model_schema_versions': [1,2], 'worker_protocol': 1,
     'timing_selection': 'user-settings', **native_source_metadata(package, 'win32'),
     'ffmpeg_bundled': False, 'model_definitions': 'exe-adjacent/models',
