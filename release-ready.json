@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
-  "tag": "v0.5.0",
-  "source_commit": "10ea727622fce5d35445ee30123c6d7b182a7aed",
-  "validation_sha256": "1aafa528769d44778a1c0417a84a83344c291183db8c9c872481d2aac412ad7b",
+  "tag": "v0.6.0",
+  "source_commit": "cea953299140e79c410b6591a148f9264c095d91",
+  "validation_sha256": "60d7b2a3375373032e36fdfd22fc492524e06529cffe483cc6ccff76c81374b3",
   "expected_model_ids": [
     "anime-whisper",
     "canary-180m-flash",
@@ -29,14 +29,14 @@
   ],
   "packages": {
     "windows": {
-      "artifact_id": 16369392562,
-      "run_id": 48474616915,
-      "sha256": "9eb284cc111a1c525d16f9451a75146bf8ec2e16bf40daac2da78d8051797690"
+      "artifact_id": 16413360842,
+      "run_id": 48551207722,
+      "sha256": "7f23f0cd2dbeafe4de0a4fd649bd6127b0c84588fd3d16f43bf91c6054eef43a"
     },
     "macos": {
-      "artifact_id": 16368203613,
-      "run_id": 48474616915,
-      "sha256": "f8ca98387c4b956c8568acffd64cef429cb21d04786fdd954ff23cf5ff43415f"
+      "artifact_id": 16409983008,
+      "run_id": 48551207722,
+      "sha256": "b8dc9b9544f5690c3f485756caaa7e3999c3b2d7026ded624207cedbb601e869"
     }
   }
 }
