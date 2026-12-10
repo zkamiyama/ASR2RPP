@@ -5,7 +5,7 @@ import json
 import sys
 import pytest
 from asr2rpp.platforms import backends, automatic_devices
-from tools.portable_runtime import runtime_packs, required_runtime_files, copy_runtime_packs, audit_lightweight, verify_runtime_files
+from tools.portable_runtime import runtime_packs, required_runtime_files, copy_runtime_packs, audit_lightweight, verify_runtime_files, native_source_metadata
 
 
 def test_platform_gpu_policy():
@@ -78,6 +78,54 @@ def test_portable_requires_speech_output_name_and_manifest_entry(tmp_path, platf
     (executable.parent/'build-manifest.json').write_text('{"files":{}}')
     with pytest.raises(ValueError, match='does not track executable.*speech_cpp-cpu'):
         verify_runtime_files(tmp_path, platform)
+
+
+@pytest.mark.parametrize('platform', ['win32', 'darwin'])
+@pytest.mark.parametrize('modified_runtime', [None, 'speech_cpp', 'audio_cpp'])
+def test_package_metadata_reports_actual_bundled_source_modifications(tmp_path, platform, modified_runtime):
+    expected = {}
+    for pack in runtime_packs(platform):
+        directory = tmp_path/'engines'/pack
+        directory.mkdir(parents=True)
+        if pack == 'python_worker':
+            # A Python worker has no native upstream source-modification flag.
+            (directory/'build-manifest.json').write_text('{"packages":{}}')
+            continue
+        runtime = pack.rsplit('-', 1)[0]
+        changed = runtime == modified_runtime
+        metadata = {'repository': 'example/' + runtime, 'commit': 'c' * 40,
+                    'upstream_modified': changed, 'patches': [], 'upstream_diff_sha256': None}
+        if changed:
+            metadata.update(patches=[{'path': 'native/patches/' + runtime + '.patch', 'sha256': 'a' * 64}],
+                            upstream_diff_sha256='d' * 64)
+        manifest = directory/'build-manifest.json'
+        manifest.write_text(json.dumps(metadata), encoding='utf-8')
+        if changed:
+            expected[pack] = {'manifest': manifest.relative_to(tmp_path).as_posix(),
+                              'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                              **{key: metadata[key] for key in ('repository', 'commit', 'patches', 'upstream_diff_sha256')}}
+    assert native_source_metadata(tmp_path, platform) == {
+        'upstream_cli_modified': modified_runtime is not None, 'modified_native_runtimes': expected}
+
+
+@pytest.mark.parametrize('flag', [None, 'false', 0])
+def test_package_metadata_rejects_unknown_modification_status(tmp_path, flag):
+    directory = tmp_path/'engines/whisper_cpp-cpu'
+    directory.mkdir(parents=True)
+    metadata = {} if flag is None else {'upstream_modified': flag}
+    (directory/'build-manifest.json').write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match='explicit upstream_modified boolean'):
+        native_source_metadata(tmp_path, 'win32')
+
+
+def test_package_metadata_rejects_patch_marked_as_unmodified(tmp_path):
+    directory = tmp_path/'engines/whisper_cpp-cpu'
+    directory.mkdir(parents=True)
+    (directory/'build-manifest.json').write_text(json.dumps({
+        'upstream_modified': False,
+        'patches': [{'path': 'native/patches/known.patch', 'sha256': 'a' * 64}]}))
+    with pytest.raises(ValueError, match='records patches but declares unmodified'):
+        native_source_metadata(tmp_path, 'win32')
 
 
 @pytest.mark.parametrize('name',['cudnn64_9.dll','cublas64_12.dll','cudart64_12.dll','ctranslate2.dll','faster_whisper.py','ggml-cuda.dll'])

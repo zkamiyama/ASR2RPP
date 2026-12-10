@@ -10,7 +10,7 @@ import sys
 import time
 from build_icons import build_icons
 from brand_windows import apply_icons
-from portable_runtime import copy_runtime_packs, audit_lightweight, verify_runtime_files
+from portable_runtime import copy_runtime_packs, audit_lightweight, verify_runtime_files, native_source_metadata
 from package_worker import build_worker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -128,7 +128,8 @@ commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=Tr
     'output_formats': ['rpp','otio','json'], 'export_schema_version': 1,
     'default_asr': 'anime-whisper', 'default_language': 'ja',
     'model_schema_versions': [1,2], 'worker_protocol': 1,
-    'timing_selection': 'user-settings', 'upstream_cli_modified': False, 'ffmpeg_bundled': False, 'model_definitions': 'exe-adjacent/models',
+    'timing_selection': 'user-settings', **native_source_metadata(package, 'win32'),
+    'ffmpeg_bundled': False, 'model_definitions': 'exe-adjacent/models',
     'icons_verified_executables': len(icon_records), 'documentation': ['README.md', 'README.ja.md'],
     'ffmpeg_resolution': 'custom-or-PATH-or-verified-user-download'}, indent=2), encoding='utf-8')
 (reports/'distribution-audit.json').write_text(json.dumps(audit_lightweight(package), indent=2))

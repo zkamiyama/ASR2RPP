@@ -61,6 +61,29 @@ def verify_runtime_files(package, platform):
             raise ValueError('Runtime manifest does not track executable: ' + str(relative))
 
 
+def native_source_metadata(package, platform):
+    """Describe upstream modifications from the manifests actually packaged."""
+    modified = {}
+    for pack in runtime_packs(platform):
+        if pack == 'python_worker':
+            continue
+        relative = Path('engines') / pack / 'build-manifest.json'
+        manifest = Path(package) / relative
+        metadata = json.loads(manifest.read_text(encoding='utf-8'))
+        changed = metadata.get('upstream_modified')
+        if type(changed) is not bool:
+            raise ValueError('Runtime manifest requires an explicit upstream_modified boolean: ' + str(relative))
+        if not changed and metadata.get('patches'):
+            raise ValueError('Runtime manifest records patches but declares unmodified upstream: ' + str(relative))
+        if changed:
+            modified[pack] = {
+                'manifest': relative.as_posix(), 'manifest_sha256': sha(manifest),
+                **{key: metadata[key] for key in ('repository', 'commit', 'patches', 'upstream_diff_sha256')
+                   if key in metadata},
+            }
+    return {'upstream_cli_modified': bool(modified), 'modified_native_runtimes': modified}
+
+
 def copy_runtime_packs(source, package, platform):
     """Copy only allowed packs into a fresh destination; never delete source caches."""
     destination = Path(package)/'engines'

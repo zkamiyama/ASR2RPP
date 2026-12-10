@@ -143,7 +143,7 @@ jobs:
             engines/speech_cpp-cpu/
             engines/speech_cpp-metal/
           key: mac-arm64-metal-v2-${{ hashFiles('tools/build_native.py', 'native/**') }}
-      - name: Build stock CLI and public-API helpers for CPU and Metal
+      - name: Build pinned runtimes and public-API helpers for CPU and Metal
         run: python tools/build_native.py whisper_cpp:cpu whisper_cpp:metal audio_cpp:cpu audio_cpp:metal speech_cpp:cpu speech_cpp:metal
         env:
           ASR2RPP_REUSE_VERIFIED_NATIVE: '1'

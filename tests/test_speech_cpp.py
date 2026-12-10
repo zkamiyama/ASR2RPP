@@ -346,7 +346,7 @@ def test_stdout_capture_preserves_bytes_and_logs_stderr_separately(tmp_path):
 
 def test_stdout_capture_cancellation_kills_process(tmp_path):
     cancel = threading.Event()
-    code = 'import sys,time; print("kept",flush=True); print("cancel now",file=sys.stderr,flush=True); time.sleep(30)'
+    code = 'import sys,time; sys.stdout.buffer.write(b"kept\\n"); sys.stdout.flush(); print("cancel now",file=sys.stderr,flush=True); time.sleep(30)'
     with pytest.raises(Cancelled):
         adapters.run_process([sys.executable, '-c', code], cancel, lambda line: cancel.set(),
             tmp_path / 'engine.log', stdout_path=tmp_path / 'native.jsonl')

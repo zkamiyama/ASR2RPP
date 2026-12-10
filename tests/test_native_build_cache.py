@@ -51,12 +51,13 @@ def declared_native_patch(tmp_path, monkeypatch):
     source = tmp_path/'source'
     source.mkdir()
     subprocess.run(['git', 'init', '-q', str(source)], check=True)
-    (source/'words.cpp').write_text('first\nsecond\n', encoding='utf-8')
+    subprocess.run(['git', 'config', 'core.autocrlf', 'false'], cwd=source, check=True)
+    (source/'words.cpp').write_text('first\nsecond\n', encoding='utf-8', newline='\n')
     subprocess.run(['git', 'add', 'words.cpp'], cwd=source, check=True)
     subprocess.run(['git', '-c', 'user.name=Native Test', '-c', 'user.email=native@example.invalid',
                     '-c', 'commit.gpgsign=false', 'commit', '-qm', 'base'], cwd=source, check=True)
     patch = tmp_path/'fix.patch'
-    patch.write_text('--- a/words.cpp\n+++ b/words.cpp\n@@ -1,2 +1,2 @@\n first\n-second\n+fixed\n', encoding='utf-8')
+    patch.write_text('--- a/words.cpp\n+++ b/words.cpp\n@@ -1,2 +1,2 @@\n first\n-second\n+fixed\n', encoding='utf-8', newline='\n')
     entry = {'path': 'fix.patch', 'sha256': hashlib.sha256(patch.read_bytes()).hexdigest()}
     monkeypatch.setattr(builder, 'ROOT', tmp_path)
     monkeypatch.setattr(builder, 'LOCK', {'example': {'patches': [entry]}})
@@ -79,7 +80,7 @@ def test_native_patch_is_verified_and_repeated_builds_are_idempotent(declared_na
     assert builder.apply_source_patches(source, specs) == result
     assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source) == base
     assert not subprocess.check_output(['git', 'diff', '--cached'], cwd=source)
-    patch.write_text(patch.read_text().replace('+fixed', '+other'))
+    patch.write_text(patch.read_text().replace('+fixed', '+other'), encoding='utf-8', newline='\n')
     with pytest.raises(ValueError, match='patch checksum mismatch'):
         builder.patches_for('example')
 

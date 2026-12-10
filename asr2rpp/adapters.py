@@ -98,7 +98,7 @@ def run_process(argv: list[str], cancel: threading.Event, progress, log: Path,
     started = time.monotonic()
     last_flush = started
     with ExitStack() as files:
-        handle = files.enter_context(log.open('w', encoding='utf-8'))
+        handle = files.enter_context(log.open('w', encoding='utf-8', newline=''))
         output = subprocess.PIPE
         if stdout_path is not None:
             stdout_path = Path(stdout_path)

@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 from package_worker import build_worker
-from portable_runtime import copy_runtime_packs, audit_lightweight, verify_manifests, verify_runtime_files
+from portable_runtime import copy_runtime_packs, audit_lightweight, verify_manifests, verify_runtime_files, native_source_metadata
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from asr2rpp import __version__
@@ -157,7 +157,8 @@ def main():
                 native_runtimes=['whisper_cpp', 'audio_cpp', 'speech_cpp'],
                 faster_whisper_bundled=False, model_weights_included=False, ffmpeg_bundled=False,
                 model_definitions='app/Contents/Resources/models', model_schema_versions=[1, 2],
-                worker_protocol=1, code_signing='ad-hoc; not notarized', upstream_cli_modified=False)
+                worker_protocol=1, code_signing='ad-hoc; not notarized',
+                **native_source_metadata(resources, 'darwin'))
     (resources/'version.json').write_text(json.dumps(meta, indent=2))
     (reports/'distribution-audit.json').write_text(json.dumps(audit, indent=2))
     run('codesign', '--force', '--sign', '-', '--timestamp=none', app)
