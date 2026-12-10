@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -94,7 +95,7 @@ def resolve(runtime, device, custom=''):
         if registered:
             return registered
     suffix = '.exe' if sys.platform == 'win32' else ''
-    name = {'whisper_cpp':'whisper-cli', 'audio_cpp':'audiocpp_cli'}.get(runtime, 'asr2rpp-worker')
+    name = {'whisper_cpp':'whisper-cli', 'audio_cpp':'audiocpp_cli', 'speech_cpp':'speech'}.get(runtime, 'asr2rpp-worker')
     for root in [package_root() / 'engines', Path(sys.executable).parent / 'engines', assets_root() / 'engines']:
         directories = [root / f'{runtime}-{candidate}' for candidate in devices]
         if runtime == 'sherpa_onnx':
@@ -120,6 +121,70 @@ def command(runtime, binary):
     return [str(binary)]
 
 
+def _speech_query(binary, arguments, cancel):
+    """Read the CLI contract without fetching a model or loading its weights."""
+    from .adapters import process_environment
+    from .catalog import checkpoint
+    checkpoint(cancel)
+    kwargs = {'creationflags':subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+    result = subprocess.run([str(binary), *arguments], capture_output=True, text=True,
+        encoding='utf-8', errors='strict', timeout=30, env=process_environment(Path(binary)), **kwargs)
+    checkpoint(cancel)
+    if result.returncode:
+        raise RuntimeError(f'speech.cpp probe failed: {result.stderr[-400:]}')
+    if len(result.stdout) + len(result.stderr) > 2 * 1024**2:
+        raise ValueError('Oversized speech.cpp capabilities')
+    return result.stdout
+
+
+def _speech_devices(binary, cancel):
+    value = json.loads(_speech_query(binary, ['devices', '--json'], cancel))
+    if not isinstance(value, dict) or not isinstance(value.get('devices'), list):
+        raise ValueError('Unsupported speech.cpp device schema')
+    devices = value['devices']
+    if not devices or any(not isinstance(item, dict) or not isinstance(item.get('name'), str)
+           or not item['name'] or item.get('kind') not in {'cpu', 'gpu', 'igpu'}
+           for item in devices):
+        raise ValueError('Invalid speech.cpp device entry')
+    if len({item['name'] for item in devices}) != len(devices):
+        raise ValueError('Duplicate speech.cpp device names')
+    return devices
+
+
+def _speech_backend(name):
+    name = name.casefold()
+    return next((backend for backend in ('vulkan', 'metal', 'cuda') if name.startswith(backend)), None)
+
+
+def speech_device(binary, requested='auto', cancel=None):
+    """Map an app backend to an advertised ggml device; never silently use CPU for GPU."""
+    cancel = cancel or threading.Event()
+    validate_backend(requested)
+    if requested in {'auto', 'cpu'}:
+        return requested
+    for device in _speech_devices(binary, cancel):
+        if device['kind'] != 'cpu' and _speech_backend(device['name']) == requested:
+            return device['name']
+    raise ValueError(f'speech.cpp has no available {requested} device; choose an installed backend or CPU')
+
+
+def _speech_capabilities(binary, cancel):
+    version = _speech_query(binary, ['--version'], cancel).strip()
+    match = re.fullmatch(r'speech\.cpp (\d+\.\d+\.\d+)(?:[^,]*), C API (\d+)\.(\d+)', version)
+    if not match or int(match[2]) != 4 or int(match[3]) < 6:
+        raise ValueError('speech_cpp requires speech.cpp with C API 4.6 or a compatible 4.x release')
+    help_text = _speech_query(binary, ['asr', '--help'], cancel)
+    if any(option not in help_text for option in ('--format', '--timestamps', '--transcript-mode', '--device')):
+        raise ValueError('Unsupported speech.cpp ASR CLI contract')
+    devices = _speech_devices(binary, cancel)
+    supported = sorted({'cpu' for d in devices if d['kind'] == 'cpu'} | {backend for d in devices
+        if d['kind'] != 'cpu' and (backend := _speech_backend(d['name']))})
+    return {'schema_version':1, 'version':version, 'native_devices':devices,
+            'probe_scope':'ASR2RPP CLI adapter; model architecture and options checked by speech info before inference',
+            'loaders':{'cohere-transcribe':{'tasks':{'asr':['offline']},
+                                           'timestamps':['token'], 'devices':supported}}}
+
+
 def probe(runtime, device='auto', custom='', cancel=None):
     """Probe the real executable; never infer model support from a filename."""
     from .adapters import process_environment
@@ -131,26 +196,31 @@ def probe(runtime, device='auto', custom='', cancel=None):
     key = (runtime, str(binary.resolve()), fingerprint)
     if key in _PROBES:
         return dict(_PROBES[key], requested_device=device)
-    args = command(runtime, binary)
-    args += ['--list-loaders', '--json'] if runtime == 'audio_cpp' else ['--help'] if runtime == 'whisper_cpp' else ['--capabilities']
-    kwargs = {'creationflags':subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
-    result = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='strict',
-                            timeout=30, env=process_environment(binary), **kwargs)
-    checkpoint(cancel)
-    if result.returncode:
-        raise RuntimeError(f'Runtime capability probe failed ({binary.name}): {result.stderr[-400:]}')
-    if len(result.stdout) + len(result.stderr) > 2*1024**2:
-        raise ValueError('Oversized runtime capabilities')
-    if runtime == 'whisper_cpp':
-        data = {'schema_version':1, 'loaders':{'whisper':{'tasks':{'asr':['offline']}}},
-                'help':result.stdout + result.stderr}
+    if runtime == 'speech_cpp':
+        data = _speech_capabilities(binary, cancel)
     else:
-        data = json.loads(result.stdout)
-        if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data.get('schema_version') != 1 or not isinstance(data.get('loaders'), dict):
-            raise ValueError('Unsupported runtime capability schema')
+        args = command(runtime, binary)
+        args += ['--list-loaders', '--json'] if runtime == 'audio_cpp' else ['--help'] if runtime == 'whisper_cpp' else ['--capabilities']
+        kwargs = {'creationflags':subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+        result = subprocess.run(args, capture_output=True, text=True, encoding='utf-8', errors='strict',
+                                timeout=30, env=process_environment(binary), **kwargs)
+        checkpoint(cancel)
+        if result.returncode:
+            raise RuntimeError(f'Runtime capability probe failed ({binary.name}): {result.stderr[-400:]}')
+        if len(result.stdout) + len(result.stderr) > 2*1024**2:
+            raise ValueError('Oversized runtime capabilities')
+        if runtime == 'whisper_cpp':
+            data = {'schema_version':1, 'loaders':{'whisper':{'tasks':{'asr':['offline']}}},
+                    'help':result.stdout + result.stderr}
+        else:
+            data = json.loads(result.stdout)
+            if not isinstance(data, dict) or type(data.get('schema_version')) is not int or data.get('schema_version') != 1 or not isinstance(data.get('loaders'), dict):
+                raise ValueError('Unsupported runtime capability schema')
     manifest = binary.parent/'build-manifest.json'
     build = json.loads(manifest.read_text(encoding='utf-8')) if manifest.is_file() else {}
     info = dict(runtime=runtime, binary=str(binary.resolve()), sha256=fingerprint, capabilities=data,
-                build={k:build[k] for k in ('repository','commit','backend','build_recipe_sha256','cuda_architectures','packages') if k in build})
+                build={k:build[k] for k in ('repository','commit','backend','build_recipe_sha256',
+                       'cuda_architectures','packages','patches','upstream_modified',
+                       'upstream_diff_sha256','submodules','cmake_target','executable') if k in build})
     _PROBES[key] = info
     return dict(info, requested_device=device)

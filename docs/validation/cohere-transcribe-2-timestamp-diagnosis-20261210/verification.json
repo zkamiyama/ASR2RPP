@@ -1,0 +1,11 @@
+{
+  "asset_and_benchmark_sha256_verified": true,
+  "tokenizers_version": "0.23.1",
+  "expected_character_audit_matches": true,
+  "expected_all40_coverage_matches": true,
+  "official_target_matches_observed_timed_text_count": 40,
+  "official_missing_characters_with_nonempty_labels": 0,
+  "grouped_missing_characters_with_nonempty_labels": 8,
+  "audio_inference_performed": false,
+  "timestamps_generated": false
+}

@@ -27,11 +27,15 @@ def capabilities(binary, work, cancel, progress):
     run_process([str(path), '--help'], cancel, lambda _: None, log, timeout=30)
     text = log.read_text(encoding='utf-8')
     found = frozenset(x for x in ('ASR2RPP_PCM_PLAN_V1','ASR2RPP_RESPONSE_V1','ASR2RPP_PCM_RESULT_V1') if x in text)
-    # The unmodified pinned runtime has documented-in-source @response support.
+    # Both verified upstream revisions implement one argument per response line.
     manifest = path.parent/'build-manifest.json'
     if not found and manifest.is_file():
         meta = json.loads(manifest.read_text(encoding='utf-8'))
-        if meta.get('repository') == 'ggml-org/whisper.cpp' and meta.get('commit') == 'a664346ea5c6dddff3e61a2b7b32dd4514613f50':
+        if (meta.get('repository') == 'ggml-org/whisper.cpp'
+                and meta.get('commit') in {
+                    'a664346ea5c6dddff3e61a2b7b32dd4514613f50',
+                    '96ec4d9823e9d0211944172da35f9f29134af990',
+                }):
             found = frozenset({'ASR2RPP_RESPONSE_V1'})
     with _LOCK:
         if len(_CACHE)>32:

@@ -2,7 +2,8 @@ name: ASR2RPP application
 on:
   push:
     branches: [main, feat/provider-timing-runtime, feat/queue-gui, feat/vad-region-timestamps, feat/pipeline-performance, fix/restart-catalog]
-    paths: ['asr2rpp/**', 'native/**', 'rpp_writer.py', 'models/**', 'assets/**', 'tests/**', 'tools/**', 'THIRD_PARTY.md', 'README.md', 'README.ja.md', '.gitattributes', 'docs/**', '*.py', 'pyproject.toml', '.github/workflows/app.yml', 'ci-trigger.txt']
+    # Release evidence describes an existing build and does not need a new one.
+    paths: ['asr2rpp/**', 'native/**', 'rpp_writer.py', 'models/**', 'assets/**', 'tests/**', 'tools/**', 'THIRD_PARTY.md', 'README.md', 'README.ja.md', '.gitattributes', 'docs/**', '*.py', 'pyproject.toml', '.github/workflows/app.yml', 'ci-trigger.txt', '!docs/validation/ci-*.json']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -22,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y libegl1 libopengl0 libxkbcommon0 fonts-noto-cjk
-      - run: python -m pip install pytest PySide6==6.8.3 numpy safetensors opentimelineio==0.18.1
+      - run: python -m pip install ".[dev,workers]"
       - name: Native PCM protocol and numeric equivalence tests
         run: |
           cmake -S native -B build/pcm-tests
@@ -69,16 +70,18 @@ jobs:
             engines/whisper_cpp-vulkan/
             engines/audio_cpp-cpu/
             engines/audio_cpp-vulkan/
+            engines/speech_cpp-cpu/
+            engines/speech_cpp-vulkan/
             build/native/whisper_cpp/samples/
-          key: win-native-vulkan-only-v3-${{ hashFiles('tools/build_native.py', 'native/**') }}
-          restore-keys: win-native-vulkan-only-v3-
+          key: win-native-vulkan-only-v4-${{ hashFiles('tools/build_native.py', 'native/**') }}
+          restore-keys: win-native-vulkan-only-v4-
       - name: Install Vulkan SDK for native runtime builds
         shell: pwsh
         run: |
           choco install vulkan-sdk --version=1.4.350 -y --no-progress
           "VULKAN_SDK=C:\VulkanSDK\1.4.350.0" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "C:\VulkanSDK\1.4.350.0\Bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-      - run: python tools/build_native.py whisper_cpp:cpu whisper_cpp:vulkan audio_cpp:cpu audio_cpp:vulkan
+      - run: python tools/build_native.py whisper_cpp:cpu whisper_cpp:vulkan audio_cpp:cpu audio_cpp:vulkan speech_cpp:cpu speech_cpp:vulkan
         env:
           ASR2RPP_REUSE_VERIFIED_NATIVE: '1'
       - run: python tools/package_windows.py
@@ -138,9 +141,11 @@ jobs:
             engines/whisper_cpp-metal/
             engines/audio_cpp-cpu/
             engines/audio_cpp-metal/
-          key: mac-arm64-metal-v1-${{ hashFiles('tools/build_native.py', 'native/**') }}
-      - name: Build stock CLI and public-API helpers for CPU and Metal
-        run: python tools/build_native.py whisper_cpp:cpu whisper_cpp:metal audio_cpp:cpu audio_cpp:metal
+            engines/speech_cpp-cpu/
+            engines/speech_cpp-metal/
+          key: mac-arm64-metal-v2-${{ hashFiles('tools/build_native.py', 'native/**') }}
+      - name: Build pinned runtimes and public-API helpers for CPU and Metal
+        run: python tools/build_native.py whisper_cpp:cpu whisper_cpp:metal audio_cpp:cpu audio_cpp:metal speech_cpp:cpu speech_cpp:metal
         env:
           ASR2RPP_REUSE_VERIFIED_NATIVE: '1'
       - name: Preserve verified native build before package tests
@@ -152,7 +157,9 @@ jobs:
             engines/whisper_cpp-metal/
             engines/audio_cpp-cpu/
             engines/audio_cpp-metal/
-          key: mac-arm64-metal-v1-${{ hashFiles('tools/build_native.py', 'native/**') }}
+            engines/speech_cpp-cpu/
+            engines/speech_cpp-metal/
+          key: mac-arm64-metal-v2-${{ hashFiles('tools/build_native.py', 'native/**') }}
       - name: Freeze, ad-hoc sign and relocate-test the complete app
         run: python tools/package_macos.py
       - uses: actions/upload-artifact@v4
@@ -193,7 +200,24 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
       - run: python -m pip install .
-      - run: python tools/build_native.py whisper_cpp
+      - run: python tools/build_native.py whisper_cpp:cpu speech_cpp:cpu
+      - name: Probe built speech.cpp without model downloads
+        run: |
+          mkdir -p reports
+          engines/speech_cpp-cpu/speech --version
+          engines/speech_cpp-cpu/speech devices --json
+          python -m asr2rpp.cli runtimes probe --provider speech_cpp --device cpu > reports/speech-cpu-probe.json
+      - name: Check byte fallback and CTC constraints without model weights
+        run: |
+          speech_source=build/native/speech_cpp
+          speech_build="$speech_source/build-cpu"
+          c++ -std=c++17 -O2 \
+            -I "$speech_source/src/common" -I "$speech_source/src/families" -I "$speech_source/ggml/include" \
+            native/speech_alignment_check.cpp \
+            "$speech_build/libcoheretranscribe.a" "$speech_build/libspeechcommon.a" \
+            "$speech_build/ggml/src/libggml.a" "$speech_build/ggml/src/libggml-cpu.a" \
+            "$speech_build/ggml/src/libggml-base.a" -pthread -o reports/speech-alignment-check
+          reports/speech-alignment-check reports/speech-alignment-fixture > reports/speech-alignment-check.json
       - run: python -m asr2rpp.cli models install whisper-base
       - run: |
           mkdir -p reports
@@ -229,6 +253,7 @@ jobs:
           name: linux-local-validation-kit-${{ github.run_id }}
           path: |
             engines/whisper_cpp-cpu/
+            engines/speech_cpp-cpu/
             build/runtime-home/weights/whisper-base/
           retention-days: 3
           compression-level: 1

@@ -49,6 +49,35 @@ def test_model_constraints_are_data_driven(tmp_path):
     assert models["derived"].disabled_parameters == frozenset({"initial_prompt"})
 
 
+def test_restored_cohere_settings_drop_obsolete_audio_parameters(tmp_path, monkeypatch):
+    import json
+    if not os.environ.get('QT_QPA_PLATFORM'):
+        monkeypatch.setenv('QT_QPA_PLATFORM', 'offscreen')
+    pytest.importorskip('PySide6')
+    from PySide6.QtCore import QSettings
+    from PySide6.QtWidgets import QApplication
+    from asr2rpp.gui_dcc import MainWindow
+    monkeypatch.setenv('ASR2RPP_HOME', str(tmp_path / 'home'))
+    monkeypatch.setenv('ASR2RPP_DISABLE_RUNTIME_BOOTSTRAP', '1')
+    app = QApplication.instance() or QApplication([])
+    prefs = QSettings(str(tmp_path / 'prefs.ini'), QSettings.Format.IniFormat)
+    prefs.setValue('asr/model', 'cohere-transcribe-2')
+    prefs.setValue('asr/parameters', json.dumps({'transcript_mode':'clean', 'max_tokens':512,
+                                               'num_beams':2, 'audio_chunk_mode':'auto'}))
+    prefs.setValue('runtime_default/audio_cpp', 'cpu')
+    window = MainWindow(preferences=prefs)
+    try:
+        assert window.asr.model.currentData() == 'cohere-transcribe-2'
+        assert window.asr.parameters == {'transcript_mode':'clean'}
+        assert window.runtime_defaults['speech_cpp'] == 'cpu'
+        window.asr.parameters['max_tokens'] = 1024
+        window.reload_catalog()
+        assert window.asr.parameters == {'transcript_mode':'clean'}
+    finally:
+        window.close()
+        app.processEvents()
+
+
 def test_anime_whisper_prompt_constraint_is_declared_in_toml():
     from pathlib import Path
     from asr2rpp.catalog import load_catalog
@@ -143,7 +172,8 @@ def test_dcc_gui_structure_and_screens(tmp_path, monkeypatch):
 
     assert window.windowTitle() == "ASR2RPP"
     from asr2rpp.platforms import preferred_gpu, backends
-    assert window.runtime_defaults == {"whisper_cpp": preferred_gpu(), "audio_cpp": preferred_gpu()}
+    assert window.runtime_defaults == {"whisper_cpp": preferred_gpu(), "audio_cpp": preferred_gpu(),
+                                       "speech_cpp": preferred_gpu()}
     assert window.run_button.text() == "GO"
     assert isinstance(window.run_button, QPushButton)
     assert window.run_button.icon().isNull()
@@ -263,6 +293,7 @@ def test_dcc_gui_structure_and_screens(tmp_path, monkeypatch):
     assert dialog.temp_dir.placeholderText()
     assert [dialog.whisper_backend.itemData(i) for i in range(dialog.whisper_backend.count())] == list(backends())
     assert [dialog.audio_backend.itemData(i) for i in range(dialog.audio_backend.count())] == list(backends())
+    assert [dialog.speech_backend.itemData(i) for i in range(dialog.speech_backend.count())] == list(backends())
     dialog.grab().save(str(reports / "settings-dcc.png"))
     dialog.close()
     window.close()

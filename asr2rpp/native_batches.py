@@ -75,6 +75,9 @@ def whisper_many(model, weights, requests, work, options, cancel, progress, max_
 def audio_many(model, weights, requests, work, options, cancel, progress, max_bytes):
     from .alignment import chunks_by_size
     from .text_requests import checked_text
+    if model.family == 'cohere_asr2':
+        from .cohere_transcribe import infer_many
+        return infer_many(model, weights, requests, work, options, cancel, progress, max_bytes)
     if profile(model).output == 'custom':
         return custom_many(model, weights, requests, work, options, cancel, progress, max_bytes)
     work = Path(work)

@@ -1,0 +1,163 @@
+{
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical_cpus": 9,
+  "memory_kib": 10206444,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "packages": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5"
+    },
+    {
+      "name": "asr2rpp",
+      "version": "0.4.0"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "name": "cmake",
+      "version": "4.5.1"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1"
+    },
+    {
+      "name": "ninja",
+      "version": "1.13.2"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5"
+    },
+    {
+      "name": "opentimelineio",
+      "version": "0.18.1"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0"
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.1"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0"
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3"
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11"
+    },
+    {
+      "name": "pyside6",
+      "version": "6.11.3"
+    },
+    {
+      "name": "pyside6-addons",
+      "version": "6.11.3"
+    },
+    {
+      "name": "pyside6-essentials",
+      "version": "6.11.3"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1"
+    },
+    {
+      "name": "sherpa-onnx",
+      "version": "2.0.4"
+    },
+    {
+      "name": "sherpa-onnx-core",
+      "version": "2.0.4"
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.11.3"
+    },
+    {
+      "name": "soundfile",
+      "version": "0.14.0"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0"
+    }
+  ],
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "git_commit": "4c9a5159ae20d1a95d0466db7623533c1b6f4f73",
+  "test_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "711",
+    "time": "14.126",
+    "timestamp": "2026-12-10T00:43:04.407869+09:00"
+  },
+  "native_build": {
+    "linux_cpu": "success",
+    "pcm_ctest": "1/1 passed",
+    "audio_cpp_commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",
+    "whisper_cpp_commit": "96ec4d9823e9d0211944172da35f9f29134af990"
+  },
+  "schema_version": 1,
+  "execution_date_jst": "2026-12-10",
+  "source_environment_sha256": "212c1d274fc9ab5299c91d7b78829824c5668f1f85907df83c72790a6a623d92",
+  "publication_changes": [
+    "Omitted transient hostname",
+    "Moved CI details to ci.json",
+    "Added verification scope; package versions unchanged"
+  ],
+  "inference": {
+    "backend": "cpu",
+    "threads_per_stage": 8,
+    "same_host_for_all_systems": true,
+    "parallel_runs": true,
+    "runtime_comparison_valid": false,
+    "reason": "Concurrent inference caused CPU contention; this study evaluates text and timing accuracy only."
+  },
+  "validation": {
+    "local_python_tests": {
+      "passed": 711,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local_native_pcm_ctest": {
+      "passed": 1,
+      "failed": 0
+    },
+    "cohere_real_model_smoke": "RPP, OTIO and JSON from JP_S001_29; see cohere-format-smoke.json",
+    "sherpa_onnx_2_0_4_real_model_smoke": "ReazonSpeech CPU on JP_S001_29; JSON export completed",
+    "cohere_real_model_benchmark": "40 input clips; 40 ASR texts recovered; 32 timed exports completed; 8 timestamp coverage errors retained",
+    "cohere_gpu_inference_tested": false,
+    "optional_ctranslate2_4_9_2_runtime_tested": false,
+    "ci": "ci.json"
+  }
+}

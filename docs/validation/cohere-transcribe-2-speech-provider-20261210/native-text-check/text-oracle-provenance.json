@@ -1,0 +1,51 @@
+{
+  "scope": "Official processor text methods and helpers by unmodified AST plus Rust tokenizers; no full processor, acoustic heads, neural inference or measured timestamps.",
+  "transformers_pull_request": "https://github.com/huggingface/transformers/pull/51946",
+  "transformers_commit": "cd05285774cb7be5f6ae017b74d082d4d570f02a",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "unicode_version": "15.0.0",
+  "tokenizers_version": "0.23.1",
+  "selected_ast_sha256": "8eeaf7c1fbdcb0e63825c6b3216a1d4f97a4be6164e76925f7dc173021aaca83",
+  "inputs": {
+    "processor": {
+      "file": "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/sources/processing_cohere_asr_v2-pr51946.py",
+      "sha256": "2e06bbc51a9f1c29e0131109e397082271cb52ce864f4efbaeb263abc4497181"
+    },
+    "main_tokenizer": {
+      "file": "/workspace/scratch/8e287b6aa164/research/cohere-timestamp-byte-fallback/sources/hf-tokenizer.json",
+      "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+    },
+    "alignment_tokenizer": {
+      "file": "/workspace/scratch/8e287b6aa164/research/cohere-timestamp-byte-fallback/sources/hf-alignment-tokenizer.json",
+      "sha256": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587"
+    },
+    "saved_predictions": {
+      "file": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+      "sha256": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53"
+    },
+    "generator": {
+      "file": "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/generate_text_oracle.py",
+      "sha256": "a00e5ae072472ed1c9f84be8ae8891811ebaf5038c4aee43ac3248320cc047a4"
+    }
+  },
+  "output": {
+    "file": "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/text-cases.json",
+    "sha256": "69df182cb31e4589465cf943a2bf9a2e674b4cd723ab085cc06afe2064c45534"
+  },
+  "case_count": 75,
+  "word_count": 475,
+  "command": [
+    "/workspace/scratch/8e287b6aa164/investigation/speech-provider-env/bin/python",
+    "research/cohere-upstream-fix/native-review/generate_text_oracle.py",
+    "--processor",
+    "research/cohere-upstream-fix/sources/processing_cohere_asr_v2-pr51946.py",
+    "--tokenizer",
+    "research/cohere-timestamp-byte-fallback/sources/hf-tokenizer.json",
+    "--alignment-tokenizer",
+    "research/cohere-timestamp-byte-fallback/sources/hf-alignment-tokenizer.json",
+    "--saved-predictions",
+    "ASR2RPP/docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+    "--output",
+    "research/cohere-upstream-fix/native-review/text-cases.json"
+  ]
+}

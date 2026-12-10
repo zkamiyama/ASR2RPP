@@ -1,0 +1,155 @@
+{
+  "checked_at_utc": "2026-12-10T01:43:10.082611+00:00",
+  "release": "v0.15.0",
+  "release_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+  "main_commit": "2ed21e9e53bf9fe734aecc1266b137e68783e7e4",
+  "release_to_main_changed_files": [
+    "install.ps1",
+    "tools/cli/update.cpp"
+  ],
+  "source_worktree_status": "",
+  "sources": [
+    {
+      "path": "src/families/cohere-transcribe/words.cpp",
+      "archive": "sources/native-src--families--cohere-transcribe--words.cpp",
+      "sha256": "2924adcdad7a444702fd67597c062321073f6f8467c1a1ffed37cb854ed6cd3c",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/words.cpp"
+    },
+    {
+      "path": "src/families/cohere-transcribe/words.h",
+      "archive": "sources/native-src--families--cohere-transcribe--words.h",
+      "sha256": "0c2a7fe073e99599e2279cc0308f59359fb1478f802c81a9b5deaa84f5485a73",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/words.h"
+    },
+    {
+      "path": "src/families/cohere-transcribe/tokenizer.cpp",
+      "archive": "sources/native-src--families--cohere-transcribe--tokenizer.cpp",
+      "sha256": "af18a0554d30dedc612debe85f27493dd1d1bb80d95f6a87a00ef2e0054a2e85",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/tokenizer.cpp"
+    },
+    {
+      "path": "src/families/cohere-transcribe/tokenizer.h",
+      "archive": "sources/native-src--families--cohere-transcribe--tokenizer.h",
+      "sha256": "87f7e11f74c1fe7f60b26bccfc8ca2c48282248fe05ea98c16f5d593f54aa132",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/tokenizer.h"
+    },
+    {
+      "path": "src/families/cohere-transcribe/alignment.cpp",
+      "archive": "sources/native-src--families--cohere-transcribe--alignment.cpp",
+      "sha256": "4f1eb865472f908fc5a45bf5f03f0c065ecee21bde93a615148fb98016b0d251",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/alignment.cpp"
+    },
+    {
+      "path": "src/families/cohere-transcribe/recognizer.cpp",
+      "archive": "sources/native-src--families--cohere-transcribe--recognizer.cpp",
+      "sha256": "1bfcc2d998d4685b10448df27723bbe2485ef0c6134905d848de63a7cfb3db21",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/recognizer.cpp"
+    },
+    {
+      "path": "src/families/cohere-transcribe/text.cpp",
+      "archive": "sources/native-src--families--cohere-transcribe--text.cpp",
+      "sha256": "3e41b06b66f04ba905a5636a1a6f37c86ab17d432d9f81c5a444a5f22370bff0",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/families/cohere-transcribe/text.cpp"
+    },
+    {
+      "path": "src/engines/cohere-transcribe-engine.cpp",
+      "archive": "sources/native-src--engines--cohere-transcribe-engine.cpp",
+      "sha256": "4769ffc9000daa0fc700e1516b6f2431600c489d1584d9bc516869d10865ec8a",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/src/engines/cohere-transcribe-engine.cpp"
+    },
+    {
+      "path": "docs/models/cohere-transcribe.md",
+      "archive": "sources/native-docs--models--cohere-transcribe.md",
+      "sha256": "54b8a12455305de8fca5888fca43c6665460437830898ec968bbf9fc00c7281c",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/docs/models/cohere-transcribe.md"
+    },
+    {
+      "path": "tools/catalog/catalog.json",
+      "archive": "sources/native-tools--catalog--catalog.json",
+      "sha256": "0108aadf004bfa9608e57c63426e46ef3f8598ac20bd67c5d68f6b41c46f582c",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/tools/catalog/catalog.json"
+    },
+    {
+      "path": "reference/cohere-transcribe/convert.py",
+      "archive": "sources/native-reference--cohere-transcribe--convert.py",
+      "sha256": "a40f0d5b6588e32eb85e8186e61a4a4dfeb6797395373a0915b05ed05cd39c87",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/reference/cohere-transcribe/convert.py"
+    },
+    {
+      "path": "include/speech.h",
+      "archive": "sources/native-include--speech.h",
+      "sha256": "9a3ab939c1d87e2db471bcb4e60a05e05331056ed231e655a6bd56059a28ae01",
+      "url": "https://github.com/nyosegawa/speech.cpp/blob/13bb86b506776965308efc64808303d2fdc37cb7/include/speech.h"
+    }
+  ],
+  "issue_266": {
+    "url": "https://github.com/nyosegawa/speech.cpp/issues/266",
+    "state": "open",
+    "updated_at": "2026-12-08T12:10:54Z",
+    "comments": 0,
+    "closed_at": null
+  },
+  "release_model_catalog_entry": {
+    "name": "cohere-transcribe-2.0",
+    "repository": "sakasegawa/cohere-transcribe-2.0-GGUF",
+    "type": "q8_0",
+    "start": [],
+    "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+    "task": "recognition",
+    "languages": [
+      "ar",
+      "de",
+      "el",
+      "en",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "ko",
+      "nl",
+      "pl",
+      "pt",
+      "vi",
+      "zh"
+    ],
+    "voice_files": false,
+    "files": [
+      {
+        "type": "q8_0",
+        "file": "cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+        "size": 2294619296,
+        "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a"
+      },
+      {
+        "type": "f16",
+        "file": "cohere-transcribe-2.1B-v2.0-F16.gguf",
+        "size": 4303601856,
+        "sha256": "30b03b3425be979750912f9feca47a813e44e30a4838324d5ba022dbb42a8262"
+      },
+      {
+        "type": "q6_k",
+        "file": "cohere-transcribe-2.1B-v2.0-Q6_K.gguf",
+        "size": 1775632128,
+        "sha256": "fc4a08f48ed1f4c7c27a85b79ea7c20fd20036cd4f3bae0b7e183c7ba5c80bbe"
+      },
+      {
+        "type": "q5_k",
+        "file": "cohere-transcribe-2.1B-v2.0-Q5_K.gguf",
+        "size": 1491026240,
+        "sha256": "67b4d3e5f1bb0d3fe90db3627050397a8edf67bb7c00e507951c451a81cd6c2b"
+      },
+      {
+        "type": "q4_k",
+        "file": "cohere-transcribe-2.1B-v2.0-Q4_K.gguf",
+        "size": 1223161888,
+        "sha256": "f211ccfaa8babe6765906848b49d4e348d40f7132cae4634ba68664f440615c2"
+      }
+    ]
+  },
+  "probe_files": {
+    "probe_native_tokenizer.py": "9a3860daa55dcfcc554fc390c771f458b3cee14af9e0ed8718ab1a8650fbd98b",
+    "probe_native_tokenizer.cpp": "8cdef5abc1b89a50e1e39bad6bd734b3a8d685fbc4d6a1eda0d2660585f26848",
+    "native-tokenizer-probe.json": "d54a033f3dae0f1dfc3e037b15cf227317aa6d907c26ea8ea0858f32ac5a4d90"
+  },
+  "scope": "No weights downloaded by this probe; no acoustic inference. Native tokenizer methods and display-token assembly tested locally with artificial times. Root agent owns separate CLI real-audio measurement."
+}

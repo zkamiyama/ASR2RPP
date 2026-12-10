@@ -38,9 +38,11 @@ Background removal can save a continuous `*_vocals.wav`; choose **Reference audi
 
 ## Models and timing
 
-The source catalog contains **21 model definitions, not 21 sets of weights**; an older release ZIP may contain fewer. Only selected weights are downloaded. The [model table](docs/models.md) lists languages, sizes and validation scope. Canary and Moonshine's included models are English-oriented, not Japanese ASR.
+The source catalog contains **22 model definitions**; an older release ZIP may contain fewer. Only selected weights are downloaded. The [model table](docs/models.md) lists languages, sizes and validation scope. Canary and Moonshine's included models are English-oriented, not Japanese ASR.
 
-Choose timing under **Settings → Timing**:
+Cohere Transcribe 2 has one model entry, `cohere-transcribe-2`, running the 2B Q8 model through speech.cpp v0.15.0 with a local UTF-8 byte-fallback preprocessing fix. Verbatim transcription is the default. The upstream release attaches some untimed characters to neighboring tokens; the local fix restores those characters to the CTC alignment targets. Text retention alone does not establish timestamp accuracy. See [Cohere setup and timing limits](docs/cohere-transcribe-2.md), the [Japanese speech accuracy comparison](docs/cohere-transcribe-2-comparison.md) and the [upstream fix status](docs/cohere-transcribe-2-upstream-fix.md).
+
+Choose timing under **Settings → Timing**.
 
 | Setting | Meaning |
 |---|---|
@@ -62,7 +64,7 @@ Recognition, timing and speaker labels can be wrong. Alignment does not fix a wr
 
 CPU is available on both. The bundled ReazonSpeech K2 worker is CPU-only.
 
-**Included:** Python runtime, Qt/PySide6, NumPy, safetensors, OpenTimelineIO, whisper.cpp, audio.cpp and a CPU sherpa-onnx worker.
+**Included:** Python runtime, Qt/PySide6, NumPy, safetensors, OpenTimelineIO, whisper.cpp, speech.cpp, audio.cpp and a CPU sherpa-onnx worker.
 **Acquired separately on first use:** selected model weights and, when missing, checksum-verified FFmpeg. A custom FFmpeg path can be set in **Settings → Advanced**.
 **Not needed:** a separate Python install, PyTorch, CUDA Toolkit, Vulkan SDK or Xcode. CUDA, CTranslate2 and faster-whisper are not bundled.
 

@@ -36,6 +36,7 @@ def exercise(fixture, destination):
     device = os.environ.get('ASR2RPP_ACCEPTANCE_DEVICE', 'cpu')
     prefs.setValue('runtime_default/whisper_cpp', device)
     prefs.setValue('runtime_default/audio_cpp', device)
+    prefs.setValue('runtime_default/speech_cpp', device)
     ffmpeg = os.environ.get('ASR2RPP_ACCEPTANCE_FFMPEG', '')
     if ffmpeg:
         prefs.setValue('runtime_paths', json.dumps({'ffmpeg': ffmpeg}))

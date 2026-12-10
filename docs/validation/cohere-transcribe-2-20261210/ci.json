@@ -1,0 +1,401 @@
+{
+  "run_id": 48341739028,
+  "url": "https://github.com/zkamiyama/ASR2RPP/actions/runs/48341739028",
+  "commit": "415c37a0b768e4d9ac0a8af8df86516f2cd67d09",
+  "jobs": [
+    {
+      "id": 148437768783,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y libegl1 libopengl0 libxkbcommon0 fonts-noto-cjk",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install \".[dev,workers]\"",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native PCM protocol and numeric equivalence tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest tests -v --junitxml=reports/tests.xml",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mkdir -p reports && git archive --format=zip --output=reports/source.zip HEAD",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148438789112,
+      "name": "linux-native",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install .",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/build_native.py whisper_cpp",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m asr2rpp.cli models install whisper-base",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run mkdir -p reports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stage-major two-file native Whisper smoke",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148438789195,
+      "name": "macos-arm64",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Confirm native Apple Silicon toolchain",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install \".[dev,workers]\"",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python and native PCM regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build stock CLI and public-API helpers for CPU and Metal",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve verified native build before package tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Freeze, ad-hoc sign and relocate-test the complete app",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148438789286,
+      "name": "windows",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pip install \".[dev,workers]\"",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Windows native PCM protocol tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python -m pytest tests -v --junitxml=reports/windows-tests.xml",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Vulkan SDK for native runtime builds",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/build_native.py whisper_cpp:cpu whisper_cpp:vulkan audio_cpp:cpu audio_cpp:vulkan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/package_windows.py",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Frozen optional stages and ORIGINAL track",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "started_jst": "2026-12-10 00:52:07 +09:00",
+  "completed_jst": "2026-12-10 01:25:24 +09:00",
+  "validation_scope": {
+    "test": {
+      "python_passed": 710,
+      "python_skipped": 1,
+      "skip_reason": "FFmpeg not installed in test job; full-timeline resampling test skipped",
+      "native_pcm_ctest": "passed"
+    },
+    "windows": {
+      "python_passed": 710,
+      "python_skipped": 1,
+      "skip_reason": "FFmpeg not installed in test job; full-timeline resampling test skipped",
+      "native_builds": [
+        "whisper_cpp:cpu",
+        "whisper_cpp:vulkan",
+        "audio_cpp:cpu",
+        "audio_cpp:vulkan"
+      ],
+      "package_and_frozen_smoke": "passed",
+      "cohere_real_weight_gpu_inference": false
+    },
+    "macos-arm64": {
+      "python_passed": 711,
+      "python_skipped": 0,
+      "native_builds": [
+        "whisper_cpp:cpu",
+        "whisper_cpp:metal",
+        "audio_cpp:cpu",
+        "audio_cpp:metal"
+      ],
+      "freeze_sign_relocation_smoke": "passed",
+      "signature_verified": true,
+      "source_unchanged": true,
+      "metal_device": "Apple Paravirtual device",
+      "simdgroup_matrix": false,
+      "metal_real_model_passed": [
+        "whisper-base"
+      ],
+      "qwen_metal_inference": "skipped: Apple7 SIMD-group matrix support unavailable",
+      "coverage_complete": false,
+      "cohere_real_weight_gpu_inference": false
+    },
+    "linux-native": {
+      "whisper_build": "passed",
+      "formats": [
+        "rpp",
+        "otio",
+        "json"
+      ],
+      "two_file_stage_major_queue": "passed"
+    }
+  },
+  "artifacts": [
+    {
+      "name": "ASR2RPP-Windows-x64-48341739028",
+      "id": 16307870019,
+      "size_in_bytes": 159616376
+    },
+    {
+      "name": "ASR2RPP-macOS-arm64-48341739028",
+      "id": 16307820295,
+      "size_in_bytes": 102284791
+    }
+  ],
+  "note": "This run validates code at the pinned commit. Later documentation/evidence and removal of the temporary branch trigger do not change runtime sources. Cohere real-model accuracy was measured separately on Linux CPU.",
+  "schema_version": 1
+}

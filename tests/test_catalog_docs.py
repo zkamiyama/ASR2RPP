@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_model_guide_covers_every_shipped_definition():
     guide = (ROOT / 'docs/models.md').read_text(encoding='utf-8')
     ids = {p.stem for p in (ROOT / 'models').glob('*.toml')}
-    assert len(ids) == 21
+    assert len(ids) == 22
     assert all(f'`{name}`' in guide for name in ids)
     assert '19' in guide and 'CPU' in guide and 'Vulkan' in guide
 
@@ -36,7 +36,7 @@ def test_customization_model_examples_load_without_gui(tmp_path):
                 count += 1
     models, errors = load_catalog(tmp_path)
     assert not errors
-    assert len(models) == count == 4
+    assert len(models) == count == 5
 
 
 def test_distribution_version_tracks_project_version():
@@ -54,7 +54,7 @@ def test_published_catalog_evidence_matches_shipped_tomls():
     # Historical hardware evidence is immutable, not a claim that new entries
     # or a changed runtime were tested. Keep verifying every recorded definition.
     recorded = data['definition_hashes']
-    assert set(actual) - set(recorded) == {'nemotron-transcribe-iq4-nl'}
+    assert set(actual) - set(recorded) == {'nemotron-transcribe-iq4-nl', 'cohere-transcribe-2'}
     for name, original_hash in recorded.items():
         content = (ROOT / 'models' / (name + '.toml')).read_bytes()
         if name.startswith('whisper-'):

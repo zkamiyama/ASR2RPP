@@ -52,6 +52,19 @@ def infer_requests(model, weights, stage, requests, root, cancel, progress,
     """
     if not requests:
         return {}
+    if model.runtime == 'audio_cpp' and model.family == 'cohere_asr2':
+        from .cohere_transcribe import infer_many
+        from .providers import Request
+        batch = infer_many(model, weights, [Request(r.key, r.audio, r.text) for r in requests],
+            root, dict(device=stage.device, executable=stage.executable, language=stage.language,
+                       threads=stage.threads, parameters=stage.parameters or {}),
+            cancel, progress, max_bytes)
+        if batch.errors:
+            raise ValueError('Incomplete Cohere forced alignment: ' +
+                             '; '.join(f'{key}: {error}' for key, error in batch.errors.items()))
+        if set(batch.results) != {r.key for r in requests}:
+            raise ValueError('Missing Cohere forced-alignment request results')
+        return batch.results
     binary = executable(model.runtime, stage.device, stage.executable)
     parameters, session = split_engine_parameters(model, stage.parameters or {})
     validate_model_parameter_constraints(model, parameters, session)

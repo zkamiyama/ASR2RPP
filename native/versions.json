@@ -2,12 +2,24 @@
   "schema_version": 1,
   "whisper_cpp": {
     "repository": "ggml-org/whisper.cpp",
-    "commit": "a664346ea5c6dddff3e61a2b7b32dd4514613f50",
+    "commit": "96ec4d9823e9d0211944172da35f9f29134af990",
     "target": "whisper-cli"
+  },
+  "speech_cpp": {
+    "repository": "nyosegawa/speech.cpp",
+    "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+    "target": "speech-cli",
+    "binary": "speech",
+    "patches": [
+      {
+        "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+        "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+      }
+    ]
   },
   "audio_cpp": {
     "repository": "0xShug0/audio.cpp",
-    "commit": "61c7838baf1f7f34769b5b7bd369c0d78edf9535",
+    "commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",
     "target": "audiocpp_cli",
     "models": [
       "nemotron_asr",
@@ -21,7 +33,8 @@
       "canary_asr",
       "moonshine_asr",
       "voxtral_realtime",
-      "nemotron_transcribe"
+      "nemotron_transcribe",
+      "cohere_asr2"
     ]
   }
 }

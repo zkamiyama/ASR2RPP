@@ -2,7 +2,7 @@
 import math
 import re
 
-PROVIDERS = frozenset(('whisper_cpp', 'audio_cpp', 'sherpa_onnx', 'faster_whisper', 'external_json'))
+PROVIDERS = frozenset(('whisper_cpp', 'audio_cpp', 'speech_cpp', 'sherpa_onnx', 'faster_whisper', 'external_json'))
 
 
 def finite_scalar(value):
@@ -101,6 +101,9 @@ def validate_extensions(model):
 
 
 def validate_parameters(model, request, session):
+    if model.runtime == 'audio_cpp' and model.family == 'cohere_asr2':
+        if 'return_timestamps' in request and type(request['return_timestamps']) is not bool:
+            raise ValueError('Cohere return_timestamps must be boolean')
     if model.runtime == 'audio_cpp' and model.family == 'nemotron_transcribe':
         for name in ('return_timestamps', 'diarization'):
             if name in request and type(request[name]) is not bool:

@@ -1,0 +1,529 @@
+{
+  "scope": "Character presence in the saved 40 clips; no difficulty or timing-accuracy measurement",
+  "normalization": "NFKC, casefold, remove Unicode whitespace and P* punctuation; count code points",
+  "timed_text_sources": "32 final exports; 8 retained native word_timestamps for export errors",
+  "summary": {
+    "clip_count": 40,
+    "export_error_count": 8,
+    "unique_missing_characters": 8,
+    "missing_occurrences": 11,
+    "asr_occurrences_of_missing_character_set": 11,
+    "timed_occurrences_of_missing_character_set": 0,
+    "missing_spans": 10,
+    "normalized_asr_codepoints": 333,
+    "normalized_timed_codepoints": 322
+  },
+  "missing_character_statistics": [
+    {
+      "character": "吐",
+      "codepoint": "U+5410",
+      "utf8_hex": "e59090",
+      "asr_occurrences": 1,
+      "timed_occurrences": 0,
+      "missing_occurrences": 1,
+      "ids": [
+        "JP_S009_92"
+      ]
+    },
+    {
+      "character": "履",
+      "codepoint": "U+5C65",
+      "utf8_hex": "e5b1a5",
+      "asr_occurrences": 1,
+      "timed_occurrences": 0,
+      "missing_occurrences": 1,
+      "ids": [
+        "JP_S009_91"
+      ]
+    },
+    {
+      "character": "慣",
+      "codepoint": "U+6163",
+      "utf8_hex": "e685a3",
+      "asr_occurrences": 2,
+      "timed_occurrences": 0,
+      "missing_occurrences": 2,
+      "ids": [
+        "JP_S009_91",
+        "JP_S009_92"
+      ]
+    },
+    {
+      "character": "牡",
+      "codepoint": "U+7261",
+      "utf8_hex": "e789a1",
+      "asr_occurrences": 1,
+      "timed_occurrences": 0,
+      "missing_occurrences": 1,
+      "ids": [
+        "JP_S007_10"
+      ]
+    },
+    {
+      "character": "箸",
+      "codepoint": "U+7BB8",
+      "utf8_hex": "e7aeb8",
+      "asr_occurrences": 2,
+      "timed_occurrences": 0,
+      "missing_occurrences": 2,
+      "ids": [
+        "JP_S004_52",
+        "JP_S006_08"
+      ]
+    },
+    {
+      "character": "蠣",
+      "codepoint": "U+8823",
+      "utf8_hex": "e8a0a3",
+      "asr_occurrences": 1,
+      "timed_occurrences": 0,
+      "missing_occurrences": 1,
+      "ids": [
+        "JP_S007_10"
+      ]
+    },
+    {
+      "character": "飴",
+      "codepoint": "U+98F4",
+      "utf8_hex": "e9a3b4",
+      "asr_occurrences": 2,
+      "timed_occurrences": 0,
+      "missing_occurrences": 2,
+      "ids": [
+        "JP_S007_49",
+        "JP_S010_49"
+      ]
+    },
+    {
+      "character": "鮭",
+      "codepoint": "U+9BAD",
+      "utf8_hex": "e9aead",
+      "asr_occurrences": 1,
+      "timed_occurrences": 0,
+      "missing_occurrences": 1,
+      "ids": [
+        "JP_S008_18"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "JP_S001_29",
+      "speaker": "JP_S001",
+      "context_id": 14,
+      "reference_text": "着る の が 嫌 だ",
+      "asr_text": "着るのが嫌だ。",
+      "original_export_status": "ok",
+      "observed_timed_text": "着るのが嫌だ",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S001_30",
+      "speaker": "JP_S001",
+      "context_id": 14,
+      "reference_text": "切る の が 嫌 だ",
+      "asr_text": "切るのが嫌だ。",
+      "original_export_status": "ok",
+      "observed_timed_text": "切るのが嫌だ",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S001_81",
+      "speaker": "JP_S001",
+      "context_id": 40,
+      "reference_text": "時間 を かけて 着て 怒られた",
+      "asr_text": "時間をかけてきて怒られた。",
+      "original_export_status": "ok",
+      "observed_timed_text": "時間をかけてきて怒られた",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S001_82",
+      "speaker": "JP_S001",
+      "context_id": 40,
+      "reference_text": "時間 を かけて 来て 怒られた",
+      "asr_text": "時間をかけて来て怒られた。",
+      "original_export_status": "ok",
+      "observed_timed_text": "時間をかけて来て怒られた",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S002_25",
+      "speaker": "JP_S002",
+      "context_id": 12,
+      "reference_text": "違憲 と 聞きました",
+      "asr_text": "意見と聞きました。",
+      "original_export_status": "ok",
+      "observed_timed_text": "意見と聞きました",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S002_26",
+      "speaker": "JP_S002",
+      "context_id": 12,
+      "reference_text": "意見 と 聞きました",
+      "asr_text": "意見と聞きました。",
+      "original_export_status": "ok",
+      "observed_timed_text": "意見と聞きました",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S002_79",
+      "speaker": "JP_S002",
+      "context_id": 39,
+      "reference_text": "そこで 買って ほしい です",
+      "asr_text": "そこで買ってほしいです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "そこで買ってほしいです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S002_80",
+      "speaker": "JP_S002",
+      "context_id": 39,
+      "reference_text": "そこで 勝って ほしい です",
+      "asr_text": "そこで勝ってほしいです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "そこで勝ってほしいです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S003_43",
+      "speaker": "JP_S003",
+      "context_id": 21,
+      "reference_text": "厚い ベーコン です ね",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "observed_timed_text": "熱いベーコンですね",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S003_44",
+      "speaker": "JP_S003",
+      "context_id": 21,
+      "reference_text": "熱い ベーコン です ね",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "observed_timed_text": "熱いベーコンですね",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S003_57",
+      "speaker": "JP_S003",
+      "context_id": 28,
+      "reference_text": "近所 の 石 を 探して います",
+      "asr_text": "近所の石を探しています。",
+      "original_export_status": "ok",
+      "observed_timed_text": "近所の石を探しています",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S003_58",
+      "speaker": "JP_S003",
+      "context_id": 28,
+      "reference_text": "近所 の 医師 を 探して います",
+      "asr_text": "近所の医師を探しています。",
+      "original_export_status": "ok",
+      "observed_timed_text": "近所の医師を探しています",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S004_51",
+      "speaker": "JP_S004",
+      "context_id": 25,
+      "reference_text": "端 を 触って ください",
+      "asr_text": "橋をさわってください。",
+      "original_export_status": "ok",
+      "observed_timed_text": "橋をさわってください",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S004_52",
+      "speaker": "JP_S004",
+      "context_id": 25,
+      "reference_text": "箸 を 触って ください",
+      "asr_text": "箸をさわってください。",
+      "original_export_status": "error",
+      "observed_timed_text": "をさわってください",
+      "missing_spans": [
+        "箸"
+      ]
+    },
+    {
+      "id": "JP_S004_65",
+      "speaker": "JP_S004",
+      "context_id": 32,
+      "reference_text": "最近 両 唇 を 痛めて いる",
+      "asr_text": "最近両親を痛めている。",
+      "original_export_status": "ok",
+      "observed_timed_text": "最近両親を痛めている",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S004_66",
+      "speaker": "JP_S004",
+      "context_id": 32,
+      "reference_text": "最近 良心 を 痛めて いる",
+      "asr_text": "最近両親を痛めている。",
+      "original_export_status": "ok",
+      "observed_timed_text": "最近両親を痛めている",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S005_35",
+      "speaker": "JP_S005",
+      "context_id": 17,
+      "reference_text": "着て ください",
+      "asr_text": "来てください。",
+      "original_export_status": "ok",
+      "observed_timed_text": "来てください",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S005_36",
+      "speaker": "JP_S005",
+      "context_id": 17,
+      "reference_text": "来て ください",
+      "asr_text": "来てください。",
+      "original_export_status": "ok",
+      "observed_timed_text": "来てください",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S005_63",
+      "speaker": "JP_S005",
+      "context_id": 31,
+      "reference_text": "今夜 の 酒 を 出す",
+      "asr_text": "本屋の酒を出す。",
+      "original_export_status": "ok",
+      "observed_timed_text": "本屋の酒を出す",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S005_64",
+      "speaker": "JP_S005",
+      "context_id": 31,
+      "reference_text": "今夜 の 鮭 を 出す",
+      "asr_text": "今夜の酒を出す。",
+      "original_export_status": "ok",
+      "observed_timed_text": "今夜の酒を出す",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S006_07",
+      "speaker": "JP_S006",
+      "context_id": 3,
+      "reference_text": "橋 が 長い です",
+      "asr_text": "足が長いです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "足が長いです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S006_08",
+      "speaker": "JP_S006",
+      "context_id": 3,
+      "reference_text": "箸 が 長い です",
+      "asr_text": "箸が長いです。",
+      "original_export_status": "error",
+      "observed_timed_text": "が長いです",
+      "missing_spans": [
+        "箸"
+      ]
+    },
+    {
+      "id": "JP_S006_89",
+      "speaker": "JP_S006",
+      "context_id": 44,
+      "reference_text": "かなり 厚い よう です",
+      "asr_text": "かなり暑いようです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "かなり暑いようです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S006_90",
+      "speaker": "JP_S006",
+      "context_id": 44,
+      "reference_text": "かなり 暑い よう です",
+      "asr_text": "かなり暑いようです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "かなり暑いようです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S007_09",
+      "speaker": "JP_S007",
+      "context_id": 4,
+      "reference_text": "柿 を 見ました",
+      "asr_text": "秋を見ました。",
+      "original_export_status": "ok",
+      "observed_timed_text": "秋を見ました",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S007_10",
+      "speaker": "JP_S007",
+      "context_id": 4,
+      "reference_text": "下記 を 見ました",
+      "asr_text": "牡蠣を見ました。",
+      "original_export_status": "error",
+      "observed_timed_text": "を見ました",
+      "missing_spans": [
+        "牡蠣"
+      ]
+    },
+    {
+      "id": "JP_S007_49",
+      "speaker": "JP_S007",
+      "context_id": 24,
+      "reference_text": "この 飴 が 好き です",
+      "asr_text": "この飴が好きです。",
+      "original_export_status": "error",
+      "observed_timed_text": "このが好きです",
+      "missing_spans": [
+        "飴"
+      ]
+    },
+    {
+      "id": "JP_S007_50",
+      "speaker": "JP_S007",
+      "context_id": 24,
+      "reference_text": "この 雨 が 好き です",
+      "asr_text": "この雨が好きです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "この雨が好きです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S008_17",
+      "speaker": "JP_S008",
+      "context_id": 8,
+      "reference_text": "酒 が いい です",
+      "asr_text": "酒がいいです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "酒がいいです",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S008_18",
+      "speaker": "JP_S008",
+      "context_id": 8,
+      "reference_text": "鮭 が いい です",
+      "asr_text": "鮭がいいです。",
+      "original_export_status": "error",
+      "observed_timed_text": "がいいです",
+      "missing_spans": [
+        "鮭"
+      ]
+    },
+    {
+      "id": "JP_S008_53",
+      "speaker": "JP_S008",
+      "context_id": 26,
+      "reference_text": "古い 橋 が 壊れ ました",
+      "asr_text": "古い橋が壊れました。",
+      "original_export_status": "ok",
+      "observed_timed_text": "古い橋が壊れました",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S008_54",
+      "speaker": "JP_S008",
+      "context_id": 26,
+      "reference_text": "古い 箸 が 壊れ ました",
+      "asr_text": "古い橋が壊れました。",
+      "original_export_status": "ok",
+      "observed_timed_text": "古い橋が壊れました",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S009_43",
+      "speaker": "JP_S009",
+      "context_id": 21,
+      "reference_text": "厚い ベーコン です ね",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "observed_timed_text": "熱いベーコンですね",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S009_44",
+      "speaker": "JP_S009",
+      "context_id": 21,
+      "reference_text": "熱い ベーコン です ね",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "observed_timed_text": "熱いベーコンですね",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S009_91",
+      "speaker": "JP_S009",
+      "context_id": 45,
+      "reference_text": "毎日 履く 習慣 が ある",
+      "asr_text": "毎日履く習慣がある。",
+      "original_export_status": "error",
+      "observed_timed_text": "毎日く習がある",
+      "missing_spans": [
+        "履",
+        "慣"
+      ]
+    },
+    {
+      "id": "JP_S009_92",
+      "speaker": "JP_S009",
+      "context_id": 45,
+      "reference_text": "毎日 掃く 習慣 が ある",
+      "asr_text": "毎日吐く習慣がある。",
+      "original_export_status": "error",
+      "observed_timed_text": "毎日く習がある",
+      "missing_spans": [
+        "吐",
+        "慣"
+      ]
+    },
+    {
+      "id": "JP_S010_31",
+      "speaker": "JP_S010",
+      "context_id": 15,
+      "reference_text": "変える はず だ",
+      "asr_text": "買えるはずだ。",
+      "original_export_status": "ok",
+      "observed_timed_text": "買えるはずだ",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S010_32",
+      "speaker": "JP_S010",
+      "context_id": 15,
+      "reference_text": "帰る はず だ",
+      "asr_text": "帰るはずだ。",
+      "original_export_status": "ok",
+      "observed_timed_text": "帰るはずだ",
+      "missing_spans": []
+    },
+    {
+      "id": "JP_S010_49",
+      "speaker": "JP_S010",
+      "context_id": 24,
+      "reference_text": "この 飴 が 好き です",
+      "asr_text": "尾の飴が好きです。",
+      "original_export_status": "error",
+      "observed_timed_text": "尾のが好きです",
+      "missing_spans": [
+        "飴"
+      ]
+    },
+    {
+      "id": "JP_S010_50",
+      "speaker": "JP_S010",
+      "context_id": 24,
+      "reference_text": "この 雨 が 好き です",
+      "asr_text": "この雨が好きです。",
+      "original_export_status": "ok",
+      "observed_timed_text": "この雨が好きです",
+      "missing_spans": []
+    }
+  ]
+}

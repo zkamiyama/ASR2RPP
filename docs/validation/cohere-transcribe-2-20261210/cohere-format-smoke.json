@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "text": "着るのが嫌だ。",
+  "units": [
+    {
+      "start": 0.16,
+      "end": 0.48,
+      "text": "着",
+      "speaker": null,
+      "granularity": "token",
+      "method": "native_interval",
+      "owner_start": null,
+      "owner_end": null,
+      "joins_previous": true
+    },
+    {
+      "start": 0.48,
+      "end": 0.64,
+      "text": "る",
+      "speaker": null,
+      "granularity": "token",
+      "method": "native_interval",
+      "owner_start": null,
+      "owner_end": null,
+      "joins_previous": true
+    },
+    {
+      "start": 0.64,
+      "end": 0.8,
+      "text": "のが",
+      "speaker": null,
+      "granularity": "token",
+      "method": "native_interval",
+      "owner_start": null,
+      "owner_end": null,
+      "joins_previous": true
+    },
+    {
+      "start": 0.8,
+      "end": 1.12,
+      "text": "嫌",
+      "speaker": null,
+      "granularity": "token",
+      "method": "native_interval",
+      "owner_start": null,
+      "owner_end": null,
+      "joins_previous": true
+    },
+    {
+      "start": 1.12,
+      "end": 1.28,
+      "text": "だ。",
+      "speaker": null,
+      "granularity": "token",
+      "method": "native_interval",
+      "owner_start": null,
+      "owner_end": null,
+      "joins_previous": true
+    }
+  ],
+  "formats": [
+    "rpp",
+    "otio",
+    "json"
+  ],
+  "otio_clips": 2,
+  "files_sha256": {
+    "JP_S001_29.json": "e88fe5a67903405cd32b220e9f9458dd96b71cadea9e978fa9a41bb9ed972151",
+    "JP_S001_29.otio": "2e5824977c4cb4fa275f0a960a76127415cff6069b28e4b1866aabaceacd6656",
+    "JP_S001_29.rpp": "8d4bc83dda97a446d5e81451683143c3bd50cc8103f35c9fd5c7a4e0850dc3c4"
+  },
+  "schema_version": 1,
+  "sample_id": "JP_S001_29",
+  "backend": "cpu",
+  "artifacts_included": false,
+  "original_verification_sha256": "9478e748f458f748432a03fd7f08c2a09eea1949fb66c99eb9e7c5c70057993d"
+}

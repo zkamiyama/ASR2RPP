@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "system": "cohere",
+  "count": 8,
+  "scope": "Native timestamp coverage omissions; omitted characters belong to ASR text and are not necessarily reference-correct. Raw native words equal the saved raw.json words before Python time conversion. Root cause inside the native implementation is not established.",
+  "records": [
+    {
+      "id": "JP_S004_52",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "箸をさわってください。",
+      "native_text": "箸をさわってください。",
+      "native_timed_lexical_text": "をさわってください",
+      "missing_from_timed_text": [
+        "箸"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 7680,
+          "end_sample": 8960,
+          "word": "を",
+          "confidence": 0
+        },
+        {
+          "start_sample": 8960,
+          "end_sample": 12800,
+          "word": "さ",
+          "confidence": 0
+        },
+        {
+          "start_sample": 12800,
+          "end_sample": 13920,
+          "word": "わ",
+          "confidence": 0
+        },
+        {
+          "start_sample": 14080,
+          "end_sample": 16640,
+          "word": "って",
+          "confidence": 0
+        },
+        {
+          "start_sample": 16640,
+          "end_sample": 24320,
+          "word": "ください",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 27360,
+        "duration_seconds": 1.71,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 82080,
+          "duration_seconds": 1.71
+        },
+        "original_encoded_sha256": "12936474f7defe865e2ee2541fe9b0ccf386c8f2a2ab65fd47736442fe83f27c",
+        "sha256": "8ea527c1419a091f625bb7b174e59b1c424d9b6686e947d330f062b4b29519aa"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "8ea527c1419a091f625bb7b174e59b1c424d9b6686e947d330f062b4b29519aa",
+      "original_evidence_sha256": {
+        "asr/raw.json": "21ad2ec2a2fd7374feb9852ebd13ffe636b7902b7c715fd949805787b6c1bf48",
+        "asr/native/words_q000013.json": "62e1a70074c4dc0ef2a4d4561ed239c4a280e62734b974a29dcd1f1f8b57a370",
+        "manifest.json": "84db5b0aaf5a037ac7082c6fe9ba2515bb516014b3fa9b3f02fe01dbbfa1fac5"
+      }
+    },
+    {
+      "id": "JP_S006_08",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "箸が長いです。",
+      "native_text": "箸が長いです。",
+      "native_timed_lexical_text": "が長いです",
+      "missing_from_timed_text": [
+        "箸"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 7680,
+          "end_sample": 8960,
+          "word": "が",
+          "confidence": 0
+        },
+        {
+          "start_sample": 8960,
+          "end_sample": 14080,
+          "word": "長",
+          "confidence": 0
+        },
+        {
+          "start_sample": 14080,
+          "end_sample": 15360,
+          "word": "い",
+          "confidence": 0
+        },
+        {
+          "start_sample": 15360,
+          "end_sample": 20480,
+          "word": "です",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 21440,
+        "duration_seconds": 1.34,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 64320,
+          "duration_seconds": 1.34
+        },
+        "original_encoded_sha256": "f498b6fa7bb219c8936de9ef3e9723c5bd4d01316d7d2c9975ca051e18a04cf8",
+        "sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "original_evidence_sha256": {
+        "asr/raw.json": "02f88b529c42934051eb32d760b517ac8ffb5566c1c552d0dcda7955230eefee",
+        "asr/native/words_q000021.json": "fe93fbd1928dda9a0a2f3bde40a38a129ce297e4e06ea8dedb8f5eee19b7f0c3",
+        "manifest.json": "1ff418b3223590446def5461045e20f032489257f629e02f80ba107fb2de29a8"
+      }
+    },
+    {
+      "id": "JP_S007_10",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "牡蠣を見ました。",
+      "native_text": "牡蠣を見ました。",
+      "native_timed_lexical_text": "を見ました",
+      "missing_from_timed_text": [
+        "牡蠣"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 7680,
+          "end_sample": 8960,
+          "word": "を",
+          "confidence": 0
+        },
+        {
+          "start_sample": 8960,
+          "end_sample": 11520,
+          "word": "見",
+          "confidence": 0
+        },
+        {
+          "start_sample": 11520,
+          "end_sample": 15360,
+          "word": "ました",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 20960,
+        "duration_seconds": 1.31,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 62880,
+          "duration_seconds": 1.31
+        },
+        "original_encoded_sha256": "649f31a1f990107b2517753a52d87a26904e011ea680612655b746a3f5a0569f",
+        "sha256": "63f88c9ae89755182aa9144fd44ef8e7e766578a65ac4a6aa3b162fed0ff896e"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "63f88c9ae89755182aa9144fd44ef8e7e766578a65ac4a6aa3b162fed0ff896e",
+      "original_evidence_sha256": {
+        "asr/raw.json": "0c542f6e627d0548576508dcaf11baf8be4073a682ec4cfc6bf0dd7a5695e838",
+        "asr/native/words_q000025.json": "3dd476f47533899a88358e6e878fefc8ef39e62f6b93b7c9524655b7769ef7a7",
+        "manifest.json": "c095bda7704653a7b5e4c47e1ef363a188098e5767333ed6374fd4ad99f4acf4"
+      }
+    },
+    {
+      "id": "JP_S007_49",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "この飴が好きです。",
+      "native_text": "この飴が好きです。",
+      "native_timed_lexical_text": "このが好きです",
+      "missing_from_timed_text": [
+        "飴"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 2560,
+          "end_sample": 6400,
+          "word": " この",
+          "confidence": 0
+        },
+        {
+          "start_sample": 10240,
+          "end_sample": 12800,
+          "word": "が",
+          "confidence": 0
+        },
+        {
+          "start_sample": 12800,
+          "end_sample": 16640,
+          "word": "好",
+          "confidence": 0
+        },
+        {
+          "start_sample": 16640,
+          "end_sample": 17760,
+          "word": "き",
+          "confidence": 0
+        },
+        {
+          "start_sample": 17760,
+          "end_sample": 22880,
+          "word": "です",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 23680,
+        "duration_seconds": 1.48,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 71040,
+          "duration_seconds": 1.48
+        },
+        "original_encoded_sha256": "153650f87b4a5d7c63bb1fbe3f1ca885697eb6873de2f8f2ad42246b6fc651ba",
+        "sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df",
+      "original_evidence_sha256": {
+        "asr/raw.json": "3c44a2b3cef47f98ce3b53d95b2c2ea6f799aed6e4390c80c0ff8de2dced95a6",
+        "asr/native/words_q000026.json": "1bed6cf8d2f0cdb2b637db3652dda6d3cfbeda21229455788c59be66b5207a49",
+        "manifest.json": "0014c3ebad56a86a2107309d8d3e0ce03ad6dde79c21bb1bf6bfb91b4e4af9e2"
+      }
+    },
+    {
+      "id": "JP_S008_18",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "鮭がいいです。",
+      "native_text": "鮭がいいです。",
+      "native_timed_lexical_text": "がいいです",
+      "missing_from_timed_text": [
+        "鮭"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 7680,
+          "end_sample": 10240,
+          "word": "が",
+          "confidence": 0
+        },
+        {
+          "start_sample": 10240,
+          "end_sample": 14080,
+          "word": "いい",
+          "confidence": 0
+        },
+        {
+          "start_sample": 14080,
+          "end_sample": 19200,
+          "word": "です",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 20320,
+        "duration_seconds": 1.27,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 60960,
+          "duration_seconds": 1.27
+        },
+        "original_encoded_sha256": "ec5a9386733d84914a04959ae9190e3e8eb83cb9911bd2111b88cd784ced3be8",
+        "sha256": "4061f4ec3cfff434f516823f6d3e32c7ac51dc793275a298bb1c78b692879b45"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "4061f4ec3cfff434f516823f6d3e32c7ac51dc793275a298bb1c78b692879b45",
+      "original_evidence_sha256": {
+        "asr/raw.json": "7d6e50bdba50cddc85f03c49c0efcd3852dd49e2ec8b195623faf41edc35e650",
+        "asr/native/words_q000029.json": "f7b711c9a2961acee5147beb80684e1a090315445deb07c436bb8d6c0c9d1faa",
+        "manifest.json": "f5fa8349df2096c5b0aaff52450a8c1494b14669f2e349d6deda809ff8fa5fae"
+      }
+    },
+    {
+      "id": "JP_S009_91",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "毎日履く習慣がある。",
+      "native_text": "毎日履く習慣がある。",
+      "native_timed_lexical_text": "毎日く習がある",
+      "missing_from_timed_text": [
+        "履",
+        "慣"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 2560,
+          "end_sample": 6400,
+          "word": "毎",
+          "confidence": 0
+        },
+        {
+          "start_sample": 6400,
+          "end_sample": 11520,
+          "word": "日",
+          "confidence": 0
+        },
+        {
+          "start_sample": 12800,
+          "end_sample": 19200,
+          "word": "く",
+          "confidence": 0
+        },
+        {
+          "start_sample": 19200,
+          "end_sample": 26880,
+          "word": "習",
+          "confidence": 0
+        },
+        {
+          "start_sample": 28160,
+          "end_sample": 32000,
+          "word": "がある",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35360,
+        "duration_seconds": 2.21,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 106080,
+          "duration_seconds": 2.21
+        },
+        "original_encoded_sha256": "cbb69f4b19ac68cca6a0638a651737c6df35281f9496d9f71b4c8a16549282a3",
+        "sha256": "b8e4cfc5d806647ae3498a9701a51d08ea4a62f3714fa8fb4461ddd075773611"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "b8e4cfc5d806647ae3498a9701a51d08ea4a62f3714fa8fb4461ddd075773611",
+      "original_evidence_sha256": {
+        "asr/raw.json": "01690e1dff242d6bbd7c07177b271daf57e8d9f6f76633d8300c0f0e752271f0",
+        "asr/native/words_q000034.json": "c66e003cf766b187eafda83315c8b20e534cecbf39761ef0149df5931dc49f51",
+        "manifest.json": "1cc7e66b832b6c014fb17d2d8d844610cd68e43e52055348711015197e99fa0d"
+      }
+    },
+    {
+      "id": "JP_S009_92",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "毎日吐く習慣がある。",
+      "native_text": "毎日吐く習慣がある。",
+      "native_timed_lexical_text": "毎日く習がある",
+      "missing_from_timed_text": [
+        "吐",
+        "慣"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 2560,
+          "end_sample": 6400,
+          "word": "毎",
+          "confidence": 0
+        },
+        {
+          "start_sample": 6400,
+          "end_sample": 11520,
+          "word": "日",
+          "confidence": 0
+        },
+        {
+          "start_sample": 14080,
+          "end_sample": 19200,
+          "word": "く",
+          "confidence": 0
+        },
+        {
+          "start_sample": 20480,
+          "end_sample": 29440,
+          "word": "習",
+          "confidence": 0
+        },
+        {
+          "start_sample": 29440,
+          "end_sample": 33280,
+          "word": "がある",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 35680,
+        "duration_seconds": 2.23,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 107040,
+          "duration_seconds": 2.23
+        },
+        "original_encoded_sha256": "b0eba68694065d59afd3a33749e1673cd93fda88f89b7cb0782568ee770fd233",
+        "sha256": "006b0e04ebd4d958d489e682096ab54521053161e2a94a42e4e785f9709e13ac"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "006b0e04ebd4d958d489e682096ab54521053161e2a94a42e4e785f9709e13ac",
+      "original_evidence_sha256": {
+        "asr/raw.json": "6ac68cbb49701c10702c6f0365ca68511012fbbcbf1e65b5122240784a223a25",
+        "asr/native/words_q000035.json": "a422fca74965f7b832ca56cf6b541291d47d8a2b59254adfa892200dfc4c1d39",
+        "manifest.json": "1555848abb36b30ea5a26be792ad20c545dc7f6440c4992be9368bb458d29d9c"
+      }
+    },
+    {
+      "id": "JP_S010_49",
+      "status": "error",
+      "error": "Cohere timestamp coverage differs from the full transcript; raw retained, timed export refused",
+      "asr_text": "尾の飴が好きです。",
+      "native_text": "尾の飴が好きです。",
+      "native_timed_lexical_text": "尾のが好きです",
+      "missing_from_timed_text": [
+        "飴"
+      ],
+      "word_timestamps": [
+        {
+          "start_sample": 2560,
+          "end_sample": 3840,
+          "word": "尾",
+          "confidence": 0
+        },
+        {
+          "start_sample": 3840,
+          "end_sample": 6400,
+          "word": "の",
+          "confidence": 0
+        },
+        {
+          "start_sample": 10240,
+          "end_sample": 11520,
+          "word": "が",
+          "confidence": 0
+        },
+        {
+          "start_sample": 11520,
+          "end_sample": 12800,
+          "word": "好",
+          "confidence": 0
+        },
+        {
+          "start_sample": 12800,
+          "end_sample": 16640,
+          "word": "き",
+          "confidence": 0
+        },
+        {
+          "start_sample": 16640,
+          "end_sample": 21760,
+          "word": "です",
+          "confidence": 0
+        }
+      ],
+      "sample_rate": 16000,
+      "audio_info": {
+        "sample_rate": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 23520,
+        "duration_seconds": 1.47,
+        "original_wave": {
+          "sample_rate": 48000,
+          "channels": 1,
+          "frames": 70560,
+          "duration_seconds": 1.47
+        },
+        "original_encoded_sha256": "f4b3c193ff9a74f7ca06cc9bc6b1e80d39bdb4e4f87ed0a2894de473848566ad",
+        "sha256": "66cd414c1267084b1b0fca5000c639d768a6bd9975ab1ebb6a0ef9112b5e6405"
+      },
+      "custom_schema_output": null,
+      "source_audio_sha256": "66cd414c1267084b1b0fca5000c639d768a6bd9975ab1ebb6a0ef9112b5e6405",
+      "original_evidence_sha256": {
+        "asr/raw.json": "a7c759e30f6c702d984bf8351c2b9c774e2af4b012d283f05188899676daa60f",
+        "asr/native/words_q000038.json": "69933b4d7a6f1d17dffb52ee36de4e375b6e7947ba2b5d9c745714bd70947c4a",
+        "manifest.json": "9ff94f5bef157c206c259e108de9243782f22f8de8dc92909912e60faf2bcea3"
+      }
+    }
+  ]
+}

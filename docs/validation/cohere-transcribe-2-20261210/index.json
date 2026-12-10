@@ -1,0 +1,142 @@
+{
+  "audio_files_included": false,
+  "created_utc": "2026-12-09T16:23:03.485410+00:00",
+  "dataset_attribution": {
+    "authors": [
+      "Haitong Sun",
+      "Stephen McIntosh",
+      "Kwanghee Choi",
+      "Eunjung Yeo",
+      "Daisuke Saito",
+      "Nobuaki Minematsu"
+    ],
+    "changes": "Fixed 40-clip subset; full waveforms resampled to 16 kHz mono PCM16 for inference with no trimming. This evidence includes selected annotations and derived recognition results, but no audio. Repeated provenance and host paths are compacted as documented.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "paper": "https://arxiv.org/abs/2604.02102",
+    "source": "https://huggingface.co/datasets/HaitongSUN/prosodic-abx",
+    "title": "Prosodic ABX: A Language-Agnostic Method for Measuring Prosodic Contrast in Speech Representations",
+    "year": 2026
+  },
+  "kind": "derived_compact_benchmark_evidence",
+  "native_binaries_included": false,
+  "original_artifact_files_included": false,
+  "original_files": [
+    {
+      "bytes": 40112,
+      "path": "${BENCHMARK_ROOT}/prepared/manifest.json",
+      "role": "manifest",
+      "sha256": "161bab3accbdfa4c170f7a34f4277ee23082408812e8f88388264657f7275927"
+    },
+    {
+      "bytes": 267719,
+      "path": "${BENCHMARK_ROOT}/run-anime-vad/anime-vad/predictions.json",
+      "role": "predictions",
+      "sha256": "ca829023db9a8bed0c8ed95d9025fcb278bd5058a01c7fa636716c2a99f57bbc",
+      "system": "anime-vad"
+    },
+    {
+      "bytes": 400438,
+      "path": "${BENCHMARK_ROOT}/run-anime-qwen/anime-qwen/predictions.json",
+      "role": "predictions",
+      "sha256": "26c10999d1f5885201f1da4abe6ef2c7d4a323756d7ef54fd803e240dea367ca",
+      "system": "anime-qwen"
+    },
+    {
+      "bytes": 299849,
+      "path": "${BENCHMARK_ROOT}/run-cohere/cohere/predictions.json",
+      "role": "predictions",
+      "sha256": "cf71d3c9bd953e184c7fff0b2a4efbdfecd34dc89777f5ae7fdbbe084f0780f5",
+      "system": "cohere"
+    }
+  ],
+  "path_placeholders": {
+    "${BENCHMARK_ROOT}": "Original benchmark-data root; audio and original artifacts are not included",
+    "${REPO}": "Implementation repository root; contents identified by verified commit and file hashes",
+    "${WORKSPACE}": "Original workspace root; used only for other recorded host paths",
+    "original_artifact_relpath": "Relative to ${BENCHMARK_ROOT}; an identifier for an omitted original artifact, not a bundled file"
+  },
+  "published_files": {
+    "anime-qwen.predictions.json": {
+      "bytes": 75947,
+      "sha256": "1cbb7c04e7644b4cb9cd4452cabd8efb75ad23f574fad041d957a098f74ff007"
+    },
+    "anime-vad.predictions.json": {
+      "bytes": 54686,
+      "sha256": "cbbaecf679064cd59a49365a3c70780fc2cfc6e71e77b26e286545f45763c48b"
+    },
+    "cohere.predictions.json": {
+      "bytes": 80722,
+      "sha256": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53"
+    },
+    "manifest.json": {
+      "bytes": 40112,
+      "sha256": "161bab3accbdfa4c170f7a34f4277ee23082408812e8f88388264657f7275927"
+    },
+    "scores.json": {
+      "bytes": 319978,
+      "sha256": "39da69ad90b72416d58b047dae4e7f02a744f921d4da957760d45fde9938a396"
+    },
+    "verification.json": {
+      "bytes": 2997,
+      "sha256": "5dea4631ae90746782a9a3223fb82700acbeb2a1ef39db4371e1cbb34ff5b27d"
+    },
+    "README.md": {
+      "bytes": 5933,
+      "sha256": "6aa0581da05e106d61441492851af16d0c860c7ed0dcdd0fbe19a038acb51fbb"
+    },
+    "ci.json": {
+      "bytes": 11405,
+      "sha256": "61bd7190bd9ca587b4ef4cd20161463c91f8d35abfd19cd545b74d1661325926"
+    },
+    "cohere-format-smoke.json": {
+      "bytes": 1870,
+      "sha256": "c8c255556488ccc73ff8f3e43de07927bc51355a97d4dd024fd3ea98c8895358"
+    },
+    "environment.json": {
+      "bytes": 3758,
+      "sha256": "a70e7ebb45cb96ae31ad26d8b42048ace7166ed2e11ee553996e912c649b9904"
+    },
+    "native-alignment-failures.json": {
+      "bytes": 16896,
+      "sha256": "56f4eab2bf1aabc637baec066100896713206a252bc2502c22b34b297da0e39a"
+    }
+  },
+  "rescore_argv": [
+    "python",
+    "${REPO}/tools/score_asr_quality.py",
+    "manifest.json",
+    "anime-vad.predictions.json",
+    "anime-qwen.predictions.json",
+    "cohere.predictions.json",
+    "--output",
+    "rescored.json",
+    "--bootstrap-samples",
+    "1000",
+    "--seed",
+    "20261210"
+  ],
+  "schema_version": 1,
+  "systems": [
+    "anime-vad",
+    "anime-qwen",
+    "cohere"
+  ],
+  "transformation": {
+    "details": "Repeated effective provenance is grouped without changing record membership, text, full units, errors, or warnings. Recorded git_commit values are retained. Only matching recorded source hashes establish the separately named implementation commit.",
+    "original_file_hash_note": "Hashes identify original byte streams; omitted original artifacts cannot be independently rehashed from this compact copy alone.",
+    "script": "compact_benchmark_evidence.py",
+    "script_sha256": "ddfd08a656467d9a488f34241415f60aed613d3b8444cee26ebdb299e3e1c5c6"
+  },
+  "weight_files_included": false,
+  "additional_evidence": {
+    "files": [
+      "README.md",
+      "ci.json",
+      "cohere-format-smoke.json",
+      "environment.json",
+      "native-alignment-failures.json"
+    ],
+    "scope": "Environment and CI scope, derived native failure diagnostics, format smoke verification, and explanatory README added after compact prediction verification. Prediction and score bytes are unchanged."
+  }
+}

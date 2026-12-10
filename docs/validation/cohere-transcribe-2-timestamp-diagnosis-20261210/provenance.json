@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "created_date_jst": "2026-12-10",
+  "scope": "Saved benchmark text and tokenizer preprocessing diagnosis; no new audio inference or timestamp measurement",
+  "benchmark_commit": "d64ad31dd162938e3541f9a15ed785ea76db9fcd",
+  "audio_cpp": {
+    "tag": "v0.9.8",
+    "commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",
+    "native_probe_scope": "Unmodified native tokenizer encode/decode plus a copied label-cleaning predicate; not the full AlignmentProcessor or neural inference"
+  },
+  "official_processor": {
+    "transformers_main_commit": "c354f11433419623ffe961c10ff62c0293430883",
+    "also_verified_tag": "v5.27.0",
+    "tag_processor_is_byte_identical": true,
+    "hf_model": "CohereLabs/cohere-transcribe-2.0",
+    "hf_revision": "48365bd792a8542f8a833ee468c261106a9dc80d",
+    "execution_scope": "The two pinned official methods are extracted unchanged by AST and run through four adapter calls into tokenizers. No normal AutoProcessor import, torch, model weights, or acoustic logits."
+  },
+  "grouping_scope": "Diagnostic UTF-8 scalar grouping preserves text before CTC labeling; this is not a production patch and does not establish timestamp accuracy or export success",
+  "normalization": "NFKC, casefold, remove Unicode whitespace and category P* punctuation; count Unicode code points",
+  "weights_and_audio_included": false,
+  "upstream_source_and_tokenizer_files_included": false,
+  "fetch_instructions": "Download each downloaded_assets URL to its filename in an assets directory outside this repository; probe_text_preprocessing.py verifies all SHA-256 values before use.",
+  "tokenizers_version": "0.23.1",
+  "downloaded_assets": [
+    {
+      "filename": "tokenizer.json",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/48365bd792a8542f8a833ee468c261106a9dc80d/tokenizer.json",
+      "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+      "bytes": 1816684
+    },
+    {
+      "filename": "alignment_tokenizer.json",
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/48365bd792a8542f8a833ee468c261106a9dc80d/alignment_tokenizer/tokenizer.json",
+      "sha256": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587",
+      "bytes": 1639617
+    },
+    {
+      "filename": "processing_cohere_asr_v2.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/c354f11433419623ffe961c10ff62c0293430883/src/transformers/models/cohere_asr_v2/processing_cohere_asr_v2.py",
+      "sha256": "b6a2fc6b1edb47fafa82cb33657e49b3197985851454eda10c918b25dcddacae",
+      "bytes": 42987
+    }
+  ],
+  "benchmark_inputs": [
+    {
+      "filename": "cohere.predictions.json",
+      "repository_path": "docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+      "url": "https://github.com/zkamiyama/ASR2RPP/blob/d64ad31dd162938e3541f9a15ed785ea76db9fcd/docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+      "sha256": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53"
+    },
+    {
+      "filename": "native-alignment-failures.json",
+      "repository_path": "docs/validation/cohere-transcribe-2-20261210/native-alignment-failures.json",
+      "url": "https://github.com/zkamiyama/ASR2RPP/blob/d64ad31dd162938e3541f9a15ed785ea76db9fcd/docs/validation/cohere-transcribe-2-20261210/native-alignment-failures.json",
+      "sha256": "56f4eab2bf1aabc637baec066100896713206a252bc2502c22b34b297da0e39a"
+    },
+    {
+      "filename": "manifest.json",
+      "repository_path": "docs/validation/cohere-transcribe-2-20261210/manifest.json",
+      "url": "https://github.com/zkamiyama/ASR2RPP/blob/d64ad31dd162938e3541f9a15ed785ea76db9fcd/docs/validation/cohere-transcribe-2-20261210/manifest.json",
+      "sha256": "161bab3accbdfa4c170f7a34f4277ee23082408812e8f88388264657f7275927"
+    }
+  ],
+  "original_diagnostic_artifact_sha256": {
+    "character-audit.json": "a9748e96d7f6f9eefb74452606671d0f2c3b71e772f089b8832f522547c457ea",
+    "official-tokenizer-probe.json": "c129f6a6225ce861261f9297cdd050f2cef41132db1f2e5e0f01eeb814a4b3b1",
+    "all40-text-coverage-check.json": "ad0cd168d985233d7091fd705b6b2e85640f55b5c9cca396bfc402089c0987f1",
+    "cohere_real_tokenizer_probe.json": "0bf7ef2dca1f4d0cd1cfcbc431fd015788c7186f8f0c8f5ce9e43e543be3224f"
+  },
+  "expected": {
+    "coverage_summary": {
+      "count": 40,
+      "official_target_coverage_count": 32,
+      "grouped_target_coverage_count": 40,
+      "failed_ids_match_original_export_failures": true,
+      "failure_ids": [
+        "JP_S004_52",
+        "JP_S006_08",
+        "JP_S007_10",
+        "JP_S007_49",
+        "JP_S008_18",
+        "JP_S009_91",
+        "JP_S009_92",
+        "JP_S010_49"
+      ]
+    },
+    "character_audit_summary": {
+      "clip_count": 40,
+      "export_error_count": 8,
+      "unique_missing_characters": 8,
+      "missing_occurrences": 11,
+      "asr_occurrences_of_missing_character_set": 11,
+      "timed_occurrences_of_missing_character_set": 0,
+      "missing_spans": 10,
+      "normalized_asr_codepoints": 333,
+      "normalized_timed_codepoints": 322
+    }
+  },
+  "published_evidence_sha256": {
+    "probe_text_preprocessing.py": "6eb62d65c48a9c6744bd517879d29f5be1821dcb5c3e0e8e0e560477780e5172",
+    "native-tokenizer-probe.json": "0bf7ef2dca1f4d0cd1cfcbc431fd015788c7186f8f0c8f5ce9e43e543be3224f",
+    "character-audit.json": "6c1d6421647979cd49354ab30384524c74be6ab6b9fea1b40f47048ba3edd908",
+    "official-character-probe.json": "0809879cb480a66e0015767365268b7668eaa223f90102bc0c419afa17ec4ae7",
+    "all40-text-coverage.json": "ad0cd168d985233d7091fd705b6b2e85640f55b5c9cca396bfc402089c0987f1",
+    "verification.json": "1cf5e4716645d02a54db88629cde6e3526fe4570ed4916cc3d7ebd976a08698c"
+  }
+}

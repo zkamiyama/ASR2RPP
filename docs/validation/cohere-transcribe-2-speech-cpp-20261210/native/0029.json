@@ -1,0 +1,1 @@
+{"file":"/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_17.wav","text":"酒がいいです。","stop":"complete","languages":["ja"],"segments":[{"start":0.16,"end":1.12,"text":"酒がいいです。"}],"tokens":[{"start":0.16,"end":0.48,"text":"酒"},{"start":0.48,"end":0.64,"text":"が"},{"start":0.64,"end":0.8,"text":"いい"},{"start":0.8,"end":1.12,"text":"です。"}]}

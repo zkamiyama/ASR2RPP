@@ -1,0 +1,493 @@
+{
+  "scope": "Unmodified official text methods through a Rust tokenizer adapter; no full AutoProcessor or inference",
+  "alignment_blank_id": 14964,
+  "alignment_unk_id": 0,
+  "records": [
+    {
+      "text": "箸",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE7>",
+        "<0xAE>",
+        "<0xB8>"
+      ],
+      "main_decoded_together": "箸",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "箸",
+          [
+            232,
+            175,
+            185
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "牡",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE7>",
+        "<0x89>",
+        "<0xA1>"
+      ],
+      "main_decoded_together": "牡",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "牡",
+          [
+            232,
+            138,
+            162
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "蠣",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE8>",
+        "<0xA0>",
+        "<0xA3>"
+      ],
+      "main_decoded_together": "蠣",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "蠣",
+          [
+            233,
+            161,
+            164
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "飴",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE9>",
+        "<0xA3>",
+        "<0xB4>"
+      ],
+      "main_decoded_together": "飴",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "飴",
+          [
+            234,
+            164,
+            181
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "鮭",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE9>",
+        "<0xAE>",
+        "<0xAD>"
+      ],
+      "main_decoded_together": "鮭",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "鮭",
+          [
+            234,
+            175,
+            174
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "履",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE5>",
+        "<0xB1>",
+        "<0xA5>"
+      ],
+      "main_decoded_together": "履",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "履",
+          [
+            230,
+            178,
+            166
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "慣",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE6>",
+        "<0x85>",
+        "<0xA3>"
+      ],
+      "main_decoded_together": "慣",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "慣",
+          [
+            231,
+            134,
+            164
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "吐",
+      "role": "missing",
+      "main_vocab_has_literal_character": false,
+      "alignment_vocab_has_literal_character": false,
+      "main_pieces": [
+        "▁",
+        "<0xE5>",
+        "<0x90>",
+        "<0x90>"
+      ],
+      "main_decoded_together": "吐",
+      "official_split_words": [
+        "",
+        "�",
+        "�",
+        "�"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ],
+        [
+          "�",
+          []
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "吐",
+          [
+            230,
+            145,
+            145
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "橋",
+      "role": "control",
+      "main_vocab_has_literal_character": true,
+      "alignment_vocab_has_literal_character": true,
+      "main_pieces": [
+        "▁",
+        "橋"
+      ],
+      "main_decoded_together": "橋",
+      "official_split_words": [
+        "",
+        "橋"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "橋",
+          [
+            14195
+          ]
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "橋",
+          [
+            14195
+          ]
+        ]
+      ]
+    },
+    {
+      "text": "酒",
+      "role": "control",
+      "main_vocab_has_literal_character": true,
+      "alignment_vocab_has_literal_character": true,
+      "main_pieces": [
+        "▁",
+        "酒"
+      ],
+      "main_decoded_together": "酒",
+      "official_split_words": [
+        "",
+        "酒"
+      ],
+      "official_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "酒",
+          [
+            14097
+          ]
+        ]
+      ],
+      "utf8_grouped_word_labels": [
+        [
+          "",
+          []
+        ],
+        [
+          "酒",
+          [
+            14097
+          ]
+        ]
+      ]
+    }
+  ]
+}

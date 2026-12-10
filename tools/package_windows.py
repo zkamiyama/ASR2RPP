@@ -10,7 +10,7 @@ import sys
 import time
 from build_icons import build_icons
 from brand_windows import apply_icons
-from portable_runtime import copy_runtime_packs, audit_lightweight
+from portable_runtime import copy_runtime_packs, audit_lightweight, verify_runtime_files, native_source_metadata
 from package_worker import build_worker
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -61,20 +61,7 @@ package = ROOT / 'dist/ASR2RPP'
 shutil.copy2(ROOT / 'dist/asr2rpp-cli.exe', package / 'asr2rpp-cli.exe')
 print('Packaging: copying isolated runtime packs', flush=True)
 copy_runtime_packs(ROOT / 'engines', package, 'win32')
-required_native = [
-    package / 'engines/whisper_cpp-cpu/whisper-cli.exe',
-    package / 'engines/whisper_cpp-cpu/whisper-vad-speech-segments.exe',
-    package / 'engines/whisper_cpp-vulkan/whisper-cli.exe',
-    package / 'engines/audio_cpp-cpu/audiocpp_cli.exe',
-    package / 'engines/audio_cpp-cpu/audiocpp_gguf.exe',
-    package / 'engines/audio_cpp-vulkan/audiocpp_cli.exe',
-]
-required_native += [package/'engines/whisper_cpp-cpu/asr2rpp-whisper-regions.exe',
-                    package/'engines/whisper_cpp-vulkan/asr2rpp-whisper-regions.exe',
-                    package/'engines/python_worker/asr2rpp-worker.exe']
-missing = [str(path) for path in required_native if not path.is_file()]
-if missing:
-    raise RuntimeError('Missing packaged native runtime(s): ' + ', '.join(missing))
+verify_runtime_files(package, 'win32')
 print('Packaging: verifying executable icons and notices', flush=True)
 icon_records = apply_icons(package, ROOT/'build/icons', reports/'executable-icons.json')
 shutil.copy2(reports/'executable-icons.json', package/'icon-manifest.json')
@@ -95,6 +82,9 @@ for file in package.rglob('*'):
         file.unlink()
 print('Packaging: frozen CLI/GUI smoke tests', flush=True)
 run(package / 'asr2rpp-cli.exe', 'doctor')
+speech_probe = subprocess.check_output([str(package/'asr2rpp-cli.exe'), 'runtimes', 'probe',
+    '--provider', 'speech_cpp', '--device', 'cpu'], text=True, encoding='utf-8')
+(reports/'speech-cpu-probe.json').write_text(speech_probe, encoding='utf-8')
 run(package / 'asr2rpp-cli.exe', 'models', 'list')
 listed = subprocess.check_output([str(package/'asr2rpp-cli.exe'), 'models', 'list', '--json'], text=True, encoding='utf-8')
 assert len(json.loads(listed)) >= 7
@@ -133,11 +123,13 @@ process.wait(timeout=10)
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 (package/'version.json').write_text(json.dumps({'version': __version__, 'commit': commit,
     'platform': 'windows-x64', 'native_backends': ['cpu','vulkan'], 'minimum_cpu': 'AVX2',
+    'native_runtimes': ['whisper_cpp', 'audio_cpp', 'speech_cpp'],
     'model_weights_included': False, 'cuda_bundled': False, 'ctranslate2_bundled': False, 'faster_whisper_bundled': False,
     'output_formats': ['rpp','otio','json'], 'export_schema_version': 1,
     'default_asr': 'anime-whisper', 'default_language': 'ja',
     'model_schema_versions': [1,2], 'worker_protocol': 1,
-    'timing_selection': 'user-settings', 'upstream_cli_modified': False, 'ffmpeg_bundled': False, 'model_definitions': 'exe-adjacent/models',
+    'timing_selection': 'user-settings', **native_source_metadata(package, 'win32'),
+    'ffmpeg_bundled': False, 'model_definitions': 'exe-adjacent/models',
     'icons_verified_executables': len(icon_records), 'documentation': ['README.md', 'README.ja.md'],
     'ffmpeg_resolution': 'custom-or-PATH-or-verified-user-download'}, indent=2), encoding='utf-8')
 (reports/'distribution-audit.json').write_text(json.dumps(audit_lightweight(package), indent=2))

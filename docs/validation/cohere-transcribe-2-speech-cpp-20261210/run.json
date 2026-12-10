@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "created_utc": "2026-12-10T01:49:22.274245+00:00",
+    "system": "speech-cpp-v0.15.0-cohere",
+    "command": [
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+      "asr",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+      "--device",
+      "cpu",
+      "--threads",
+      "8",
+      "--language",
+      "ja",
+      "--transcript-mode",
+      "verbatim",
+      "--timestamps",
+      "--format",
+      "json",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_29.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_30.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_81.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_82.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_25.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_26.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_79.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_80.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_43.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_44.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_57.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_58.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_51.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_52.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_65.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_66.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_35.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_36.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_63.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_64.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_07.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_89.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_90.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_09.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_10.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_50.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_17.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_18.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_53.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_54.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_43.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_44.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_91.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_92.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_31.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_32.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_49.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_50.wav"
+    ],
+    "working_directory": "/workspace/scratch/8e287b6aa164",
+    "config": {
+      "device": "cpu",
+      "threads": 8,
+      "language": "ja",
+      "transcript_mode": "verbatim",
+      "timestamps": true,
+      "format": "json"
+    },
+    "manifest": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/manifest.json",
+      "bytes": 40112,
+      "sha256": "dab73186a8a805377418ae6f8645f357f793733aba62d8d356586323d27fb95f"
+    },
+    "model": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+      "bytes": 2294619296,
+      "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a"
+    },
+    "binary": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+      "bytes": 10537776,
+      "sha256": "9db23353dbf4b3481f7b1ed3936a6be2c7aa8200d0f9b03143c26fae554d7b0f"
+    },
+    "sources": [
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-speech-cpp-20261210/run_comparison.py",
+        "bytes": 14167,
+        "sha256": "28ae3c6d16d666c743111634a0d6468d9ed35082e75bb2e978f0ed82fe987c63"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/asr2rpp/quality.py",
+        "bytes": 29165,
+        "sha256": "36b5010dcc98817ca0c30e7aae13d47b75b4366add217429940f44cbc585ba7e"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/tools/benchmark_quality.py",
+        "bytes": 32393,
+        "sha256": "9c70b17680a37adb7dc26b088b035e70513434a82c068fa3d161ede766445b6c"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/cli/asr.cpp",
+        "bytes": 24250,
+        "sha256": "233b0840c375c92317f30ca832d22e873b60e6c4a7c79f2a0d5ff733d65733ca"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/common/transcript.cpp",
+        "bytes": 8474,
+        "sha256": "5efba5fd3082077c90a6011d18caf1d34fe28ac98be7de9e93621b67f5d4b838"
+      }
+    ],
+    "source_revisions": {
+      "asr2rpp": "d64ad31dd162938e3541f9a15ed785ea76db9fcd",
+      "speech_cpp_inspected_checkout": "13bb86b506776965308efc64808303d2fdc37cb7"
+    },
+    "source_note": "Inspected checkout revision is not a build attestation for the prebuilt executable; binary SHA256 identifies what ran.",
+    "baseline_predictions": [
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/anime-vad.predictions.json",
+        "bytes": 54686,
+        "sha256": "cbbaecf679064cd59a49365a3c70780fc2cfc6e71e77b26e286545f45763c48b"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/anime-qwen.predictions.json",
+        "bytes": 75947,
+        "sha256": "1cbb7c04e7644b4cb9cd4452cabd8efb75ad23f574fad041d957a098f74ff007"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+        "bytes": 80722,
+        "sha256": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53"
+      }
+    ],
+    "host": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    "sample_count": 40,
+    "audio_seconds": 65.11,
+    "app_export_evaluated": false,
+    "status_semantics": "ok means native JSON accepted by this adapter, not successful ASR2RPP timed export",
+    "text_evaluation": "native CLI full transcript; ASR2RPP exporter was not run",
+    "asr_text_evaluation": "native text retained even when timing adaptation fails; missing or malformed output scores as empty",
+    "units_evaluation": "Exact native tokens in seconds; no interpolation, splitting, merging, or coverage repair",
+    "timing_note": "Text preservation in a token does not establish an independent timestamp for each character; the scorer requires both target boundaries.",
+    "scorer_delivered_cer_note": "For this system only, delivered_cer means adapter-accepted native transcript, not ASR2RPP export success.",
+    "reference_sent_to_inference": false,
+    "existing_run": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/direct-run",
+    "native_invocation": {
+      "command": [
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+        "asr",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+        "--device",
+        "cpu",
+        "--threads",
+        "8",
+        "--language",
+        "ja",
+        "--transcript-mode",
+        "verbatim",
+        "--timestamps",
+        "--format",
+        "json",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_29.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_30.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_81.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_82.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_25.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_26.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_79.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_80.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_43.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_44.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_57.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_58.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_51.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_52.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_65.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_66.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_35.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_36.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_63.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_64.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_07.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_89.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_90.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_09.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_10.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_50.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_17.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_18.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_53.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_54.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_43.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_44.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_91.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_92.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_31.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_32.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_49.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_50.wav"
+      ],
+      "started_utc": "2026-12-10T01:46:35.443607+00:00",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "sample_count": 40,
+      "reference_sent_to_inference": false,
+      "manifest": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/manifest.json",
+      "manifest_sha256": "dab73186a8a805377418ae6f8645f357f793733aba62d8d356586323d27fb95f",
+      "speech_version": "speech.cpp 0.15.0, C API 4.6",
+      "binary_sha256": "9db23353dbf4b3481f7b1ed3936a6be2c7aa8200d0f9b03143c26fae554d7b0f",
+      "model_sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+      "model_sha256_verification": "download-verification.json",
+      "returncode": 0,
+      "output_records": 40,
+      "elapsed_seconds": 20.387,
+      "finished_utc": "2026-12-10T01:46:55.875985+00:00",
+      "native.stdout.jsonl_sha256": "62ee784bb8d7f2b257f49386324cc0add4de42a9eabd69dff9f0d179f4de3b05",
+      "native.stderr.log_sha256": "76a4e0c946c2e9b31d0941570f841cbaadc816c0e654f139acc2b6787378d48b"
+    },
+    "native_started_utc": "2026-12-10T01:46:35.443607+00:00",
+    "native_finished_utc": "2026-12-10T01:46:55.875985+00:00",
+    "native_elapsed_seconds": 20.387,
+    "collected_utc": "2026-12-10T01:49:23.890949+00:00",
+    "native_returncode": 0,
+    "invocation_error": null,
+    "protocol_errors": [],
+    "changed_audio_ids": [],
+    "native_adapter_counts": {
+      "ok": 40
+    },
+    "asr_counts": {
+      "ok": 40
+    }
+  },
+  "artifacts": {
+    "invocation.json": {
+      "sha256": "2ff8d1b1b677e29607f1121ae42e83351e02ef1adc667e29dfecb6b00f11b076",
+      "bytes": 14553
+    },
+    "native/0001.json": {
+      "sha256": "ce5f45934ff37a42d314c4e43a45f8d484417445a6a092bceb1edd154cc66ac7",
+      "bytes": 456
+    },
+    "native/0002.json": {
+      "sha256": "4bdbc7739b74d65532a5668d9729c7f7cd51364263da708f79a621fa70caeed8",
+      "bytes": 456
+    },
+    "native/0003.json": {
+      "sha256": "ed1eacffd3c32d789f7798166de29aa174f58294d2c296abe6e968577859b308",
+      "bytes": 654
+    },
+    "native/0004.json": {
+      "sha256": "2d572c53888caaa7dfc68b3095137e1b6619b900e5a403563f42b867f84c18ef",
+      "bytes": 656
+    },
+    "native/0005.json": {
+      "sha256": "f20448ff171f062c23612812c6a93449b7f5ddb49a42c0a3a40a55fd7377f965",
+      "bytes": 476
+    },
+    "native/0006.json": {
+      "sha256": "ad692c89a576ce1a0290222f03d75edbda7e43d92379db7e0336a59644e80229",
+      "bytes": 476
+    },
+    "native/0007.json": {
+      "sha256": "800bef58024d6bab4fdc8919fe9d75c55fe23f35dc8052e2225913bb6562ba54",
+      "bytes": 611
+    },
+    "native/0008.json": {
+      "sha256": "fdaf375fe33e1e32754cf5613303c36fc18a295e6f641e627a38cbbb38ea9ac5",
+      "bytes": 609
+    },
+    "native/0009.json": {
+      "sha256": "1a3837c4c258291a76aa1af0bc86d7907e7bd23b5dda7f03c62dd3f446c2bb2e",
+      "bytes": 553
+    },
+    "native/0010.json": {
+      "sha256": "fe49ffed33f4d7c4fa3e62d62ccc7cd014c8f0b64264444914c3fd19ab1c57d2",
+      "bytes": 553
+    },
+    "native/0011.json": {
+      "sha256": "65564671ffe5da0a5e60e38ecc05d71779c5db988d3ea17fc76071b30f367608",
+      "bytes": 575
+    },
+    "native/0012.json": {
+      "sha256": "fdea45f5846bd81241b3c054cdc7c1cd5327507a138d5fc2cbe56bd08e61e8cf",
+      "bytes": 620
+    },
+    "native/0013.json": {
+      "sha256": "627ae8c5d87a27b811b622c8b61814a23dd4ffb8e61c345c85117bbe487c2009",
+      "bytes": 526
+    },
+    "native/0014.json": {
+      "sha256": "e2ba4bbd86cf400980b4d2c424c84028c7804b933759dc3646f7fc8ac1745ef6",
+      "bytes": 492
+    },
+    "native/0015.json": {
+      "sha256": "2f867f3d751890a4a99e77560415c1eb7874a95d8f8696c757df4fab46f52adb",
+      "bytes": 597
+    },
+    "native/0016.json": {
+      "sha256": "3e58d3c7a4eee163f04652b8f2309980362db2da3267d075445bf219e51847f9",
+      "bytes": 596
+    },
+    "native/0017.json": {
+      "sha256": "3b5ebb8ed710751d7c2f1678e61952d75e354ce1c322ffe7c55553c8557d02b2",
+      "bytes": 378
+    },
+    "native/0018.json": {
+      "sha256": "bd5312e72df0ad7f060f30290e6e36613ae966a6b81f5ba3abb4449034fa742d",
+      "bytes": 384
+    },
+    "native/0019.json": {
+      "sha256": "1148b19c64d9556b51ff9e9b79010a544204f894e387602f9bac6a623c59b298",
+      "bytes": 537
+    },
+    "native/0020.json": {
+      "sha256": "65499ae317ab569c511256a2fc9f110aaad0964c4e010c212171c9b86fc03c39",
+      "bytes": 537
+    },
+    "native/0021.json": {
+      "sha256": "2932a30d104370fdb8c59b37484735c9d8be61f1e1a170a273c49e7432da97b7",
+      "bytes": 458
+    },
+    "native/0022.json": {
+      "sha256": "eaa236fe538016a43450e88fc04a78beca05fe45b9fccfb723c7f1c1041dd982",
+      "bytes": 422
+    },
+    "native/0023.json": {
+      "sha256": "d32c87740ef04ea9c3593696a115c53c4851a9382a4910ace4e878572c0e7d89",
+      "bytes": 521
+    },
+    "native/0024.json": {
+      "sha256": "df94b45f33818cbb2beeedd19b93a41502336c1998e279d2676e2356fa8f4ddc",
+      "bytes": 521
+    },
+    "native/0025.json": {
+      "sha256": "9c73ea73a6b55baffc3f66e2fe0f887395061159fffacb57a191aa08d2f8b46e",
+      "bytes": 422
+    },
+    "native/0026.json": {
+      "sha256": "0873d900fa9195309afeb6045ae5eb0616725750432cc234089eef4fc07f50fe",
+      "bytes": 395
+    },
+    "native/0027.json": {
+      "sha256": "4b02755efcab428390fca32f8e37b23e171837f94f906b3026e4295e30764322",
+      "bytes": 473
+    },
+    "native/0028.json": {
+      "sha256": "e932c3162723634ff9764fc73014ba86fa7af405004f500734a04efe50c7bb67",
+      "bytes": 509
+    },
+    "native/0029.json": {
+      "sha256": "d045d29b0b5dad9320ef483a8e94c5f6dc05acf6654c688df216526f11bb2853",
+      "bytes": 420
+    },
+    "native/0030.json": {
+      "sha256": "07a0bdadf795ea5c1b5216da6a91fd49a4d6ff3e48843ffed5ae194497fa6890",
+      "bytes": 384
+    },
+    "native/0031.json": {
+      "sha256": "c7f6cc4e129d2530a277ea8629ac5725adaf6eae1ed09a4c98f5bb3cbeb82325",
+      "bytes": 553
+    },
+    "native/0032.json": {
+      "sha256": "820fdfa3dba2c1986542d455c26ff29862cd8fce03362cd88a73849558ba0ebf",
+      "bytes": 555
+    },
+    "native/0033.json": {
+      "sha256": "0c699076226cb4337f6c88ec52a8204775d7b07d3fbea0c289d2f20dcb53bd04",
+      "bytes": 557
+    },
+    "native/0034.json": {
+      "sha256": "9cab746e86f36757dbce497bb9e2e4e88e0721eb5cc51b7f13f76e16ab808a83",
+      "bytes": 551
+    },
+    "native/0035.json": {
+      "sha256": "a9c3ce01d759597d2fdcebabd5b4cc36bd3736146ac50e2d79c01d52899ec0dd",
+      "bytes": 474
+    },
+    "native/0036.json": {
+      "sha256": "16200471e9f8b94284a95f347d5de2f9ffccb286d5e5e98cf6f71a18d01a33b2",
+      "bytes": 482
+    },
+    "native/0037.json": {
+      "sha256": "31847e6a43cc25580074f102e2567b029d87b8c86e8f7cf6355dec048ab840fe",
+      "bytes": 456
+    },
+    "native/0038.json": {
+      "sha256": "5f06e20b8d5f87ca040e271bb946ac0cee01ea298066516b43b902a067ce4827",
+      "bytes": 447
+    },
+    "native/0039.json": {
+      "sha256": "db71cd5713fcb9b72d65f2d36e7d289f785d3a241efdf9b490abb0b0648702d3",
+      "bytes": 509
+    },
+    "native/0040.json": {
+      "sha256": "acf6c99c4eb6fa0cb7c069b9e72f145678448e898feb1a86d8b72bd105f333a5",
+      "bytes": 510
+    },
+    "native.stderr.log": {
+      "sha256": "76a4e0c946c2e9b31d0941570f841cbaadc816c0e654f139acc2b6787378d48b",
+      "bytes": 5495
+    },
+    "native.stdout.jsonl": {
+      "sha256": "62ee784bb8d7f2b257f49386324cc0add4de42a9eabd69dff9f0d179f4de3b05",
+      "bytes": 20361
+    },
+    "original-invocation.json": {
+      "sha256": "e4fff5915252d242f8db2fcfcf44db2fb7c53e5eb9c3e39d7759abe2f0b7d124",
+      "bytes": 5543
+    },
+    "predictions.json": {
+      "sha256": "afd6e2ae067730363d250a9fc277efeda7d1a5ab1b38752ce854058f03206262",
+      "bytes": 71262
+    },
+    "scores.json": {
+      "sha256": "0f691a2fb4248573cdc88b3bc3255c0e08e2bedd14daf5d8902b22f45dc7dd24",
+      "bytes": 704188
+    }
+  },
+  "failure_ids": []
+}

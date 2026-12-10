@@ -1,0 +1,664 @@
+{
+  "schema": "asr2rpp.export",
+  "schema_version": 1,
+  "generator": {
+    "name": "ASR2RPP",
+    "version": "0.4.0"
+  },
+  "media": {
+    "source": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "url": "file:///workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "audio_stream": "0:a:0"
+    },
+    "reference": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "url": "file:///workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "origin_seconds": 0.0,
+      "duration_seconds": 1.34
+    },
+    "inference": {
+      "start_seconds": 0,
+      "duration_seconds": 1.34,
+      "preprocessing": null,
+      "temporary_audio_included": false
+    }
+  },
+  "timebase": {
+    "unit": "seconds",
+    "intervals": "[start,end)",
+    "unit_origin": "inference selection",
+    "timeline_origin": "FFmpeg normalized demuxed-media origin",
+    "unit_to_timeline_offset_seconds": 0,
+    "reference_file_origin_seconds": 0.0
+  },
+  "settings": {
+    "asr": {
+      "model_id": "cohere-transcribe-2",
+      "device": "cpu",
+      "executable": "",
+      "language": "ja",
+      "threads": 8,
+      "parameters": {}
+    },
+    "diar": null,
+    "align": null,
+    "same_directory": false,
+    "output_directory": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40",
+    "ffmpeg": "",
+    "clip_start": 0,
+    "clip_duration": 0,
+    "timing": {
+      "mode": "native",
+      "max_seconds": 25,
+      "threshold": 0.5,
+      "min_speech_ms": 100,
+      "min_silence_ms": 250,
+      "pad_ms": 200,
+      "overlap": 0.2,
+      "segment_before_alignment": false,
+      "speaker_source": "auto"
+    },
+    "queue_window_items": 16,
+    "runtime_provenance": {
+      "asr": {
+        "runtime": "speech_cpp",
+        "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+        "sha256": "911a31c9f5c7f8cc631ab65bc74fc7ec70c6d71cb6a1ab4f018852e406c7fac6",
+        "build": {
+          "repository": "nyosegawa/speech.cpp",
+          "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "backend": "cpu",
+          "build_recipe_sha256": "70ff5b2053009456709b5cbe42d3762b0079984e2b4314f20a6c0dc3db244349",
+          "cuda_architectures": null
+        },
+        "requested_device": "cpu"
+      }
+    },
+    "output_formats": [
+      "rpp",
+      "otio",
+      "json"
+    ],
+    "terms_text": "",
+    "terms_provenance": {},
+    "terms_warnings": [],
+    "preprocess": null,
+    "reference_audio": "original"
+  },
+  "provenance": {
+    "source": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+    "settings": {
+      "asr": {
+        "model_id": "cohere-transcribe-2",
+        "device": "cpu",
+        "executable": "",
+        "language": "ja",
+        "threads": 8,
+        "parameters": {}
+      },
+      "diar": null,
+      "align": null,
+      "same_directory": false,
+      "output_directory": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40",
+      "ffmpeg": "",
+      "clip_start": 0,
+      "clip_duration": 0,
+      "timing": {
+        "mode": "native",
+        "max_seconds": 25,
+        "threshold": 0.5,
+        "min_speech_ms": 100,
+        "min_silence_ms": 250,
+        "pad_ms": 200,
+        "overlap": 0.2,
+        "segment_before_alignment": false,
+        "speaker_source": "auto"
+      },
+      "queue_window_items": 16,
+      "runtime_provenance": {
+        "asr": {
+          "runtime": "speech_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+          "sha256": "911a31c9f5c7f8cc631ab65bc74fc7ec70c6d71cb6a1ab4f018852e406c7fac6",
+          "build": {
+            "repository": "nyosegawa/speech.cpp",
+            "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+            "backend": "cpu",
+            "build_recipe_sha256": "70ff5b2053009456709b5cbe42d3762b0079984e2b4314f20a6c0dc3db244349",
+            "cuda_architectures": null
+          },
+          "requested_device": "cpu"
+        }
+      },
+      "output_formats": [
+        "rpp",
+        "otio",
+        "json"
+      ],
+      "terms_text": "",
+      "terms_provenance": {},
+      "terms_warnings": [],
+      "preprocess": null,
+      "reference_audio": "original"
+    },
+    "status": "completed",
+    "queue_strategy": "stage_major",
+    "source_unchanged": true,
+    "inference_policy": {
+      "segmentation": "none",
+      "timestamps": true,
+      "history": true,
+      "max_segment_seconds": 25.0,
+      "timestamp_source": "native"
+    },
+    "timestamp_source": "native_asr",
+    "source_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+    "model_definitions": {
+      "asr": {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/models/cohere-transcribe-2.toml",
+        "sha256": "02048e01a55f830fb6ebeba43b3e89ab79753e161a038d645963df1170cd2018"
+      }
+    },
+    "models": {
+      "asr": {
+        "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+        "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+        "files": {
+          "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+            "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+            "size": 2294619296,
+            "retained": true
+          }
+        },
+        "verification": "sha256 (content rechecked at model resolution)"
+      }
+    },
+    "runtimes": {
+      "asr": {
+        "runtime": "speech_cpp",
+        "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+        "sha256": "911a31c9f5c7f8cc631ab65bc74fc7ec70c6d71cb6a1ab4f018852e406c7fac6",
+        "build": {
+          "repository": "nyosegawa/speech.cpp",
+          "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+          "backend": "cpu",
+          "build_recipe_sha256": "70ff5b2053009456709b5cbe42d3762b0079984e2b4314f20a6c0dc3db244349",
+          "cuda_architectures": null
+        },
+        "requested_device": "cpu"
+      }
+    },
+    "timing_plan": {
+      "mode": "native",
+      "segmented": false,
+      "align": false,
+      "timestamp_source": "native_asr"
+    },
+    "reference_file": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+    "reference_origin_seconds": 0.0,
+    "timeline_origin_seconds": 0,
+    "output": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40/JP_S006_08.rpp",
+    "outputs": {
+      "rpp": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40/JP_S006_08.rpp",
+      "otio": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40/JP_S006_08.otio",
+      "json": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/native40/JP_S006_08.json"
+    },
+    "original_track": {
+      "name": "ORIGINAL",
+      "muted": true,
+      "duration_seconds": 1.34
+    }
+  },
+  "transcript": {
+    "units": [
+      {
+        "start": 0.48,
+        "end": 0.56,
+        "text": "箸が",
+        "speaker": null,
+        "granularity": "token",
+        "method": "native_interval",
+        "owner_start": null,
+        "owner_end": null,
+        "joins_previous": true
+      },
+      {
+        "start": 0.56,
+        "end": 0.88,
+        "text": "長",
+        "speaker": null,
+        "granularity": "token",
+        "method": "native_interval",
+        "owner_start": null,
+        "owner_end": null,
+        "joins_previous": true
+      },
+      {
+        "start": 0.88,
+        "end": 0.96,
+        "text": "い",
+        "speaker": null,
+        "granularity": "token",
+        "method": "native_interval",
+        "owner_start": null,
+        "owner_end": null,
+        "joins_previous": true
+      },
+      {
+        "start": 0.96,
+        "end": 1.28,
+        "text": "です。",
+        "speaker": null,
+        "granularity": "token",
+        "method": "native_interval",
+        "owner_start": null,
+        "owner_end": null,
+        "joins_previous": true
+      }
+    ],
+    "edit_units": [
+      {
+        "start": 0.48,
+        "end": 1.28,
+        "text": "箸が長いです。",
+        "speaker": null,
+        "granularity": "token",
+        "method": "native_interval",
+        "owner_start": null,
+        "owner_end": null,
+        "joins_previous": true
+      }
+    ],
+    "warnings": [
+      "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+    ]
+  },
+  "timeline": {
+    "sample_rate": 48000,
+    "time_unit": "seconds",
+    "interval": "[start,end)",
+    "reference": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "url": "file:///workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "origin_seconds": 0.0,
+      "duration_seconds": 1.34
+    },
+    "tracks": [
+      {
+        "name": "ORIGINAL",
+        "speaker": null,
+        "muted": true,
+        "role": "reference",
+        "lane": 0,
+        "clips": [
+          {
+            "text": "JP_S006_08.wav",
+            "start_seconds": 0.0,
+            "source_start_seconds": 0.0,
+            "duration_seconds": 1.34,
+            "unit_index": null
+          }
+        ]
+      },
+      {
+        "name": "Transcript",
+        "speaker": null,
+        "muted": false,
+        "role": "speech",
+        "lane": 0,
+        "clips": [
+          {
+            "text": "箸が長いです。",
+            "start_seconds": 0.48,
+            "source_start_seconds": 0.48,
+            "duration_seconds": 0.8,
+            "reference_boundary_clamped": false,
+            "unit_index": 0,
+            "method": "native_interval",
+            "granularity": "token"
+          }
+        ]
+      }
+    ]
+  },
+  "results": {
+    "asr/model-info.json": {
+      "sha256": "913db13ad80101b4d83d7ebbd342a2c5044b0c1bd7b8e313dbc6ce56eb3d65fd",
+      "bytes": 962,
+      "encoding": "json",
+      "data": {
+        "name": "cohere-transcribe-2.0",
+        "organization": "CohereLabs",
+        "basename": "cohere-transcribe",
+        "size_label": "2.1B",
+        "version": "v2.0",
+        "license": "Apache-2.0",
+        "source": {
+          "repository": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "revision": "48365bd792a8542f8a833ee468c261106a9dc80d"
+        },
+        "weight_type": "Q8_0",
+        "architecture": "cohere-transcribe",
+        "layout": 1,
+        "task": "recognition",
+        "sample_rate": 16000,
+        "languages": [
+          "ar",
+          "de",
+          "el",
+          "en",
+          "es",
+          "fr",
+          "it",
+          "ja",
+          "ko",
+          "nl",
+          "pl",
+          "pt",
+          "vi",
+          "zh"
+        ],
+        "voice_files": false,
+        "voice_recordings": false,
+        "options": [
+          {
+            "name": "language",
+            "type": "string",
+            "required": false,
+            "steers": true,
+            "default": "auto",
+            "choices": [
+              "ar",
+              "de",
+              "el",
+              "en",
+              "es",
+              "fr",
+              "it",
+              "ja",
+              "ko",
+              "nl",
+              "pl",
+              "pt",
+              "vi",
+              "zh"
+            ]
+          },
+          {
+            "name": "timestamps",
+            "type": "bool",
+            "required": false,
+            "steers": true,
+            "default": false
+          },
+          {
+            "name": "transcript_mode",
+            "type": "string",
+            "required": false,
+            "steers": true,
+            "default": "verbatim",
+            "choices": [
+              "verbatim",
+              "clean"
+            ]
+          }
+        ],
+        "file_bytes": 2294619296,
+        "weight_bytes": 2293413804
+      }
+    },
+    "asr/native.json": {
+      "sha256": "79f0429680b9d1d37bcbe933b469f4f09f7dce9e195cc54b478b686b6de97ba3",
+      "bytes": 446,
+      "encoding": "json",
+      "data": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000021.wav",
+        "text": "箸が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 1.28,
+            "text": "箸が長いです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "箸が"
+          },
+          {
+            "start": 0.56,
+            "end": 0.88,
+            "text": "長"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.28,
+            "text": "です。"
+          }
+        ]
+      }
+    },
+    "asr/normalized.json": {
+      "sha256": "6c72bfe7d588c047894e3f4174a560dd777e1e5dd9463d9a9833c3c38e096152",
+      "bytes": 895,
+      "encoding": "json",
+      "data": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ]
+    },
+    "asr/raw.json": {
+      "sha256": "7fc77838a3b096188311e6d4b79ba3395eb772375e56e8b38db05473c7a6ba51",
+      "bytes": 654,
+      "encoding": "json",
+      "data": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000021.wav",
+        "text": "箸が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 1.28,
+            "text": "箸が長いです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "箸が"
+          },
+          {
+            "start": 0.56,
+            "end": 0.88,
+            "text": "長"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.28,
+            "text": "です。"
+          }
+        ]
+      }
+    },
+    "asr/request.json": {
+      "sha256": "8ad04c9a0e5882d519bfdcf55993529facab5c6205d57ac591d85dde7ce7397a",
+      "bytes": 250,
+      "encoding": "json",
+      "data": {
+        "id": "q000021",
+        "audio": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000021.wav",
+        "text_only": false,
+        "language": "ja",
+        "transcript_mode": "verbatim",
+        "device": "cpu",
+        "threads": 8
+      }
+    },
+    "history/asr_normalized.json": {
+      "sha256": "ba8369fbddd1e360e04196f7b8f85ad5da8b54a9651e26130ea325a1ca26a0db",
+      "bytes": 725,
+      "encoding": "json",
+      "data": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ]
+    },
+    "history/speaker_assigned.json": {
+      "sha256": "ba8369fbddd1e360e04196f7b8f85ad5da8b54a9651e26130ea325a1ca26a0db",
+      "bytes": 725,
+      "encoding": "json",
+      "data": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ]
+    }
+  }
+}

@@ -33,7 +33,7 @@ def test_transcribe_is_distinct_offline_family_with_two_pinned_files():
 
 def test_runtime_pin_and_family_are_version_correct():
     data = json.loads((ROOT / 'native/versions.json').read_text())['audio_cpp']
-    assert data['commit'] == '61c7838baf1f7f34769b5b7bd369c0d78edf9535'
+    assert data['commit'] == '423d43fc58b0ba993bbf23348b1bf2176c6f9c26'
     assert 'nemotron_transcribe' in data['models']
     assert 'nemotron_asr' in data['models']
 
