@@ -5,6 +5,18 @@
     "commit": "96ec4d9823e9d0211944172da35f9f29134af990",
     "target": "whisper-cli"
   },
+  "speech_cpp": {
+    "repository": "nyosegawa/speech.cpp",
+    "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+    "target": "speech-cli",
+    "binary": "speech",
+    "patches": [
+      {
+        "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+        "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+      }
+    ]
+  },
   "audio_cpp": {
     "repository": "0xShug0/audio.cpp",
     "commit": "423d43fc58b0ba993bbf23348b1bf2176c6f9c26",

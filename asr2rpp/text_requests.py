@@ -17,10 +17,9 @@ def checked_text(path):
 def infer_text_requests(model, weights, requests, work, options, cancel, progress):
     if not requests:
         return {}
-    if model.runtime == 'audio_cpp' and model.family in {'nemotron_transcribe', 'cohere_asr2'}:
-        from .native_batches import audio_many
-        from .providers import Request
-        result = audio_many(model, weights, [Request(r['id'], r['audio']) for r in requests],
+    if model.runtime == 'speech_cpp' or (model.runtime == 'audio_cpp' and model.family in {'nemotron_transcribe', 'cohere_asr2'}):
+        from .providers import Request, provider_for
+        result = provider_for(model).infer_many(model, weights, [Request(r['id'], r['audio']) for r in requests],
             work, dict(options, _text_only=True), cancel, progress, 64 * 1024**2)
         if result.errors:
             raise ValueError('Incomplete speech-region transcription: ' +

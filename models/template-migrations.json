@@ -27,5 +27,8 @@
   "whisper-base.toml": [
     "318dcf89faa108db11699a0f40377b15b198d75756466a200e7125d09485f9ce",
     "4acd0f49d126fcad375c1c53ed45c8ebeafc935a565270346976fcd93d7b9c2d"
+  ],
+  "cohere-transcribe-2.toml": [
+    "68cde770d164fe2b50f3f1312eb0bea64a56775b451ba31a0447f93f338b43ff"
   ]
 }

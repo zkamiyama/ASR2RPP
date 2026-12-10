@@ -5,8 +5,10 @@ from .parameter_specs_native import WHISPER, AUDIO, WEIGHT_TYPES
 def specs_for(model) -> list[dict]:
     if model.runtime == "whisper_cpp":
         specs = WHISPER
-    else:
+    elif model.runtime == "audio_cpp":
         specs = AUDIO.get(model.family, [])
+    else:
+        specs = []
     by_key = {spec['key']:dict(spec) for spec in specs}
     for key, spec in model.parameters.items():
         by_key[key] = dict(spec, key=key)

@@ -2,7 +2,7 @@
 import math
 import re
 
-PROVIDERS = frozenset(('whisper_cpp', 'audio_cpp', 'sherpa_onnx', 'faster_whisper', 'external_json'))
+PROVIDERS = frozenset(('whisper_cpp', 'audio_cpp', 'speech_cpp', 'sherpa_onnx', 'faster_whisper', 'external_json'))
 
 
 def finite_scalar(value):

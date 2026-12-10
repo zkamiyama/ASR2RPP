@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 from package_worker import build_worker
-from portable_runtime import copy_runtime_packs, audit_lightweight, verify_manifests
+from portable_runtime import copy_runtime_packs, audit_lightweight, verify_manifests, verify_runtime_files
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from asr2rpp import __version__
@@ -144,12 +144,17 @@ def main():
         data['code_signing'] = 'ad-hoc'
         manifest.write_text(json.dumps(data, indent=2))
     verify_manifests(resources)
+    verify_runtime_files(resources, 'darwin')
+    speech_probe = subprocess.check_output([str(cli), 'runtimes', 'probe', '--provider', 'speech_cpp',
+        '--device', 'cpu'], text=True, encoding='utf-8')
+    (reports/'speech-cpu-probe.json').write_text(speech_probe, encoding='utf-8')
     audit = audit_lightweight(resources)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     meta = dict(version=__version__, commit=commit, platform='macos-arm64', minimum_macos='14.0',
                 output_formats=['rpp','otio','json'], export_schema_version=1,
                 default_asr='anime-whisper', default_language='ja',
                 native_backends=['cpu', 'metal'], cuda_bundled=False, ctranslate2_bundled=False,
+                native_runtimes=['whisper_cpp', 'audio_cpp', 'speech_cpp'],
                 faster_whisper_bundled=False, model_weights_included=False, ffmpeg_bundled=False,
                 model_definitions='app/Contents/Resources/models', model_schema_versions=[1, 2],
                 worker_protocol=1, code_signing='ad-hoc; not notarized', upstream_cli_modified=False)

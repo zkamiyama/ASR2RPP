@@ -72,6 +72,13 @@ class AudioProvider:
         return native_batches.audio_many(model, weights, requests, work, options, cancel, progress, max_bytes)
 
 
+class SpeechProvider:
+    native_regions = False
+    def infer_many(self, model, weights, requests, work, options, cancel, progress, max_bytes):
+        from .speech_cpp import infer_many
+        return infer_many(model, weights, requests, work, options, cancel, progress, max_bytes)
+
+
 class WorkerProvider:
     native_regions = False
     def infer_many(self, model, weights, requests, work, options, cancel, progress, max_bytes):
@@ -99,7 +106,7 @@ class WorkerProvider:
         return batch
 
 
-_PROVIDERS = {'whisper_cpp':WhisperProvider(), 'audio_cpp':AudioProvider(),
+_PROVIDERS = {'whisper_cpp':WhisperProvider(), 'audio_cpp':AudioProvider(), 'speech_cpp':SpeechProvider(),
               'sherpa_onnx':WorkerProvider(), 'faster_whisper':WorkerProvider(),
               'external_json':WorkerProvider()}
 

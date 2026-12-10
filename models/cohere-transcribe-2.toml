@@ -1,10 +1,10 @@
 schema_version = 2
-provider = "audio_cpp"
+provider = "speech_cpp"
 task = "asr"
-family = "cohere_asr2"
+family = "cohere-transcribe"
 name = "Cohere Transcribe 2 · 2B Q8"
 sample_rate = 16000
-description = "Cohere Transcribe 2.0の2Bモデル。日本語はトークン片の時刻を返します。VADまたはQwen強制アライメントも選択できます。"
+description = "Cohere Transcribe 2の2Bモデル。本文とトークン区間を返します。VADまたはQwen強制アライメントも選択できます。"
 
 [capabilities]
 timestamps = "token"
@@ -16,12 +16,12 @@ output = "words"
 max_batch_items = 4
 
 [source]
-repo = "audio-cpp/audio.cpp-gguf"
-revision = "445cb2157d72040b54cff1809424bd072fa9707b"
-files = ["Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-q8_0.gguf"]
+repo = "sakasegawa/cohere-transcribe-2.0-GGUF"
+revision = "2216e3e003943341daeebb0bdcd82cf9f749c188"
+files = ["cohere-transcribe-2.1B-v2.0-Q8_0.gguf"]
 
 [source.sha256]
-"Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-q8_0.gguf" = "a06f3d11426cc7bc380d056bb97f6e66dc6d34a0a0bbbca5b0426612ca5c03c4"
+"cohere-transcribe-2.1B-v2.0-Q8_0.gguf" = "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a"
 
 [defaults]
 language = "ja"
@@ -34,52 +34,3 @@ en = "Transcript mode"
 ja = "文字起こしモード"
 tip_en = "Verbatim retains spoken fillers and repetitions. Clean asks the model to remove them."
 tip_ja = "verbatimはフィラーや繰り返しを残します。cleanはそれらの削除をモデルに指示します。"
-
-[parameters.max_tokens]
-type = "int"
-default = 512
-min = 1
-max = 4090
-en = "Maximum tokens per chunk"
-ja = "音声区間ごとの最大トークン数"
-tip_en = "Generation limit per native audio chunk. A low limit can truncate speech."
-tip_ja = "ネイティブ音声区間ごとの生成上限。小さすぎる値では発話が途中で切れます。"
-
-[parameters.num_beams]
-type = "int"
-default = 1
-min = 1
-en = "Beam count"
-ja = "ビーム数"
-tip_en = "1 uses greedy decoding. Larger values increase memory use and decoding work."
-tip_ja = "1はgreedy decodingです。増やすとメモリ使用量と計算量が増えます。"
-
-[parameters.length_penalty]
-type = "float"
-default = 1.0
-step = 0.1
-en = "Beam length penalty"
-ja = "ビームの長さペナルティ"
-tip_en = "Normalize beam scores by generated length raised to this exponent. 0 disables normalization."
-tip_ja = "生成長をこの値で累乗してビームのスコアを正規化します。0は正規化を無効にします。"
-
-[parameters.audio_chunk_mode]
-type = "enum"
-default = "auto"
-values = ["auto", "quiet_energy", "fixed", "none"]
-en = "Native audio chunking"
-ja = "ネイティブ音声分割"
-tip_en = "Auto and quiet_energy choose low-energy cuts. None accepts at most 35 seconds. Use the app's Timing controls for VAD segmentation."
-tip_ja = "autoとquiet_energyは音量の小さい位置で分割します。noneは35秒以内です。VAD分割はアプリの時刻付与設定で選択します。"
-
-[parameters.audio_chunk_duration_sec]
-type = "float"
-default = 35.0
-min = 0.04
-max = 35.0
-step = 0.1
-suffix = " s"
-en = "Native chunk duration"
-ja = "ネイティブ音声区間の長さ"
-tip_en = "Maximum native audio chunk duration. Short chunks can split speech and affect recognition."
-tip_ja = "ネイティブ音声区間の最大長。短い区間は発話を分断し、認識結果が変わる場合があります。"

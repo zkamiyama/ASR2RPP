@@ -16,25 +16,33 @@ Source execution needs FFmpeg and built native runtimes. `workers` installs CPU 
 
 ## Native builds
 
-`native/versions.json` pins whisper.cpp/audio.cpp revisions and compiled audio.cpp families. The builder rejects modified upstream files. Ordinary Whisper uses stock `whisper-cli`; bounded regions use our public `whisper.h` API helper. The old CLI text-patching script is removed.
+[native/versions.json](../native/versions.json) pins whisper.cpp, speech.cpp and audio.cpp revisions, the compiled audio.cpp families, and any declared local patches. speech.cpp is based on v0.15.0 at `13bb86b506776965308efc64808303d2fdc37cb7`, with its pinned ggml submodule and [the Cohere UTF-8 preprocessing patch](../native/patches/speech-cpp-cohere-byte-fallback.patch). Ordinary Whisper uses stock `whisper-cli`; bounded regions use our public `whisper.h` API helper. The old CLI text-patching script is removed.
+
+Before compiling, the builder checks each declared patch's SHA-256. It accepts a clean upstream checkout or a working tree containing exactly the declared patch set, so a second CPU/GPU build does not apply the same patch twice. For the patched speech.cpp source, it rejects staged changes, other tracked-source changes, and untracked files that Git does not ignore. A patch hash mismatch or an unexpected source diff stops the build. Whisper and audio.cpp retain the existing checks for staged and tracked-source changes; Whisper's sample-fixture handling remains in place.
 
 Windows: use an x64 MSVC Developer Command Prompt with CMake and Vulkan SDK:
 
 ```text
-python tools/build_native.py whisper_cpp:cpu whisper_cpp:vulkan audio_cpp:cpu audio_cpp:vulkan
+python tools/build_native.py whisper_cpp:cpu whisper_cpp:vulkan audio_cpp:cpu audio_cpp:vulkan speech_cpp:cpu speech_cpp:vulkan
 python tools/package_windows.py
 ```
 
 The native Windows build requires `/utf-8` for upstream CJK prompt literals and `/EHsc` for C++ exception unwinding. Apple Silicon requires Xcode/Metal, CMake and Ninja:
 
 ```sh
-python tools/build_native.py whisper_cpp:cpu whisper_cpp:metal audio_cpp:cpu audio_cpp:metal
+python tools/build_native.py whisper_cpp:cpu whisper_cpp:metal audio_cpp:cpu audio_cpp:metal speech_cpp:cpu speech_cpp:metal
 python tools/package_macos.py
 ```
 
 Mac targets arm64/macOS 14+, embeds Metal resources, audits library dependencies and ad-hoc signs the complete app. It is not notarized. Do not change resources after signing.
 
-Build manifests record source/recipe hashes, flags and binary hashes. Verified-cache reuse is opt-in. Packaging explicitly selects CPU/Vulkan or CPU/Metal packs plus the CPU worker, rejects CUDA/CT2 dependencies and excludes fonts, model weights and FFmpeg. Licenses are retained.
+For a Linux CPU development build, run `python tools/build_native.py whisper_cpp:cpu audio_cpp:cpu speech_cpp:cpu`. Building a backend is separate from validating recognition and timing on that backend.
+
+Build manifests record the upstream commit, submodule commits, build-recipe hash, flags and every packaged file hash. A patched build also records `patches` with paths and SHA-256 values, `upstream_modified: true` and `upstream_diff_sha256`. The runtime pack contains the actual patch files under `patches/`, plus the licenses and notices. These fields distinguish the ASR2RPP build from an unmodified upstream release.
+
+Verified-cache reuse is opt-in with `ASR2RPP_REUSE_VERIFIED_NATIVE=1`. Reuse requires the same repository, commit, backend, build-recipe hash and declared patch list; patch files and all manifest-tracked runtime files must match their hashes. A patched cache must also retain its modified-source marker and source-diff hash. Otherwise the builder follows the normal build path. Changing a declared patch changes the recipe and prevents reuse of a runtime built with different patch bytes.
+
+Packaging explicitly selects whisper.cpp, speech.cpp and audio.cpp CPU/Vulkan or CPU/Metal packs plus the CPU worker. It rejects CUDA/CT2 dependencies and excludes fonts, model weights and FFmpeg. Licenses are retained. The `speech_cpp` provider currently exposes only the `cohere-transcribe` family even though the upstream CLI includes other families; a custom TOML does not extend the application's provider implementation.
 
 ## Code boundaries
 

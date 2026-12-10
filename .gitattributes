@@ -1,5 +1,9 @@
 # Model provenance is byte-exact across Windows, macOS and Linux checkouts.
 models/*.toml text eol=lf
 
+# Native patch SHA-256 values are byte-exact on every build host.
+# A unified diff uses a single-space context line for blank source lines.
+native/patches/*.patch text eol=lf whitespace=-blank-at-eol
+
 # Signed release evidence hashes must survive core.autocrlf Windows checkouts.
 docs/validation/windows-*.json text eol=lf

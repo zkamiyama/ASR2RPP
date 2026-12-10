@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 
@@ -15,6 +16,19 @@ import time
 def digest(path):
     with path.open('rb') as handle:
         return hashlib.file_digest(handle,'sha256').hexdigest()
+
+
+def vulkan_evidence(lines, *, speech=False):
+    """For speech.cpp, require the loaded model's device, not device discovery."""
+    evidence = []
+    for line in lines:
+        if speech:
+            found = line.startswith('Loaded ') and re.search(r' on Vulkan\d+(?:\s|$)', line)
+        else:
+            found = any(token in line for token in ('ggml_vulkan:', 'Vulkan0'))
+        if found and line[:250] not in evidence:
+            evidence.append(line[:250])
+    return evidence[:8]
 
 
 def main():
@@ -42,7 +56,9 @@ def main():
     env['PATH']=str(Path(env.get('SystemRoot','C:/Windows'))/'System32')
     if args.weights_dir:
         env['ASR2RPP_WEIGHTS_DIR']=str(args.weights_dir.resolve())
-    from portable_runtime import audit_lightweight
+    from portable_runtime import audit_lightweight, verify_manifests, verify_runtime_files
+    verify_manifests(package)
+    verify_runtime_files(package, 'win32')
     audit_lightweight(package)
     original=digest(fixture)
     results={'fixture_sha256':original,'package_commit':json.loads((package/'version.json').read_text())['commit'],
@@ -58,7 +74,7 @@ def main():
                 process.wait(timeout=15)
                 code=-1
         return {'returncode':code,'elapsed_seconds':round(time.monotonic()-start,4)}
-    models=['whisper-base','reazonspeech-k2','qwen3-asr-06b','qwen-forced-aligner']
+    models=['whisper-base','reazonspeech-k2','qwen3-asr-06b','qwen-forced-aligner','cohere-transcribe-2']
     if args.install:
         acquisition=invoke('install',['models','install',*models],timeout=1200)
         results['acquisition']=acquisition
@@ -66,9 +82,11 @@ def main():
             raise RuntimeError('Model acquisition failed; see install.log')
     cases=[('whisper-cpu-native','whisper-base','cpu','native',[]),
            ('whisper-cpu-vad','whisper-base','cpu','vad',[]),
-           ('reazon-cpu-vad','reazonspeech-k2','cpu','vad',[])]
+           ('reazon-cpu-vad','reazonspeech-k2','cpu','vad',[]),
+           ('cohere-speech-cpu-native','cohere-transcribe-2','cpu','native',[])]
     if args.gpu:
         cases += [('whisper-vulkan-vad','whisper-base','vulkan','vad',[]),
+                  ('cohere-speech-vulkan-native','cohere-transcribe-2','vulkan','native',[]),
                   ('qwen-vulkan-vad','qwen3-asr-06b','vulkan','vad',[]),
                   ('qwen-vulkan-alignment','qwen3-asr-06b','vulkan','alignment',[
                       '--align','qwen-forced-aligner','--align-device','vulkan','--align-language','Japanese'])]
@@ -99,12 +117,9 @@ def main():
                 if isinstance(raw,dict) and isinstance(raw.get('runtime'),dict):
                     runtime_devices.append(raw['runtime'].get('device'))
             record['worker_devices']=sorted({v for v in runtime_devices if v})
-            gpu_lines=[]
-            for path in manifests[0].parent.rglob('*.log'):
-                for line in path.read_text(encoding='utf-8',errors='replace').splitlines():
-                    if any(token in line for token in ('ggml_vulkan:', 'Vulkan0')):
-                        gpu_lines.append(line[:250])
-            record['gpu_evidence']=list(dict.fromkeys(gpu_lines))[:8]
+            gpu_lines = (line for path in manifests[0].parent.rglob('*.log')
+                         for line in path.read_text(encoding='utf-8',errors='replace').splitlines())
+            record['gpu_evidence'] = vulkan_evidence(gpu_lines, speech=model == 'cohere-transcribe-2')
             if device=='vulkan':
                 record['passed'] &= bool(record['gpu_evidence'])
         results['cases'][name]=record

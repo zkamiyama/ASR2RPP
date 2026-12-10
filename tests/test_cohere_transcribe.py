@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def model():
-    catalog, errors = load_catalog(ROOT / 'models')
+    # Retain the historical parser contract without offering a second Cohere
+    # choice in the shipped catalog.
+    catalog, errors = load_catalog(ROOT / 'tests/fixtures/cohere-audio-legacy')
     assert not errors
     return catalog['cohere-transcribe-2']
 
@@ -40,7 +42,7 @@ def pcm(path, seconds=3):
     return path
 
 
-def test_pinned_2b_model_uses_native_words(model):
+def test_historical_2b_audio_model_contract(model):
     from asr2rpp.native_profile import profile
     from asr2rpp.parameter_specs import specs_for
     assert model.family == 'cohere_asr2' and model.runtime == 'audio_cpp'

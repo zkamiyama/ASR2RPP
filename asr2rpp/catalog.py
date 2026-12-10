@@ -141,6 +141,9 @@ class Model:
             raise ValueError('task must be asr, diar, align or sep')
         if self.runtime == 'whisper_cpp' and self.task != 'asr':
             raise ValueError('whisper_cpp only supports ASR in this adapter')
+        if self.runtime == 'speech_cpp' and (self.task != 'asr' or self.family != 'cohere-transcribe'
+                                             or self.sample_rate != 16000):
+            raise ValueError('speech_cpp currently supports cohere-transcribe ASR at 16000 Hz')
         if self.runtime == 'audio_cpp' and not self.family:
             raise ValueError('audio_cpp requires family for output interpretation')
         if self.sample_rate not in {16000, 24000, 44100, 48000}:

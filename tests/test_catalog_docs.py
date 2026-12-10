@@ -36,7 +36,7 @@ def test_customization_model_examples_load_without_gui(tmp_path):
                 count += 1
     models, errors = load_catalog(tmp_path)
     assert not errors
-    assert len(models) == count == 4
+    assert len(models) == count == 5
 
 
 def test_distribution_version_tracks_project_version():

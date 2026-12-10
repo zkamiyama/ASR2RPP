@@ -1,6 +1,7 @@
 """Native engine subprocess adapters. Unknown output formats fail, never fabricate words."""
 from __future__ import annotations
 from dataclasses import dataclass, asdict
+from contextlib import ExitStack
 from pathlib import Path
 import json
 import math
@@ -75,7 +76,7 @@ def process_environment(binary: Path) -> dict:
                 env[key] = original
     # Never add generic /usr/lib: it can contain incompatible system libraries.
     # Only explicitly recognize libraries belonging to a native speech executable.
-    if sys.platform.startswith('linux') and binary.name in {'whisper-cli', 'asr2rpp-whisper-regions', 'whisper-vad-speech-segments', 'audiocpp_cli', 'nemo-speech'}:
+    if sys.platform.startswith('linux') and binary.name in {'whisper-cli', 'asr2rpp-whisper-regions', 'whisper-vad-speech-segments', 'audiocpp_cli', 'nemo-speech', 'speech'}:
         for directory in (binary.resolve().parent, binary.resolve().parent.parent / 'lib'):
             if list(directory.glob('libggml*.so*')):
                 env['LD_LIBRARY_PATH'] = str(directory)
@@ -85,7 +86,7 @@ def process_environment(binary: Path) -> dict:
 
 @timed(lambda argv, *a, **kw: 'process.'+Path(argv[0]).stem)
 def run_process(argv: list[str], cancel: threading.Event, progress, log: Path,
-                timeout: float = 7200) -> None:
+                timeout: float = 7200, *, stdout_path: Path | None = None) -> None:
     checkpoint(cancel)
     # Normalize at the subprocess boundary. pathlib.Path is accepted by Popen but
     # is not JSON serializable; command provenance must never fail before launch.
@@ -96,14 +97,22 @@ def run_process(argv: list[str], cancel: threading.Event, progress, log: Path,
     kwargs = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {'start_new_session': True}
     started = time.monotonic()
     last_flush = started
-    with log.open('w', encoding='utf-8') as handle:
+    with ExitStack() as files:
+        handle = files.enter_context(log.open('w', encoding='utf-8'))
+        output = subprocess.PIPE
+        if stdout_path is not None:
+            stdout_path = Path(stdout_path)
+            stdout_path.parent.mkdir(parents=True, exist_ok=True)
+            output = files.enter_context(stdout_path.open('wb'))
         handle.write(json.dumps({'command': argv, 'device_verification': 'requested; inspect engine log'}, ensure_ascii=False) + '\n')
-        with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        with subprocess.Popen(argv, stdout=output,
+                              stderr=subprocess.PIPE if stdout_path is not None else subprocess.STDOUT,
                               stdin=subprocess.DEVNULL, env=env, **kwargs) as process:
             lines = queue.Queue(maxsize=1024)
             stop_reader = threading.Event()
             def reader():
-                for line in iter(process.stdout.readline, b''):
+                stream = process.stderr if stdout_path is not None else process.stdout
+                for line in iter(stream.readline, b''):
                     value = line.decode('utf-8', errors='replace')
                     while not stop_reader.is_set():
                         try:
@@ -349,6 +358,14 @@ def infer(model: Model, weights: Path, audio: Path, work: Path, options: dict,
     if model.runtime in {'sherpa_onnx', 'faster_whisper', 'external_json'}:
         from .worker_client import infer_requests
         return infer_requests(model, weights, [{'id':'single', 'audio':audio}], work, options, cancel, progress)['single']
+    if model.runtime == 'speech_cpp':
+        from .speech_cpp import infer_many
+        from .providers import Request
+        batch = infer_many(model, weights, [Request('single', audio, transcript)], work,
+                           options, cancel, progress, 64 * 1024**2)
+        if 'single' in batch.errors:
+            raise batch.errors['single']
+        return batch.results['single']
     if model.runtime == 'audio_cpp' and model.family in {'nemotron_transcribe', 'cohere_asr2'}:
         from .native_batches import audio_many
         from .providers import Request

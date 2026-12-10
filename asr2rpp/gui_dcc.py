@@ -432,8 +432,7 @@ class StagePanel(QFrame):
         self.policy_label.hide()
         model = self.catalog.get(self.model.currentData())
         if model:
-            allowed = {spec["key"] for spec in specs_for(model)}
-            self.parameters = ui_parameters(model, {key: value for key, value in self.parameters.items() if key in allowed})
+            self.restore_parameters(self.parameters)
             self.model.setToolTip("TOML: " + str(model.definition or ""))
             self.policy_label.setText(policy_notice(model, self.ui_lang))
             self.policy_label.setVisible(bool(self.policy_label.text()))
@@ -444,6 +443,15 @@ class StagePanel(QFrame):
             self.language.setPresets(presets)
             self.language.setCurrentText(default_language)
         self.changed.emit()
+
+    def restore_parameters(self, parameters):
+        """Restore only controls declared by the currently selected model."""
+        model = self.catalog.get(self.model.currentData())
+        if model is None:
+            self.parameters = {}
+            return
+        allowed = {spec['key'] for spec in specs_for(model)}
+        self.parameters = ui_parameters(model, {key:value for key,value in parameters.items() if key in allowed})
 
     def apply_language(self, lang):
         self.ui_lang = lang
@@ -742,8 +750,10 @@ class PreferencesDialog(QDialog):
 
         self.whisper_backend = QComboBox()
         self.audio_backend = QComboBox()
+        self.speech_backend = QComboBox()
         for combo, value in ((self.whisper_backend, owner.runtime_defaults["whisper_cpp"]),
-                             (self.audio_backend, owner.runtime_defaults["audio_cpp"])):
+                             (self.audio_backend, owner.runtime_defaults["audio_cpp"]),
+                             (self.speech_backend, owner.runtime_defaults["speech_cpp"])):
             for device in backends():
                 combo.addItem({'auto':'Automatic', 'cpu':'CPU', 'vulkan':'Vulkan', 'metal':'Metal', 'cuda':'CUDA'}[device], device)
             combo.setCurrentIndex(max(0, combo.findData(value)))
@@ -755,12 +765,16 @@ class PreferencesDialog(QDialog):
         runtime_form.setLabelAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         runtime_form.addRow(tr["whisper_backend"], self.whisper_backend)
         runtime_form.addRow(tr["audio_backend"], self.audio_backend)
+        runtime_form.addRow(tr["speech_backend"], self.speech_backend)
         self.whisper_status = QLabel(self._runtime_status("whisper_cpp"))
         self.audio_status = QLabel(self._runtime_status("audio_cpp"))
+        self.speech_status = QLabel(self._runtime_status("speech_cpp"))
         self.whisper_status.setObjectName("muted")
         self.audio_status.setObjectName("muted")
+        self.speech_status.setObjectName("muted")
         runtime_form.addRow("", self.whisper_status)
         runtime_form.addRow("", self.audio_status)
+        runtime_form.addRow("", self.speech_status)
         self.pages.addWidget(runtime)
 
         advanced = QWidget()
@@ -793,7 +807,7 @@ class PreferencesDialog(QDialog):
         title.setObjectName("section")
         advanced_layout.addWidget(title)
         self.runtime_fields = {}
-        keys = ['ffmpeg'] + [f'{runtime}:{device}' for runtime in ('whisper_cpp', 'audio_cpp')
+        keys = ['ffmpeg'] + [f'{runtime}:{device}' for runtime in ('whisper_cpp', 'audio_cpp', 'speech_cpp')
                              for device in backends() if device != 'auto']
         for key in keys:
             line = QLineEdit(owner.runtime_paths.get(key, ""))
@@ -935,6 +949,8 @@ class MainWindow(QMainWindow):
         self.runtime_defaults = {
             "whisper_cpp": str(self.preferences.value("runtime_default/whisper_cpp", preferred_gpu())),
             "audio_cpp": str(self.preferences.value("runtime_default/audio_cpp", preferred_gpu())),
+            "speech_cpp": str(self.preferences.value("runtime_default/speech_cpp",
+                self.preferences.value("runtime_default/audio_cpp", preferred_gpu()))),
         }
         for key in self.runtime_defaults:
             if self.runtime_defaults[key] not in backends():
@@ -1199,7 +1215,7 @@ class MainWindow(QMainWindow):
             panel.set_catalog(self.catalog)
             if selected and selected == panel.model.currentData():
                 panel.language.setCurrentText(language)
-                panel.parameters = ui_parameters(self.catalog[selected], parameters)
+                panel.restore_parameters(parameters)
         for error in self.catalog_errors:
             self.append_log('[MODEL] ' + error)
         if self.catalog_errors:
@@ -1228,7 +1244,7 @@ class MainWindow(QMainWindow):
                 panel.parameters = {}
             model = self.catalog.get(panel.model.currentData())
             if model:
-                panel.parameters = ui_parameters(model, panel.parameters)
+                panel.restore_parameters(panel.parameters)
         ref = str(self.preferences.value("preprocess/reference", "original"))
         idx = self.preprocess.reference.findData(ref)
         if idx >= 0:
@@ -1479,7 +1495,8 @@ class MainWindow(QMainWindow):
             self.status_label.setText(
                 f"{self.tr('ready')}   {self.pipeline_text()}   "
                 f"W:{self.runtime_defaults['whisper_cpp'].upper()}  "
-                f"A:{self.runtime_defaults['audio_cpp'].upper()}")
+                f"A:{self.runtime_defaults['audio_cpp'].upper()}  "
+                f"S:{self.runtime_defaults['speech_cpp'].upper()}")
         valid_output = self.output_mode.currentData() == "same" or bool(self.output_dir.text().strip())
         can_go = valid_output and any(e["status"] in RETRYABLE for e in self.entries)
         self.run_button.setEnabled(not self._stopping if self.worker else can_go)
@@ -1640,6 +1657,7 @@ class MainWindow(QMainWindow):
             self.runtime_defaults = {
                 "whisper_cpp": dialog.whisper_backend.currentData(),
                 "audio_cpp": dialog.audio_backend.currentData(),
+                "speech_cpp": dialog.speech_backend.currentData(),
             }
             from dataclasses import replace
             self.timing_settings = replace(self.timing_settings,

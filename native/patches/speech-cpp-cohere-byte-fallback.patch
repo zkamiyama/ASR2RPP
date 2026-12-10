@@ -1,0 +1,96 @@
+--- a/src/families/cohere-transcribe/words.cpp
++++ b/src/families/cohere-transcribe/words.cpp
+@@ -39,6 +39,19 @@
+ }
+ 
+ constexpr uint32_t kWordStart = 0x2581;
++
++/** The byte of an exact <0xHH> fallback piece, or -1 for an ordinary token. */
++int fallback_byte(const std::string & piece) {
++    if (piece.size() != 6 || piece.compare(0, 3, "<0x") != 0 || piece[5] != '>') return -1;
++    const auto hex = [](char c) -> int {
++        if (c >= '0' && c <= '9') return c - '0';
++        if (c >= 'A' && c <= 'F') return c - 'A' + 10;
++        if (c >= 'a' && c <= 'f') return c - 'a' + 10;
++        return -1;
++    };
++    const int high = hex(piece[3]), low = hex(piece[4]);
++    return high < 0 || low < 0 ? -1 : 16 * high + low;
++}
+ 
+ }  // namespace
+ 
+@@ -86,12 +99,48 @@
+     std::vector<size_t> offsets(cps.size() + 1, 0);
+     for (size_t i = 0; i < cps.size(); i++) offsets[i + 1] = offsets[i] + encode_utf8({cps[i]}).size();
+     std::vector<Word> words;
+-    const auto add = [&](const std::string & piece, size_t begin, size_t end) {
+-        const std::string word = decode_piece(piece);
++    const auto add_word = [&](const std::string & word, size_t begin, size_t end) {
+         words.push_back({word, labels(word), offsets[begin], offsets[end]});
+     };
++    const auto add = [&](const std::string & piece, size_t begin, size_t end) {
++        add_word(decode_piece(piece), begin, end);
++    };
+     if (unspaced) {
+-        for (const Bpe::Piece & piece : pieces(cps)) add(main_.piece(piece.id), piece.begin, piece.end);
++        // Byte fallback runs must be decoded together before CTC normalization;
++        // decoding their bytes separately produces U+FFFD, whose category the alignment tokenizer removes.
++        const std::vector<Bpe::Piece> tokens = pieces(cps);
++        for (size_t first = 0; first < tokens.size();) {
++            if (fallback_byte(main_.piece(tokens[first].id)) < 0) {
++                add(main_.piece(tokens[first].id), tokens[first].begin, tokens[first].end);
++                first++;
++                continue;
++            }
++            size_t last = first;
++            std::string bytes;
++            for (; last < tokens.size(); last++) {
++                const int byte = fallback_byte(main_.piece(tokens[last].id));
++                if (byte < 0) break;
++                bytes += (char) byte;
++            }
++            const auto decoded = decode_utf8(bytes);
++            if (decoded) {
++                size_t byte = 0;
++                for (uint32_t cp : *decoded) {
++                    const std::string word = encode_utf8({cp});
++                    const size_t next = byte + word.size();
++                    // Strip one leading space, as the tokenizer's decoder does for the whole run. The text is
++                    // normalized, but its bounds still come from the original code points of these byte pieces;
++                    // several normalized characters may share one original character (NFKC expansion).
++                    if (byte != 0 || cp != ' ') add_word(word, tokens[first + byte].begin, tokens[first + next - 1].end);
++                    byte = next;
++                }
++            } else {
++                // ByteFallback replaces a malformed run with one U+FFFD per byte. Keep this bounded behavior
++                // for malformed pieces too; a literal U+FFFD is an ordinary token, never a reason to keep reading.
++                for (size_t i = first; i < last; i++) add_word(encode_utf8({0xFFFD}), tokens[i].begin, tokens[i].end);
++            }
++            first = last;
++        }
+         return words;
+     }
+     const TrackedText normalized = normalize_main(main_map_, tracked(cps, 0, cps.size()));
+--- a/src/families/cohere-transcribe/words.h
++++ b/src/families/cohere-transcribe/words.h
+@@ -13,7 +13,7 @@
+ 
+ /** A word that CohereAsrV2Processor times, with the labels of the CTC head that spell it. */
+ struct Word {
+-    /** The word as the processor gives it, convert_tokens_to_string() of its token. */
++    /** A decoded token, or one Unicode scalar restored from a run of byte fallback tokens. */
+     std::string text;
+     /** The CTC head's classes that spell the word, none for a word the head cannot time, such as punctuation. */
+     std::vector<int32_t> labels;
+@@ -23,8 +23,8 @@
+ 
+ /**
+  * The words of a chunk's text, as CohereAsrV2Processor._alignment_targets() makes them. A text written without spaces is
+- * split into the main tokenizer's tokens, tokenize(); any other into the words of its normalized text, split before each
+- * "▁" as the Metaspace pre-tokenizer splits it. A word's labels are the alignment tokenizer's ids of
++ * split into the main tokenizer's tokens, tokenize(), with byte fallback runs decoded into one word per Unicode scalar;
++ * any other into the words of its normalized text, split before each "▁" as the Metaspace pre-tokenizer splits it. A word's labels are the alignment tokenizer's ids of
+  * unicodedata.normalize("NFKC", word).casefold() of Python 3.12, but the blank's. The main tokenizer first splits its
+  * text at its added tokens, then normalizes and encodes the runs between them; the alignment tokenizer, which splits its
+  * special tokens, encodes the text of one as any other.
