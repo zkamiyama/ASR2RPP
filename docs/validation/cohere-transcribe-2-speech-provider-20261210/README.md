@@ -61,6 +61,9 @@ Anime Whisper＋Qwenとの共通16対象語では、開始MAEが41.50／27.69 ms
 | [probe_transformers_pr.py](probe_transformers_pr.py)、[結果](transformers-pr51946-text-probe.json) | 公式PRの文字列処理の局所検証 |
 | [native-text-check/](native-text-check/) | 75本文の生成コード・期待値・照合結果、offsetチェック、入力と公開ファイルのハッシュ |
 | [collect_provider_comparison.py](collect_provider_comparison.py) | 完了済みアプリ出力の照合・収集・採点。音声認識は実行しない |
+| [environment.json](environment.json) | 精度測定時の環境と検証結果。後続の配布CIとは別の記録 |
+| [ci.json](ci.json) | 配布CIのjob・artifact・配布物の監査結果と、精度測定時のコードとの対応 |
+| [index.json](index.json) | このディレクトリの全ファイルのSHA-256とサイズ。索引自身は除く |
 
 原本の絶対パスは測定時の実行ファイル・モデル・音声・出力場所を記録したもので、この公開ディレクトリ内のファイルを指すとは限らない。音声、モデル重み、外部ソース、大きなtokenizer JSONは同梱していない。データの作者とCC BY 4.0の帰属は[元の評価データの説明](../../cohere-transcribe-2-comparison.md#評価データ)に記載している。
 
@@ -101,3 +104,24 @@ Linux向けの例。まず[固定データの準備](../cohere-transcribe-2-spee
 出力先は新しい場所を選ぶ。推論CLIへ渡すのは40個の音声だけで、manifestは推論完了後に収集・採点用として渡す。収集スクリプトはmanifestが固定標本に一致すること、音声ハッシュ、3形式の出力、native値の保持を検査する。失敗や欠測も予測レコードと採点に残す。再実行した時点のsource hashとruntime hashは新しい結果に記録される。
 
 文字処理だけを再検証する場合は[probe_transformers_pr.py](probe_transformers_pr.py)と[nativeの期待値生成コード](native-text-check/generate_text_oracle.py)の`--help`を参照し、保存された固定URL・SHA-256の素材を指定する。nativeチェックの実行・コンパイル引数は各結果JSONに記録している。元の絶対パスは手元で取得・ビルドした場所へ置き換える。
+
+## 配布CIと実測コードの対応
+
+[配布CI run 48461010051](https://github.com/zkamiyama/ASR2RPP/actions/runs/48461010051)は、commit `06d21045c14e987eda8054013c2fcba73406a5bc`に対する全4ジョブが成功した。ローカルのPythonテストは809件成功・スキップ0件である。CIの結果と検証範囲は次のとおり。
+
+| ジョブ | 結果と確認した範囲 |
+|---|---|
+| test | Python 808件成功・1件スキップ、PCM CTest 1/1。FFmpeg未導入のため音声変換テスト1件をスキップ |
+| Linux native | speech.cpp CPUビルド、runtime probe、合成CTCの文字処理20例・CTC 4例、Whisper実モデルの2入力確認 |
+| macOS arm64 | Python 809件成功・スキップ0、PCM CTest 1/1。6実行環境の検証済みキャッシュ再利用、アプリのad-hoc署名、移動後の動作確認 |
+| Windows | Python 808件成功・FFmpeg未導入による1件スキップ、PCM CTest 1/1。6個のCPU／Vulkan実行環境をビルドし、配布アプリのCLI／GUI・書き出し・speech CPU probeを確認 |
+
+macOSの6実行環境は前runで構築されたもので、同じbuild recipeとmanifestのハッシュ検査を通して再利用した。完成ZIPではspeech.cpp CPU／Metalの2個のmanifestと、それぞれに列挙された計18ファイルのSHA-256を照合した。凍結アプリからのCPU probeと署名後のCPU実行ファイルのハッシュも一致した。署名はad-hocであり、公証は行っていない。
+
+Windowsの完成ZIPでは6個の実行環境の計477ファイルをmanifestへ照合し、すべてのハッシュが一致した。speech.cpp CPU／Vulkanの2個に含まれる計18ファイルもこの検査に含む。Mac・Windowsとも、配布物のバージョン情報がspeechの2個だけをパッチ適用済みとして記録することを確認した。Windows版は未署名で、Macのような移動後の検証は行っていない。
+
+macOSでMetalの実モデル推論を確認したのはWhisperである。QwenのMetal確認はrunnerにApple7のSIMD-group matrix機能がないためスキップした。WindowsのVulkan packのdevice probeはCPUだけを列挙した。Cohereの重みを使う推論はこの配布CIの対象に含めていない。CPU／Metal／Vulkan実行環境のビルド・同梱確認を、CohereのGPU精度検証へ読み替えない。
+
+40音声を測定したコードはcommit `55c6a797cfa4b7aecdff96ed888bc071259ca631`の対象60ファイルとSHA-256がすべて一致する。その後のCI修正はWindowsのログ・テストfixtureの改行処理、同梱manifestに基づく配布物のバージョン情報、およびworkflowのステップ名に限られる。speech provider、採点コード、native builder、固定バージョン、C++パッチ、モデル定義は両commitで同一である。
+
+`patched40`の本文・時刻・採点値・実行記録と原本ハッシュは変更していない。実測バイナリとCIでビルドしたバイナリは別々のハッシュで識別する。CIは40音声の追加精度測定ではない。また、ここに記したCIは上記commitの結果であり、後続の資料追記commitを直接検証した結果ではない。job、artifact、配布物、検証範囲の記録は[ci.json](ci.json)に保存した。

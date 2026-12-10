@@ -10,8 +10,12 @@
       "bytes": 20352
     },
     "README.md": {
-      "sha256": "b901fccf9d3b5647a6e8fc92c33e6372aa2674515408a06c7aaf2a8e3e10bf7e",
-      "bytes": 11051
+      "sha256": "2fe0114271de2c8ddf5032421fbed6f03f426a4c5156d790b8bcd44527d2b195",
+      "bytes": 14764
+    },
+    "ci.json": {
+      "sha256": "f08f1a7a0f868f81ab650d098c1d7d6f246b1dcd9a4da201061144de7cf672ae",
+      "bytes": 79883
     },
     "collect_provider_comparison.py": {
       "sha256": "8d183014b96c7c40e5b6042c01189670eb9c0e5f19f6e84a3f21e1a506a58672",
@@ -110,5 +114,5 @@
       "bytes": 39122
     }
   },
-  "scope": "Saved evidence, scripts and reports; audio and model weights are obtained from their separately pinned sources."
+  "scope": "Saved evidence, scripts and reports; audio and model weights are obtained from their separately pinned sources. The index excludes itself to avoid a self-referential hash."
 }

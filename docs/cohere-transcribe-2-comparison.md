@@ -118,7 +118,7 @@ Qwenの完了出力では`JP_S002_79` と `JP_S002_80` の最後の区間が元�
 | `anime-qwen` | Anime Whisper | `--align qwen-forced-aligner --timing auto`で認識済み本文を整列 | Qwenが返す`word`等の区間 |
 | `cohere` | Cohere Transcribe 2.0・2B Q8 | `--timing auto`でCohere自身の時刻を使用 | 日本語は`token` |
 
-入力は全構成で同じ16 kHz・モノラル・PCM16のWAVとする。ASR言語は`ja`、Qwenの整列言語は`Japanese`、出力形式はJSON。音源分離は使わない。Cohereはモデル定義の既定値である`transcript_mode=verbatim`、`num_beams=1`、`max_tokens=512`を使用する。各構成の全40音声を既存CLIの1回のキュー実行へ渡し、モデルごとの段階処理とバッチ分割はアプリに任せる。[実行スクリプト](../tools/benchmark_quality.py)と[モデル定義](../models/cohere-transcribe-2.toml)を参照。
+入力は全構成で同じ16 kHz・モノラル・PCM16のWAVとする。ASR言語は`ja`、Qwenの整列言語は`Japanese`、出力形式はJSON。音源分離は使わない。Cohereはモデル定義の既定値である`transcript_mode=verbatim`、`num_beams=1`、`max_tokens=512`を使用する。各構成の全40音声を既存CLIの1回のキュー実行へ渡し、モデルごとの段階処理とバッチ分割はアプリに任せる。[当時の実行スクリプト][baseline-benchmark]と[モデル定義][baseline-cohere]を参照。
 
 QwenにはAnime Whisperが認識した本文を渡す。データセットの正解本文、対象語、正解時刻は推論引数に渡さず、準備と採点だけに使う。この比較はアプリの構成全体を対象にする。Anime Whisperの処理は整列の有無によってASRに渡す文脈窓が変わる場合があるため、2つのAnime構成の本文に差が出ても、aligner単体の認識改善とは解釈しない。[VADからASRへの処理](../asr2rpp/vad_asr.py)に条件を記録している。
 
@@ -132,7 +132,7 @@ QwenにはAnime Whisperが認識した本文を渡す。データセットの正
 | whisper.cpp | CPU用ネイティブ実行環境 | `96ec4d9823e9d0211944172da35f9f29134af990` |
 | audio.cpp | CPU用ネイティブ実行環境 | `423d43fc58b0ba993bbf23348b1bf2176c6f9c26` |
 
-重みのSHA-256は[Anime Whisper](../models/anime-whisper.toml)、[Qwen Forced Aligner](../models/qwen-forced-aligner.toml)、[Cohere Transcribe 2](../models/cohere-transcribe-2.toml)の各TOMLに固定している。VADは[実装で固定したSilero v5.1.2](../asr2rpp/vad.py)を使う。ネイティブ実行環境の固定値は[native/versions.json](../native/versions.json)、Python依存の条件は[pyproject.toml](../pyproject.toml)を参照。データ準備用の`benchmark` extraにはPyArrow 26.0.1を指定している。
+重みのSHA-256は当時の[Anime Whisper][baseline-anime]、[Qwen Forced Aligner][baseline-qwen]、[Cohere Transcribe 2][baseline-cohere]の各TOMLに固定している。VADは[実装で固定したSilero v5.1.2][baseline-vad]を使う。ネイティブ実行環境の固定値は当時の[native/versions.json][baseline-versions]、Python依存の条件は[pyproject.toml][baseline-pyproject]を参照。データ準備用の`benchmark` extraにはPyArrow 26.0.1を指定している。
 
 実行ごとの`predictions.json`にはモデル定義、実際のモデル資産、ネイティブ実行環境、アプリのPythonソース、入力音声、manifestのハッシュを保存する。Python本体のバージョン、OS、CPUアーキテクチャ、実行引数も残す。作業中の変更はGitのcommit番号だけでは表せないため、ソースファイルのハッシュも合わせて確認する。
 
@@ -272,7 +272,17 @@ Anime Whisperの標準VAD区間は`segment`なので、対象語の細かな境�
 
 ## 再現手順
 
-以下はリポジトリのルートで実行するLinux向けの例である。Python 3.11以降、FFmpeg、Git、CMakeとC++ビルド環境を用意する。モデルの取得は明示的に行う。ネイティブ実行環境の前提は[開発ガイド](development.md#native-builds)も参照。
+以下は初回のaudio.cpp構成を再現するLinux向けの例である。Python 3.11以降、FFmpeg、Git、CMakeとC++ビルド環境を用意する。モデルの取得は明示的に行う。ネイティブ実行環境の前提は[当時の開発ガイド][baseline-development]も参照。
+
+現在の`cohere-transcribe-2`はspeech.cppを使うため、記録された55ソースファイルと一致するcommit `4c9a5159ae20d1a95d0466db7623533c1b6f4f73`を別worktreeへ展開する。リポジトリのルートから次を実行し、以降の手順は同じ端末の新しいworktreeで続ける。`ASR2RPP_HOME`も専用の保存先へ向け、通常の保存先にある現行モデル定義と分ける。
+
+```sh
+git worktree add --detach ../ASR2RPP-audio-baseline 4c9a5159ae20d1a95d0466db7623533c1b6f4f73
+cd ../ASR2RPP-audio-baseline
+export ASR2RPP_HOME="$PWD/benchmark-data/runtime-home"
+```
+
+このworktreeの`cohere-transcribe-2`は`audio_cpp`のモデル定義である。現行のパッチ付きspeech.cppを再現する場合は[新しい検証資料の手順](validation/cohere-transcribe-2-speech-provider-20261210/README.md#同じ40音声で再推論する)を使う。
 
 ### 1. 依存とモデルを準備する
 
@@ -348,3 +358,11 @@ curl --fail --location --retry 3 \
 [qwen-paper]: https://arxiv.org/html/2601.21337v1
 [cohere-card]: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
 [audio-cohere]: https://github.com/0xShug0/audio.cpp/blob/v0.9.8/docs/models/cohere_asr2.md
+[baseline-benchmark]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/tools/benchmark_quality.py
+[baseline-anime]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/models/anime-whisper.toml
+[baseline-qwen]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/models/qwen-forced-aligner.toml
+[baseline-cohere]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/models/cohere-transcribe-2.toml
+[baseline-vad]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/asr2rpp/vad.py
+[baseline-versions]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/native/versions.json
+[baseline-pyproject]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/pyproject.toml
+[baseline-development]: https://github.com/zkamiyama/ASR2RPP/blob/4c9a5159ae20d1a95d0466db7623533c1b6f4f73/docs/development.md#native-builds
