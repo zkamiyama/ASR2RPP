@@ -38,19 +38,26 @@ def _text(value, label):
     return value
 
 
-def parse_result(raw, *, text_only=False, duration=None):
+def parse_result(raw, *, text_only=False, duration=None, allow_truncated=False):
     """Preserve native seconds and display tokens without interpolating characters."""
     if not isinstance(raw, dict):
         raise ValueError('speech.cpp result must be a JSON object')
     text = _text(raw.get('text'), 'transcript')
-    if raw.get('stop') != 'complete':
+    truncated = raw.get('stop') == 'repetition_truncated' and allow_truncated is True
+    if raw.get('stop') != 'complete' and not truncated:
         raise ValueError('speech.cpp recognition is incomplete: '
                          + str(raw.get('stop', 'missing stop reason')) + '; native output retained')
-    if text_only:
+    warnings = (['Cohere repetition recovery exhausted; the greedy transcript was shortened. '
+                 'Speech may be missing. Check the native engine log for the affected chunk.'] if truncated else [])
+    if truncated and not text.strip():
+        raise ValueError('Empty truncated speech.cpp transcript; native output retained')
+    if text_only and not truncated:
         return Result([], raw, text)
     if 'untimed' in raw:
         reason = _text(raw['untimed'], 'untimed reason')
         raise ValueError('speech.cpp could not time the transcript: ' + reason + '; native output retained')
+    if text_only:
+        return Result([], raw, text, warnings)
     tokens = raw.get('tokens')
     if not isinstance(tokens, list):
         raise ValueError('speech.cpp timed result needs a tokens list')
@@ -72,10 +79,10 @@ def parse_result(raw, *, text_only=False, duration=None):
                           method='native_interval', joins_previous=True))
     if ''.join(unit.text for unit in units) != text:
         raise ValueError('speech.cpp token text does not cover the full transcript; native output retained')
-    return Result(units, raw, text, [TIMING_WARNING] if units else [])
+    return Result(units, raw, text, warnings + ([TIMING_WARNING] if units else []))
 
 
-def validate_model_info(info, model, language, transcript_mode):
+def validate_model_info(info, model, language, transcript_mode, temperature_fallback=None):
     """Check the actual GGUF contract before loading its tensors for recognition."""
     if not isinstance(info, dict) or info.get('architecture') != model.family or info.get('task') != 'recognition':
         raise ValueError('speech.cpp model architecture/task does not match the ASR definition')
@@ -92,6 +99,8 @@ def validate_model_info(info, model, language, transcript_mode):
     for name, kind in {'language': 'string', 'timestamps': 'bool', 'transcript_mode': 'string'}.items():
         if table.get(name, {}).get('type') != kind:
             raise ValueError('speech.cpp model does not support the required option: ' + name)
+    if temperature_fallback is not None and table.get('temperature_fallback', {}).get('type') != 'bool':
+        raise ValueError('speech.cpp runtime does not support temperature_fallback; use the patched ASR2RPP runtime')
     choices = table['transcript_mode'].get('choices')
     if not isinstance(choices, list) or transcript_mode not in choices:
         raise ValueError('speech.cpp model does not support transcript_mode=' + transcript_mode)
@@ -109,7 +118,7 @@ def _parameters(model, options):
         raise ValueError('speech.cpp does not accept audio.cpp session options')
     # VAD belongs to the host timing policy and is never a speech decoder flag.
     params = {key: value for key, value in params.items() if key != 'vad' and not key.startswith('vad_')}
-    unknown = set(params) - {'transcript_mode', 'timestamps'}
+    unknown = set(params) - {'transcript_mode', 'timestamps', 'temperature_fallback'}
     if unknown:
         raise ValueError('Unsupported speech.cpp request parameters: ' + ', '.join(sorted(unknown)))
     text_only = options.get('_text_only', False)
@@ -120,11 +129,14 @@ def _parameters(model, options):
     mode = params.get('transcript_mode', 'verbatim')
     if mode not in ('verbatim', 'clean'):
         raise ValueError('speech.cpp transcript_mode must be verbatim or clean')
+    fallback = params.get('temperature_fallback')
+    if 'temperature_fallback' in params and type(fallback) is not bool:
+        raise ValueError('speech.cpp temperature_fallback must be boolean')
     language = _text(options.get('language') or model.defaults.get('language', 'ja'), 'language')
     threads = options.get('threads', 4)
     if type(threads) is not int or not 1 <= threads <= 128:
         raise ValueError('Threads must be an integer in 1..128')
-    return text_only, language, mode, threads
+    return text_only, language, mode, threads, fallback
 
 
 def _chunks(requests, base, maximum, max_bytes):
@@ -205,7 +217,7 @@ def infer_many(model, weights, requests, work, options, cancel, progress, max_by
         if request.text:
             raise ValueError('speech.cpp ASR cannot align a supplied transcript; select an alignment model')
         seen.add(key)
-    text_only, language, mode, threads = _parameters(model, options)
+    text_only, language, mode, threads, fallback = _parameters(model, options)
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     checkpoint(cancel)
@@ -217,7 +229,7 @@ def infer_many(model, weights, requests, work, options, cancel, progress, max_by
         run_process([str(binary), 'info', str(Path(weights).resolve()), '--json'],
                     cancel, progress, metadata_log, timeout=60, stdout_path=metadata)
         info = json.loads(metadata.read_text(encoding='utf-8'))
-        validate_model_info(info, model, language, mode)
+        validate_model_info(info, model, language, mode, fallback)
     except Exception as exc:
         _retain_context(requests, work, metadata, metadata_log)
         checkpoint(cancel)
@@ -227,12 +239,15 @@ def infer_many(model, weights, requests, work, options, cancel, progress, max_by
     base = [str(binary), 'asr', str(Path(weights).resolve()), '--format', 'json',
             '--device', device, '--threads', str(threads), '--language', language,
             '--transcript-mode', mode, '--timestamps=false' if text_only else '--timestamps']
+    if fallback is not None:
+        base.append('--temperature-fallback=' + ('true' if fallback else 'false'))
     valid, durations = [], {}
     for request in requests:
         checkpoint(cancel)
         target = work / request.id
         payload = dict(id=request.id, audio=str(Path(request.audio).resolve()), text_only=text_only,
-                       language=language, transcript_mode=mode, device=device, threads=threads)
+                       language=language, transcript_mode=mode, device=device, threads=threads,
+                       temperature_fallback=fallback)
         (target / 'request.json').write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding='utf-8')
         try:
             audio = wave_info(request.audio)
@@ -279,7 +294,8 @@ def infer_many(model, weights, requests, work, options, cancel, progress, max_by
             (target / 'native.json').write_bytes(native_bytes)
             (target / 'raw.json').write_bytes(native_bytes)
             try:
-                batch.results[request.id] = parse_result(raw, text_only=text_only, duration=durations[request.id])
+                batch.results[request.id] = parse_result(raw, text_only=text_only, duration=durations[request.id],
+                                                         allow_truncated=fallback is True)
             except (ValueError, TypeError) as exc:
                 batch.errors[request.id] = exc
         _save(batch, chunk, work)

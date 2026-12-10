@@ -16,7 +16,7 @@ Optional background removal, alignment and speaker labels all work before export
 3. Drop a recording into the window. For a first test, use the included `examples/sample.wav`, **Whisper Base**, language **en**, optional stages OFF, and **Settings → Timing → Automatic**.
 4. Press **GO**. Selected model weights and a missing FFmpeg are acquired on first use. Double-click a completed row to open the output folder.
 
-The first-run ASR is **Anime Whisper / ja** in both GUI and CLI. Saved GUI model/language choices are preserved. The included sample is English, so select Whisper Base / en explicitly for that sample. Anime Whisper is a larger, experimental Japanese conversion; its initial download is not the lightweight sample setup.
+The first-run ASR is **Cohere Transcribe 2 · 2B Q8 / ja** in both GUI and CLI, with native timing under Automatic and temperature fallback enabled. Saved GUI model/language choices are preserved. The included sample is English, so select Whisper Base / en explicitly for that sample. Cohere's initial model download is about 2.29 GB.
 
 For your own recordings, choose the appropriate language. The default destination is beside the input. The gear opens settings; the globe switches English/Japanese. Downloads require a network connection. Once dependencies are present, recognition stays on your computer.
 
@@ -40,7 +40,7 @@ Background removal can save a continuous `*_vocals.wav`; choose **Reference audi
 
 The source catalog contains **22 model definitions**; an older release ZIP may contain fewer. Only selected weights are downloaded. The [model table](docs/models.md) lists languages, sizes and validation scope. Canary and Moonshine's included models are English-oriented, not Japanese ASR.
 
-Cohere Transcribe 2 has one model entry, `cohere-transcribe-2`, running the 2B Q8 model through speech.cpp v0.15.0 with a local UTF-8 byte-fallback preprocessing fix. Verbatim transcription is the default. The upstream release attaches some untimed characters to neighboring tokens; the local fix restores those characters to the CTC alignment targets. Text retention alone does not establish timestamp accuracy. See [Cohere setup and timing limits](docs/cohere-transcribe-2.md), the [Japanese speech accuracy comparison](docs/cohere-transcribe-2-comparison.md) and the [upstream fix status](docs/cohere-transcribe-2-upstream-fix.md).
+Cohere Transcribe 2 has one model entry, `cohere-transcribe-2`, running the 2B Q8 model through speech.cpp v0.15.0 with local UTF-8 byte-fallback and decoder-loop recovery patches. Verbatim transcription is the default. Temperature fallback retries affected chunks at bounded temperatures and seeds; if retries fail, it can export an aligned shortened greedy transcript with an explicit warning that speech may be missing. The upstream release attaches some untimed characters to neighboring tokens; the local fix restores those characters to the CTC alignment targets. Text retention alone does not establish timestamp accuracy. See [Cohere setup and timing limits](docs/cohere-transcribe-2.md), the [Japanese speech accuracy comparison](docs/cohere-transcribe-2-comparison.md) and the [upstream fix status](docs/cohere-transcribe-2-upstream-fix.md).
 
 Choose timing under **Settings → Timing**.
 

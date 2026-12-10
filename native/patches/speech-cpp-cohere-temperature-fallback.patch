@@ -1,0 +1,406 @@
+diff --git a/include/speech.h b/include/speech.h
+index 5564c73..b082cea 100644
+--- a/include/speech.h
++++ b/include/speech.h
+@@ -607,7 +607,9 @@ typedef enum speech_option {
+      * the speech goes on from that audio in its voice and way of speaking, as one with it. A model that takes it takes
+      * both or neither. Added in 4.6.
+      */
+-    SPEECH_OPT_ORIGINAL_TEXT = 84
++    SPEECH_OPT_ORIGINAL_TEXT = 84,
++    /** ASR2RPP extension: bounded recovery of abnormal recognition loops. */
++    SPEECH_OPT_TEMPERATURE_FALLBACK = 85
+ } speech_option;
+ 
+ /** The type of an option's values, which names the setter that takes them. */
+@@ -1501,11 +1503,13 @@ typedef enum speech_stop {
+      */
+     SPEECH_STOP_MODEL_LIMIT = 2,
+     /** speech_request_cancel() or a callback stopped it. */
+-    SPEECH_STOP_CANCELLED = 3
++    SPEECH_STOP_CANCELLED = 3,
++    /** ASR2RPP extension: aligned partial recognition after exhausting loop recovery. */
++    SPEECH_STOP_REPETITION_TRUNCATED = 4
+ } speech_stop;
+ 
+ /**
+- * The name of a stop reason in snake_case: "complete", "max_seconds", "model_limit" or "cancelled"; NULL for a value
++ * The name of a stop reason in snake_case: "complete", "max_seconds", "model_limit", "cancelled" or "repetition_truncated"; NULL for a value
+  * the library does not know. The string lives as long as the process.
+  */
+ SPEECH_API const char * speech_stop_name(speech_stop stop);
+diff --git a/src/api/speech.cpp b/src/api/speech.cpp
+index c521b8f..8068de4 100644
+--- a/src/api/speech.cpp
++++ b/src/api/speech.cpp
+@@ -176,13 +176,14 @@ const OptionName vocabulary[] = {
+     {"cfg_scale_tag", SPEECH_TYPE_FLOAT},
+     {"cfg_min_t_tag", SPEECH_TYPE_FLOAT},
+     {"original_text", SPEECH_TYPE_STRING},
++    {"temperature_fallback", SPEECH_TYPE_BOOL},
+ };
+ constexpr size_t kOptions = sizeof vocabulary / sizeof vocabulary[0];
+ 
+ const char * const status_names[] = {"internal", "io", "out_of_memory", "device", "model_file", "out_of_range", "unsupported",
+                                      "invalid_argument", "ok", "cancelled"};
+ 
+-const char * const stop_names[] = {"complete", "max_seconds", "model_limit", "cancelled"};
++const char * const stop_names[] = {"complete", "max_seconds", "model_limit", "cancelled", "repetition_truncated"};
+ 
+ /** The weight type speech_quantize() writes that `name` names, compared without case. */
+ const WeightType & quantized_type(const std::string & name) {
+diff --git a/src/engines/cohere-transcribe-engine.cpp b/src/engines/cohere-transcribe-engine.cpp
+index dc9b0e6..af7bff3 100644
+--- a/src/engines/cohere-transcribe-engine.cpp
++++ b/src/engines/cohere-transcribe-engine.cpp
+@@ -22,6 +22,7 @@ public:
+         request.mode = (size_t) (std::find(modes.begin(), modes.end(), mode) - modes.begin());
+         if (request.mode == modes.size()) throw std::logic_error("the transcript mode " + mode + " passed the C API's check without naming a mode of the model");
+         request.timestamps = values.boolean(SPEECH_OPT_TIMESTAMPS);
++        request.temperature_fallback = values.boolean(SPEECH_OPT_TEMPERATURE_FALLBACK);
+         const cohere_transcribe::Recognition found = recognizer_.recognize(samples, request, [&](double done) { return run.progress(done); });
+         if (run.stopped()) return {};
+         run.progress(1);
+@@ -30,7 +31,8 @@ public:
+         for (const cohere_transcribe::TimedText & t : found.tokens) out.tokens.push_back({t.start, t.end, t.text});
+         for (const cohere_transcribe::TimedText & t : found.segments) out.segments.push_back({t.start, t.end, t.text});
+         if (!found.untimed.empty()) out.untimed = found.untimed;
+-        out.stop = found.limited ? SPEECH_STOP_MODEL_LIMIT : SPEECH_STOP_COMPLETE;
++        out.stop = found.limited ? SPEECH_STOP_MODEL_LIMIT :
++            found.repetition_truncated ? SPEECH_STOP_REPETITION_TRUNCATED : SPEECH_STOP_COMPLETE;
+         // The model writes no language of its own: a forced language is the result's, and auto leaves it without one.
+         if (request.language) out.languages.push_back(recognizer_.languages()[*request.language]);
+         return out;
+@@ -72,6 +74,7 @@ FamilyInfo describe_cohere_transcribe(const std::shared_ptr<const ModelFile> & f
+         {SPEECH_OPT_LANGUAGE, false, true, std::string("auto")},
+         {SPEECH_OPT_TIMESTAMPS, false, true, false},
+         mode,
++        {SPEECH_OPT_TEMPERATURE_FALLBACK, false, true, false},
+     };
+     return info;
+ }
+diff --git a/src/families/cohere-transcribe/decoder.cpp b/src/families/cohere-transcribe/decoder.cpp
+index 6357710..3c08e6d 100644
+--- a/src/families/cohere-transcribe/decoder.cpp
++++ b/src/families/cohere-transcribe/decoder.cpp
+@@ -150,7 +150,8 @@ void Decoder::build(Pass & pass, const Session & s, int64_t rows) const {
+ 
+ Generation Decoder::generate(const std::vector<float> & bridged, int64_t frames, const std::vector<int32_t> & prompt,
+                              const std::function<bool(size_t)> & progress, const std::vector<int32_t> * forced,
+-                             std::vector<float> * logits) {
++                             std::vector<float> * logits, double temperature, uint64_t seed,
++                             bool detect_repetition) {
+     const int64_t capacity = max_length_, kv_dim = (int64_t) kv_heads_ * head_dim_;
+     Session s;
+     s.context.reset(ggml_init({ggml_tensor_overhead() * (size_t) (4 * layers_), nullptr, true}));
+@@ -211,6 +212,7 @@ Generation Decoder::generate(const std::vector<float> & bridged, int64_t frames,
+     Pass step;
+     build(step, s, 1);
+     Generation gen;
++    std::mt19937_64 rng(seed);
+     const size_t limit = (size_t) (max_length_ - (int64_t) prompt.size());
+     for (int64_t pos = (int64_t) prompt.size();; pos++) {
+         const size_t written = gen.ids.size();
+@@ -219,12 +221,17 @@ Generation Decoder::generate(const std::vector<float> & bridged, int64_t frames,
+             if (written >= forced->size()) break;
+             next = (*forced)[written];
+         } else {
+-            next = (int32_t) (std::max_element(step_logits.begin(), step_logits.end()) - step_logits.begin());
++            next = sample_token(step_logits, temperature, rng);
+         }
+         if (logits) logits->insert(logits->end(), step_logits.begin(), step_logits.end());
+         gen.ids.push_back(next);
+         if (!progress(gen.ids.size())) return gen;
+         if (next == eos_) break;
++        if (!forced && detect_repetition && repetitive_suffix(gen.ids)) {
++            gen.repetitive = true;
++            gen.limited = true;
++            break;
++        }
+         if (gen.ids.size() >= limit) {
+             gen.limited = true;
+             break;
+diff --git a/src/families/cohere-transcribe/decoder.h b/src/families/cohere-transcribe/decoder.h
+index 79ce417..14942e9 100644
+--- a/src/families/cohere-transcribe/decoder.h
++++ b/src/families/cohere-transcribe/decoder.h
+@@ -1,6 +1,11 @@
+ #pragma once
+ 
++#include <algorithm>
++#include <cmath>
+ #include <cstdint>
++#include <limits>
++#include <random>
++#include <stdexcept>
+ #include <functional>
+ #include <memory>
+ #include <optional>
+@@ -14,11 +19,88 @@
+ 
+ namespace cohere_transcribe {
+ 
++inline size_t repetition_period(const std::vector<int32_t> & ids) {
++    // Retry rather than remove repetitions. A conservative trigger, not a
++    // claim that a repeated sequence cannot be genuine speech.
++    for (size_t period = 1; period <= 8; ++period) {
++        const size_t cycles = period == 1 ? 16 : 8;
++        const size_t length = period * cycles;
++        if (ids.size() < length) continue;
++        const size_t start = ids.size() - length;
++        bool same = true;
++        for (size_t i = start + period; i < ids.size(); ++i) {
++            if (ids[i] != ids[i - period]) { same = false; break; }
++        }
++        if (same) return period;
++    }
++    return 0;
++}
++
++inline int32_t sample_token(const std::vector<float> & logits, double temperature,
++                            std::mt19937_64 & rng) {
++    if (logits.empty()) throw std::logic_error("empty decoder logits");
++    const auto best = std::max_element(logits.begin(), logits.end());
++    if (temperature == 0.0) return (int32_t) (best - logits.begin());
++    if (!std::isfinite(temperature) || temperature < 0.0 || !std::isfinite(*best))
++        throw std::logic_error("invalid sampling temperature or logits");
++    // Stable softmax, full vocabulary, no penalty or top-k. Keep the
++    // deterministic greedy branch exactly as it was.
++    std::vector<double> weights;
++    weights.reserve(logits.size());
++    double total = 0.0;
++    for (float value : logits) {
++        if (std::isnan(value) || value == std::numeric_limits<float>::infinity()) throw std::logic_error("invalid decoder logits");
++        double w = std::exp((double(value) - double(*best)) / temperature);
++        weights.push_back(w);
++        total += w;
++    }
++    // Explicit 53-bit uniform draw to avoid library-dependent distribution implementations.
++    double point = (rng() >> 11) * (1.0 / 9007199254740992.0) * total;
++    int32_t last = (int32_t) (best - logits.begin());
++    for (size_t i = 0; i < weights.size(); ++i) {
++        if (weights[i] <= 0.0) continue;
++        last = (int32_t) i;
++        if (point < weights[i]) return last;
++        point -= weights[i];
++    }
++    return last;
++}
++
++inline bool repetitive_suffix(const std::vector<int32_t> & ids) {
++    return repetition_period(ids) != 0;
++}
++
++/** Keep the non-repeating prefix and one full cycle. No change if not a detected suffix. */
++inline std::vector<int32_t> trim_repetition(const std::vector<int32_t> & ids) {
++    const size_t period = repetition_period(ids);
++    if (!period) return ids;
++    const size_t cycles = period == 1 ? 16 : 8;
++    size_t start = ids.size() - period * cycles;
++    // Match preceding complete cycles at the same phase.
++    while (start >= period && std::equal(ids.begin() + start - period,
++            ids.begin() + start, ids.begin() + start)) start -= period;
++    return {ids.begin(), ids.begin() + start + period};
++}
++
++struct FallbackAttempt { double temperature; uint64_t stream; };
++// Fixed streams keep the previously tested samples reproducible even
++// when attempts are reordered. One greedy pass, at most nine retries.
++inline constexpr FallbackAttempt fallback_attempts[] = {
++    {0.0, 0}, {0.2, 1}, {0.4, 2}, {0.4, 6}, {0.6, 3},
++    {0.6, 7}, {0.6, 10}, {0.8, 4}, {0.8, 8}, {1.0, 5},
++};
++inline constexpr size_t fallback_attempt_count = sizeof(fallback_attempts) / sizeof(fallback_attempts[0]);
++inline uint64_t fallback_seed(size_t chunk, FallbackAttempt attempt) {
++    return 20261210ULL + 1009ULL * chunk + attempt.stream;
++}
++
++
+ /** What the decoding of one chunk wrote: the ids after the prompt, the end token included where it came. */
+ struct Generation {
+     std::vector<int32_t> ids;
+-    /** Whether the prompt and the ids reached generate()'s max_length before the end token. */
++    /** Whether decoding reached max_length or the repetition guard before EOS. */
+     bool limited = false;
++    bool repetitive = false;
+ };
+ 
+ /**
+@@ -46,7 +128,8 @@ public:
+      */
+     Generation generate(const std::vector<float> & bridged, int64_t frames, const std::vector<int32_t> & prompt,
+                         const std::function<bool(size_t)> & progress, const std::vector<int32_t> * forced = nullptr,
+-                        std::vector<float> * logits = nullptr);
++                        std::vector<float> * logits = nullptr, double temperature = 0.0,
++                        uint64_t seed = 0, bool detect_repetition = false);
+ 
+     /** The most ids a chunk's decoding writes after a prompt of `prompt` ids. */
+     int64_t max_new_tokens(size_t prompt) const { return max_length_ - (int64_t) prompt; }
+diff --git a/src/families/cohere-transcribe/recognizer.cpp b/src/families/cohere-transcribe/recognizer.cpp
+index 691cbce..a4e0e47 100644
+--- a/src/families/cohere-transcribe/recognizer.cpp
++++ b/src/families/cohere-transcribe/recognizer.cpp
+@@ -1,6 +1,7 @@
+ #include "recognizer.h"
+ 
+ #include <cctype>
++#include <string>
+ #include <memory>
+ #include <utility>
+ 
+@@ -79,23 +80,93 @@ Recognition Recognizer::recognize(const std::vector<float> & samples, const Reco
+     std::vector<std::string> texts;
+     std::vector<ChunkReport> reports;
+     Recognition out;
++    const bool fallback = request.temperature_fallback;
++    const size_t attempts = fallback ? fallback_attempt_count : 1;
+     for (size_t k = 0; k < n; k++) {
+         const std::vector<float> chunk(samples.begin() + (std::ptrdiff_t) bounds[k], samples.begin() + (std::ptrdiff_t) bounds[k + 1]);
+-        const Encoding encoding = encode(chunk, request.timestamps);
++        const Encoding encoding = encode(chunk, request.timestamps || fallback);
+         if (!progress((k + 1.0 / 3) / n)) return {};
+-        bool stopped = false;
+-        const Generation gen = decoder_.generate(encoding.bridged, encoding.frames, ids, [&](size_t written) {
+-            stopped = !progress((k + 1.0 / 3 + 2.0 / 3 * (double) written / steps) / n);
+-            return !stopped;
+-        });
+-        if (stopped) return {};
+-        texts.push_back(text_.decode(gen.ids));
+-        out.limited = out.limited || gen.limited;
+-        ChunkReport report{bounds[k], bounds[k + 1], encoding.feature_frames, ids, gen.ids, texts.back(), gen.limited, {}, {}};
+-        if (request.timestamps) {
+-            report.words = words_.split(texts.back(), text_.unspaced(texts.back(), language));
+-            report.alignment = aligner_.align(report.words, encoding.ctc, encoding.boundary, encoding.feature_frames);
++        ChunkReport report;
++        bool accepted = false;
++        bool first_had_text = false;
++        bool first_repetitive = false;
++        for (size_t attempt = 0; attempt < attempts; ++attempt) {
++            const FallbackAttempt setting = fallback_attempts[attempt];
++            const double temperature = setting.temperature;
++            bool stopped = false;
++            const Generation gen = decoder_.generate(encoding.bridged, encoding.frames, ids, [&](size_t written) {
++                // Keep progress nondecreasing across decoder retries.
++                double fraction = (double) written / steps;
++                if (fallback) fraction = (attempt + fraction) / attempts;
++                stopped = !progress((k + 1.0 / 3 + 2.0 / 3 * fraction) / n);
++                return !stopped;
++            }, nullptr, nullptr, temperature, fallback_seed(k, setting), fallback);
++            if (stopped) return {};
++            ChunkReport trial{bounds[k], bounds[k + 1], encoding.feature_frames, ids, gen.ids, text_.decode(gen.ids), gen.limited, {}, {}};
++            if ((request.timestamps || (fallback && attempt > 0)) && (!fallback || !gen.limited)) {
++                trial.words = words_.split(trial.text, text_.unspaced(trial.text, language));
++                trial.alignment = aligner_.align(trial.words, encoding.ctc, encoding.boundary, encoding.feature_frames);
++            }
++            if (attempt == 0) {
++                first_had_text = !trial.text.empty();
++                first_repetitive = gen.repetitive;
++            }
++            const bool bad_text = trial.text.find("\xEF\xBF\xBD") != std::string::npos ||
++                                  trial.text.find('\0') != std::string::npos;
++            const bool bad_timing = (request.timestamps || (fallback && attempt > 0)) && (trial.alignment.untimed ||
++                                    (!trial.text.empty() && trial.alignment.timed.empty()));
++            const bool empty_retry = attempt > 0 && first_had_text && trial.text.empty();
++            const bool bad = gen.limited || bad_text || bad_timing || empty_retry;
++            if (fallback) {
++                log_message((bad || attempt > 0) ? LogLevel::Warn : LogLevel::Info, "Cohere fallback: chunk=" + std::to_string(k) +
++                    " begin_sample=" + std::to_string(bounds[k]) + " end_sample=" + std::to_string(bounds[k+1]) +
++                    " temperature=" + std::to_string(temperature) + " stream=" + std::to_string(setting.stream) + " ids=" + std::to_string(gen.ids.size()) +
++                    " repeat=" + std::to_string(gen.repetitive) + " limit=" + std::to_string(gen.limited) +
++                    " bad_timing=" + std::to_string(bad_timing) + " accepted=" + std::to_string(!bad));
++            }
++            if (!fallback || !bad) {
++                report = std::move(trial);
++                accepted = true;
++                break;
++            }
++            if (attempt == 0) report = std::move(trial);
+         }
++        if (fallback && !accepted) {
++            // Only repair a proven repetitive suffix from the original greedy
++            // pass. A non-repetitive model limit is not recoverable this way.
++            if (first_repetitive) {
++                const auto trimmed = trim_repetition(report.ids);
++                const std::string text = text_.decode(trimmed);
++                if (trimmed.size() < report.ids.size() && !text.empty() &&
++                        text.find("\xEF\xBF\xBD") == std::string::npos && text.find('\0') == std::string::npos) {
++                    auto words = words_.split(text, text_.unspaced(text, language));
++                    auto alignment = aligner_.align(words, encoding.ctc, encoding.boundary, encoding.feature_frames);
++                    if (!alignment.untimed && !alignment.timed.empty()) {
++                        report.ids = trimmed;
++                        report.text = text;
++                        report.words = std::move(words);
++                        report.alignment = std::move(alignment);
++                        report.limited = false;
++                        accepted = true;
++                        out.repetition_truncated = true;
++                        log_message(LogLevel::Warn, "Cohere repetition_truncated: chunk=" + std::to_string(k) +
++                            " begin_sample=" + std::to_string(bounds[k]) + " end_sample=" + std::to_string(bounds[k+1]) +
++                            "; all retries failed; trailing speech may be missing");
++                    }
++                }
++            }
++            if (!accepted) {
++                report.limited = true;
++                if (request.timestamps) {
++                    report.alignment.untimed = true;
++                    report.alignment.error = first_repetitive ?
++                        "repetition detected; temperature fallback and truncation failed" :
++                        "temperature fallback exhausted";
++                }
++            }
++        }
++        out.limited = out.limited || report.limited;
++        texts.push_back(report.text);
+         reports.push_back(std::move(report));
+     }
+     std::vector<size_t> starts;
+diff --git a/src/families/cohere-transcribe/recognizer.h b/src/families/cohere-transcribe/recognizer.h
+index ddd1e8f..f13b941 100644
+--- a/src/families/cohere-transcribe/recognizer.h
++++ b/src/families/cohere-transcribe/recognizer.h
+@@ -29,6 +29,8 @@ struct RecognitionRequest {
+     /** An index of prompt.mode_names: verbatim keeps fillers and repetitions, clean leaves them out. */
+     size_t mode = 0;
+     bool timestamps = false;
++    /** Opt-in bounded recovery of decoder loops. */
++    bool temperature_fallback = false;
+ };
+ 
+ /** A piece of a recognition's text and its times, in seconds from the start of the audio. */
+@@ -47,6 +49,8 @@ struct Recognition {
+     bool limited = false;
+     std::vector<TimedText> words, tokens, segments;
+     std::string untimed;
++    /** One or more loops were shortened after exhausting retries; speech may be missing. */
++    bool repetition_truncated = false;
+ };
+ 
+ /**
+diff --git a/tools/cli/asr.cpp b/tools/cli/asr.cpp
+index 7c989b1..d422c16 100644
+--- a/tools/cli/asr.cpp
++++ b/tools/cli/asr.cpp
+@@ -332,6 +332,9 @@ int run_asr(const CommandLine & line, FILE * out) {
+             std::fprintf(stderr, "%s\n", terminal::marked(terminal::Mark::Warning, path + ": the recognition reached the most the model writes and was "
+                                                                                       "stopped there; its text is what was written").c_str());
+             model_limit = true;
++        } else if (transcript.stop == SPEECH_STOP_REPETITION_TRUNCATED) {
++            std::fprintf(stderr, "%s\n", terminal::marked(terminal::Mark::Warning,
++                path + ": repetition recovery exhausted; transcript was shortened and may omit speech").c_str());
+         }
+         audio_total += audio;
+         busy += took;
+diff --git a/tools/common/transcript.cpp b/tools/common/transcript.cpp
+index 6863222..2e6d9a7 100644
+--- a/tools/common/transcript.cpp
++++ b/tools/common/transcript.cpp
+@@ -119,6 +119,8 @@ std::vector<Timed> words_of(const std::vector<Timed> & tokens) {
+ 
+ void append_part(Transcript & whole, const Transcript & part, double offset) {
+     if (part.stop == SPEECH_STOP_MODEL_LIMIT) whole.stop = SPEECH_STOP_MODEL_LIMIT;
++    else if (part.stop == SPEECH_STOP_REPETITION_TRUNCATED && whole.stop == SPEECH_STOP_COMPLETE)
++        whole.stop = SPEECH_STOP_REPETITION_TRUNCATED;
+     for (const std::string & language : part.languages) {
+         if (whole.languages.empty() || whole.languages.back() != language) whole.languages.push_back(language);
+     }

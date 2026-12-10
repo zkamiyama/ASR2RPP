@@ -1,8 +1,14 @@
-# Cohereのbyte fallback前処理パッチ
+# Cohere Transcribe 2のローカルパッチ
 
 speech.cpp v0.15.0の`Words::split`は日本語・中国語のbyte tokenを1個ずつ復号するため、一部の漢字をCTCラベル化の前に失います。[speech-cpp-cohere-byte-fallback.patch](speech-cpp-cohere-byte-fallback.patch)は連続する`<0xHH>`をまとめて復号し、Unicodeの文字ごとに時刻付けの対象を作ります。バイト列を構成した元のtokenの位置から原文のoffsetを保持します。
 
 変更対象は`src/families/cohere-transcribe/words.cpp`と`words.h`です。音響head、CTCのフレーム数の処理、境界推定、結果の表示を組み立てるrecognizerは変更しません。通常のtoken、空白で分割する言語、正規化の扱いを保つ範囲の修正です。
+
+## 異常ループからの復旧
+
+[speech-cpp-cohere-temperature-fallback.patch](speech-cpp-cohere-temperature-fallback.patch)は、Cohereのデコーダーに反復検出と温度・乱数シードによる上限付きの再試行を追加します。C APIのオプションに temperature_fallback を追加し、Cohereだけがこのオプションを受け付けます。ASR2RPPのモデルTOMLからON/OFFを指定します。ネイティブの既定値はOFFです。
+
+温度0の通常認識に続けて、0.2を1回、0.4を2回、0.6を3回、0.8を2回、1.0を1回まで試します。全試行が失敗した場合に限り、greedy結果の反復末尾を1周期に縮約し、CTC整列が成立する候補を repetition_truncated として返します。発話が欠落している可能性を警告し、整列できない結果は失敗のまま返します。既存のAPI列挙値は変えず、新しい値を末尾に追加しています。
 
 ## 固定値と上流の状況
 

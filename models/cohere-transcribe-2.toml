@@ -34,3 +34,11 @@ en = "Transcript mode"
 ja = "文字起こしモード"
 tip_en = "Verbatim retains spoken fillers and repetitions. Clean asks the model to remove them."
 tip_ja = "verbatimはフィラーや繰り返しを残します。cleanはそれらの削除をモデルに指示します。"
+
+[parameters.temperature_fallback]
+type = "bool"
+default = true
+en = "Temperature fallback"
+ja = "異常ループからの自動復旧"
+tip_en = "Retry abnormal decoder loops at bounded temperatures and seeds. If all retries fail, retain an aligned shortened greedy prefix with a warning; speech may be missing. Off restores ordinary greedy decoding."
+tip_ja = "異常な反復を検出したら温度と乱数シードを変えて再試行します。全試行に失敗した場合は時刻付けが可能な反復だけを切り詰め、発話欠落の可能性を警告します。OFFは従来のgreedy認識です。"
