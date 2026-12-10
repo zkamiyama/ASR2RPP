@@ -38,19 +38,24 @@ def _text(value, label):
     return value
 
 
+class RetryableSpeechError(ValueError):
+    """A valid native record reports a model limit or unavailable native times."""
+
+
 def parse_result(raw, *, text_only=False, duration=None):
     """Preserve native seconds and display tokens without interpolating characters."""
     if not isinstance(raw, dict):
         raise ValueError('speech.cpp result must be a JSON object')
     text = _text(raw.get('text'), 'transcript')
     if raw.get('stop') != 'complete':
-        raise ValueError('speech.cpp recognition is incomplete: '
+        error_type = RetryableSpeechError if raw.get('stop') == 'model_limit' else ValueError
+        raise error_type('speech.cpp recognition is incomplete: '
                          + str(raw.get('stop', 'missing stop reason')) + '; native output retained')
     if text_only:
         return Result([], raw, text)
     if 'untimed' in raw:
         reason = _text(raw['untimed'], 'untimed reason')
-        raise ValueError('speech.cpp could not time the transcript: ' + reason + '; native output retained')
+        raise RetryableSpeechError('speech.cpp could not time the transcript: ' + reason + '; native output retained')
     tokens = raw.get('tokens')
     if not isinstance(tokens, list):
         raise ValueError('speech.cpp timed result needs a tokens list')
@@ -184,7 +189,7 @@ def _retain_context(requests, work, metadata, log=None, failed_output=None):
                 shutil.copy2(source, target / source.name)
 
 
-def infer_many(model, weights, requests, work, options, cancel, progress, max_bytes):
+def _infer_many_once(model, weights, requests, work, options, cancel, progress, max_bytes):
     """Run one pinned model session per bounded CLI batch and recover completed files."""
     requests = list(requests)
     batch = Batch()
@@ -283,4 +288,31 @@ def infer_many(model, weights, requests, work, options, cancel, progress, max_by
             except (ValueError, TypeError) as exc:
                 batch.errors[request.id] = exc
         _save(batch, chunk, work)
+    return batch
+
+def infer_many(model, weights, requests, work, options, cancel, progress, max_bytes):
+    """Keep successful native requests unchanged; recover only explicit model/timing failures."""
+    requests = list(requests)
+    batch = _infer_many_once(model, weights, requests, work, options, cancel, progress, max_bytes)
+    from .speech_recovery import recover_request, MIN_SPLIT_SECONDS
+    for request in requests:
+        error = batch.errors.get(request.id)
+        if not isinstance(error, RetryableSpeechError):
+            continue
+        checkpoint(cancel)
+        try:
+            duration = wave_info(request.audio).duration
+            if duration < MIN_SPLIT_SECONDS:
+                continue
+            result = recover_request(
+                model, weights, request, Path(work) / request.id / 'recovery',
+                options, cancel, progress, max_bytes, error, _infer_many_once)
+        except Exception as exc:
+            checkpoint(cancel)
+            batch.errors[request.id] = ValueError(f'{error}; bounded recovery failed: {exc}')
+        else:
+            batch.results[request.id] = result
+            del batch.errors[request.id]
+            # native.json remains the byte-exact original failed record.
+            _save(batch, [request], work)
     return batch

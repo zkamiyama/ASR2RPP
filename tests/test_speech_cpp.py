@@ -358,3 +358,77 @@ def test_stdout_capture_timeout_retains_output_file(tmp_path):
         adapters.run_process([sys.executable, '-c', 'import time; time.sleep(30)'], threading.Event(), lambda _: None,
             tmp_path / 'engine.log', timeout=.1, stdout_path=tmp_path / 'native.jsonl')
     assert (tmp_path / 'native.jsonl').is_file()
+
+
+@pytest.mark.parametrize('problem', ['model_limit', 'untimed'])
+def test_long_failure_recovers_all_pcm_with_native_offsets(tmp_path, monkeypatch, problem):
+    from asr2rpp.media import wave_info
+    def emit(argv, paths, output, cancel):
+        rows = []
+        for path in paths:
+            row = native(path)
+            if wave_info(path).duration > 10:
+                if problem == 'model_limit':
+                    row.update(stop='model_limit', text='あ' * 503)
+                else:
+                    row['untimed'] = '430 frames of the CTC head are too few'
+            rows.append(row)
+        output.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+    calls = fake_engine(monkeypatch, emit=emit)
+    audio = pcm(tmp_path / 'long.wav', seconds=42)
+    batch = infer(tmp_path, [Request('file', audio)])
+    assert not batch.errors
+    result = batch.results['file']
+    assert result.raw['kind'] == 'speech_cpp_bounded_recovery'
+    windows = result.raw['windows']
+    assert windows[0]['start_frame'] == 0 and windows[-1]['end_frame'] == 42 * 16000
+    assert all(a['end_frame'] == b['start_frame'] for a, b in zip(windows, windows[1:]))
+    assert all(w['end_frame'] - w['start_frame'] <= 10 * 16000 for w in windows)
+    assert result.text == ''.join(w['native']['text'] for w in windows)
+    expected = [(t['text'], w['start_frame'] / 16000 + t['start'],
+                 w['start_frame'] / 16000 + t['end'])
+                for w in windows for t in w['native']['tokens']]
+    assert [(u.text, u.start, u.end) for u in result.units] == expected
+    folder = tmp_path / 'work/file'
+    assert json.loads((folder / 'native.json').read_text(encoding='utf-8'))['stop'] == (
+        'model_limit' if problem == 'model_limit' else 'complete')
+    manifest = json.loads((folder / 'recovery/recovery.json').read_text(encoding='utf-8'))
+    assert manifest['status'] == 'complete' and len(manifest['attempts']) > 1
+    assert not list(folder.rglob('*.wav'))
+    assert len(calls) > 2
+
+
+def test_unrecoverable_window_does_not_export_partial_result(tmp_path, monkeypatch):
+    def emit(argv, paths, output, cancel):
+        rows = [dict(native(p), stop='model_limit') for p in paths]
+        output.write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
+    fake_engine(monkeypatch, emit=emit)
+    batch = infer(tmp_path, [Request('file', pcm(tmp_path / 'long.wav', seconds=8))])
+    assert not batch.results and 'bounded recovery failed' in str(batch.errors['file'])
+    folder = tmp_path / 'work/file'
+    assert not (folder / 'normalized.json').exists()
+    assert json.loads((folder / 'recovery/recovery.json').read_text())['status'] == 'failed'
+    assert not list(folder.rglob('*.wav'))
+
+
+def test_text_only_model_limit_recovery_does_not_require_native_times(tmp_path, monkeypatch):
+    from asr2rpp.media import wave_info
+    def emit(argv, paths, output, cancel):
+        rows = [dict(native(p), stop='model_limit' if wave_info(p).duration > 5 else 'complete',
+                     untimed='not enough frames', tokens=None) for p in paths]
+        output.write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
+    fake_engine(monkeypatch, emit=emit)
+    batch = infer(tmp_path, [Request('file', pcm(tmp_path / 'long.wav', seconds=8))],
+                  {'_text_only': True})
+    assert not batch.errors and batch.results['file'].units == []
+    assert batch.results['file'].text == '箸が長いです。' * len(batch.results['file'].raw['windows'])
+
+
+def test_invalid_native_schema_does_not_trigger_recovery(tmp_path, monkeypatch):
+    def emit(argv, paths, output, cancel):
+        rows = [dict(native(p), stop='unknown') for p in paths]
+        output.write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
+    calls = fake_engine(monkeypatch, emit=emit)
+    batch = infer(tmp_path, [Request('file', pcm(tmp_path / 'long.wav', seconds=8))])
+    assert not batch.results and 'file' in batch.errors
+    assert len(calls) == 2 and not (tmp_path / 'work/file/recovery').exists()
