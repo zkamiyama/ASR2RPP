@@ -1,0 +1,1257 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Saved JSON only; no inference or metric recomputation. Audio SHA-256 values are compared as recorded; audio files are not read.",
+  "script_sha256": "2d9096bdc8b814d2cd516704a5298eaa05f4ec9f4950be8f2514af642c5e94ec",
+  "input_sha256": {
+    "../cohere-transcribe-2-20261210/cohere.predictions.json": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53",
+    "../cohere-transcribe-2-20261210/manifest.json": "161bab3accbdfa4c170f7a34f4277ee23082408812e8f88388264657f7275927",
+    "../cohere-transcribe-2-20261210/native-alignment-failures.json": "56f4eab2bf1aabc637baec066100896713206a252bc2502c22b34b297da0e39a",
+    "manifest.json": "dab73186a8a805377418ae6f8645f357f793733aba62d8d356586323d27fb95f",
+    "native.stdout.jsonl": "62ee784bb8d7f2b257f49386324cc0add4de42a9eabd69dff9f0d179f4de3b05",
+    "native/0001.json": "ce5f45934ff37a42d314c4e43a45f8d484417445a6a092bceb1edd154cc66ac7",
+    "native/0002.json": "4bdbc7739b74d65532a5668d9729c7f7cd51364263da708f79a621fa70caeed8",
+    "native/0003.json": "ed1eacffd3c32d789f7798166de29aa174f58294d2c296abe6e968577859b308",
+    "native/0004.json": "2d572c53888caaa7dfc68b3095137e1b6619b900e5a403563f42b867f84c18ef",
+    "native/0005.json": "f20448ff171f062c23612812c6a93449b7f5ddb49a42c0a3a40a55fd7377f965",
+    "native/0006.json": "ad692c89a576ce1a0290222f03d75edbda7e43d92379db7e0336a59644e80229",
+    "native/0007.json": "800bef58024d6bab4fdc8919fe9d75c55fe23f35dc8052e2225913bb6562ba54",
+    "native/0008.json": "fdaf375fe33e1e32754cf5613303c36fc18a295e6f641e627a38cbbb38ea9ac5",
+    "native/0009.json": "1a3837c4c258291a76aa1af0bc86d7907e7bd23b5dda7f03c62dd3f446c2bb2e",
+    "native/0010.json": "fe49ffed33f4d7c4fa3e62d62ccc7cd014c8f0b64264444914c3fd19ab1c57d2",
+    "native/0011.json": "65564671ffe5da0a5e60e38ecc05d71779c5db988d3ea17fc76071b30f367608",
+    "native/0012.json": "fdea45f5846bd81241b3c054cdc7c1cd5327507a138d5fc2cbe56bd08e61e8cf",
+    "native/0013.json": "627ae8c5d87a27b811b622c8b61814a23dd4ffb8e61c345c85117bbe487c2009",
+    "native/0014.json": "e2ba4bbd86cf400980b4d2c424c84028c7804b933759dc3646f7fc8ac1745ef6",
+    "native/0015.json": "2f867f3d751890a4a99e77560415c1eb7874a95d8f8696c757df4fab46f52adb",
+    "native/0016.json": "3e58d3c7a4eee163f04652b8f2309980362db2da3267d075445bf219e51847f9",
+    "native/0017.json": "3b5ebb8ed710751d7c2f1678e61952d75e354ce1c322ffe7c55553c8557d02b2",
+    "native/0018.json": "bd5312e72df0ad7f060f30290e6e36613ae966a6b81f5ba3abb4449034fa742d",
+    "native/0019.json": "1148b19c64d9556b51ff9e9b79010a544204f894e387602f9bac6a623c59b298",
+    "native/0020.json": "65499ae317ab569c511256a2fc9f110aaad0964c4e010c212171c9b86fc03c39",
+    "native/0021.json": "2932a30d104370fdb8c59b37484735c9d8be61f1e1a170a273c49e7432da97b7",
+    "native/0022.json": "eaa236fe538016a43450e88fc04a78beca05fe45b9fccfb723c7f1c1041dd982",
+    "native/0023.json": "d32c87740ef04ea9c3593696a115c53c4851a9382a4910ace4e878572c0e7d89",
+    "native/0024.json": "df94b45f33818cbb2beeedd19b93a41502336c1998e279d2676e2356fa8f4ddc",
+    "native/0025.json": "9c73ea73a6b55baffc3f66e2fe0f887395061159fffacb57a191aa08d2f8b46e",
+    "native/0026.json": "0873d900fa9195309afeb6045ae5eb0616725750432cc234089eef4fc07f50fe",
+    "native/0027.json": "4b02755efcab428390fca32f8e37b23e171837f94f906b3026e4295e30764322",
+    "native/0028.json": "e932c3162723634ff9764fc73014ba86fa7af405004f500734a04efe50c7bb67",
+    "native/0029.json": "d045d29b0b5dad9320ef483a8e94c5f6dc05acf6654c688df216526f11bb2853",
+    "native/0030.json": "07a0bdadf795ea5c1b5216da6a91fd49a4d6ff3e48843ffed5ae194497fa6890",
+    "native/0031.json": "c7f6cc4e129d2530a277ea8629ac5725adaf6eae1ed09a4c98f5bb3cbeb82325",
+    "native/0032.json": "820fdfa3dba2c1986542d455c26ff29862cd8fce03362cd88a73849558ba0ebf",
+    "native/0033.json": "0c699076226cb4337f6c88ec52a8204775d7b07d3fbea0c289d2f20dcb53bd04",
+    "native/0034.json": "9cab746e86f36757dbce497bb9e2e4e88e0721eb5cc51b7f13f76e16ab808a83",
+    "native/0035.json": "a9c3ce01d759597d2fdcebabd5b4cc36bd3736146ac50e2d79c01d52899ec0dd",
+    "native/0036.json": "16200471e9f8b94284a95f347d5de2f9ffccb286d5e5e98cf6f71a18d01a33b2",
+    "native/0037.json": "31847e6a43cc25580074f102e2567b029d87b8c86e8f7cf6355dec048ab840fe",
+    "native/0038.json": "5f06e20b8d5f87ca040e271bb946ac0cee01ea298066516b43b902a067ce4827",
+    "native/0039.json": "db71cd5713fcb9b72d65f2d36e7d289f785d3a241efdf9b490abb0b0648702d3",
+    "native/0040.json": "acf6c99c4eb6fa0cb7c069b9e72f145678448e898feb1a86d8b72bd105f333a5",
+    "predictions.json": "afd6e2ae067730363d250a9fc277efeda7d1a5ab1b38752ce854058f03206262",
+    "scores.json": "0f691a2fb4248573cdc88b3bc3255c0e08e2bedd14daf5d8902b22f45dc7dd24"
+  },
+  "sample_ids_equal_count": 40,
+  "manifest_samples_exactly_equal": true,
+  "recorded_audio_sha256_equal_count": 40,
+  "asr_text_utf8_bytes_equal_count": 40,
+  "native_stdout_saved_artifact_predictions_equal_count": 40,
+  "normalized_asr_cer": {
+    "reference_characters": 331,
+    "hypothesis_characters": 333,
+    "substitutions": 24,
+    "deletions": 0,
+    "insertions": 2,
+    "errors": 26,
+    "cer": 0.07854984894259819,
+    "exact_match_count": 21,
+    "exact_match_fraction": 0.525
+  },
+  "common_target_count": 18,
+  "common_target_all_values_equal": true,
+  "common_targets": {
+    "JP_S001_29": {
+      "text": "着る",
+      "normalized_text": "着る",
+      "reference_start": 0.07,
+      "reference_end": 0.46,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.64,
+      "start_abs_error_ms": 90.0,
+      "end_abs_error_ms": 180.0,
+      "start_signed_error_ms": 90.0,
+      "end_signed_error_ms": 180.0,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S001_30": {
+      "text": "切る",
+      "normalized_text": "切る",
+      "reference_start": 0.17,
+      "reference_end": 0.5,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.24,
+      "predicted_end": 0.64,
+      "start_abs_error_ms": 69.99999999999999,
+      "end_abs_error_ms": 140.0,
+      "start_signed_error_ms": 69.99999999999999,
+      "end_signed_error_ms": 140.0,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S001_82": {
+      "text": "来て",
+      "normalized_text": "来て",
+      "reference_start": 1.1335510839067977,
+      "reference_end": 1.352067774800988,
+      "reference_span": [
+        6,
+        8
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        6,
+        8
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 1.12,
+      "predicted_end": 1.36,
+      "start_abs_error_ms": 13.5510839067976,
+      "end_abs_error_ms": 7.932225199012155,
+      "start_signed_error_ms": -13.5510839067976,
+      "end_signed_error_ms": 7.932225199012155,
+      "unit_indices": [
+        4,
+        5
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S002_26": {
+      "text": "意見",
+      "normalized_text": "意見",
+      "reference_start": 0.18,
+      "reference_end": 0.55,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.56,
+      "start_abs_error_ms": 19.99999999999999,
+      "end_abs_error_ms": 10.000000000000009,
+      "start_signed_error_ms": -19.99999999999999,
+      "end_signed_error_ms": 10.000000000000009,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S002_79": {
+      "text": "買って",
+      "normalized_text": "買って",
+      "reference_start": 0.56,
+      "reference_end": 0.97,
+      "reference_span": [
+        3,
+        6
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        6
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.56,
+      "predicted_end": 0.96,
+      "start_abs_error_ms": 0.0,
+      "end_abs_error_ms": 10.000000000000009,
+      "start_signed_error_ms": 0.0,
+      "end_signed_error_ms": -10.000000000000009,
+      "unit_indices": [
+        3,
+        4
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S002_80": {
+      "text": "勝って",
+      "normalized_text": "勝って",
+      "reference_start": 0.51,
+      "reference_end": 0.93,
+      "reference_span": [
+        3,
+        6
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        6
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.56,
+      "predicted_end": 0.88,
+      "start_abs_error_ms": 50.00000000000004,
+      "end_abs_error_ms": 50.00000000000004,
+      "start_signed_error_ms": 50.00000000000004,
+      "end_signed_error_ms": -50.00000000000004,
+      "unit_indices": [
+        3,
+        4
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S003_44": {
+      "text": "熱い",
+      "normalized_text": "熱い",
+      "reference_start": 0.16,
+      "reference_end": 0.56,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.56,
+      "start_abs_error_ms": 0.0,
+      "end_abs_error_ms": 0.0,
+      "start_signed_error_ms": 0.0,
+      "end_signed_error_ms": 0.0,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S003_57": {
+      "text": "石",
+      "normalized_text": "石",
+      "reference_start": 1.06,
+      "reference_end": 1.32,
+      "reference_span": [
+        3,
+        4
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        4
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 1.12,
+      "predicted_end": 1.28,
+      "start_abs_error_ms": 60.00000000000006,
+      "end_abs_error_ms": 40.000000000000036,
+      "start_signed_error_ms": 60.00000000000006,
+      "end_signed_error_ms": -40.000000000000036,
+      "unit_indices": [
+        3
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S003_58": {
+      "text": "医師",
+      "normalized_text": "医師",
+      "reference_start": 0.57,
+      "reference_end": 0.86,
+      "reference_span": [
+        3,
+        5
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        5
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.56,
+      "predicted_end": 0.88,
+      "start_abs_error_ms": 9.999999999999897,
+      "end_abs_error_ms": 20.000000000000018,
+      "start_signed_error_ms": -9.999999999999897,
+      "end_signed_error_ms": 20.000000000000018,
+      "unit_indices": [
+        3,
+        4
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S005_36": {
+      "text": "来て",
+      "normalized_text": "来て",
+      "reference_start": 0.1958780591531163,
+      "reference_end": 0.4224635434701272,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.4,
+      "start_abs_error_ms": 35.87805915311629,
+      "end_abs_error_ms": 22.46354347012719,
+      "start_signed_error_ms": -35.87805915311629,
+      "end_signed_error_ms": -22.46354347012719,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S005_63": {
+      "text": "酒",
+      "normalized_text": "酒",
+      "reference_start": 0.64,
+      "reference_end": 0.97,
+      "reference_span": [
+        3,
+        4
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        4
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.64,
+      "predicted_end": 0.96,
+      "start_abs_error_ms": 0.0,
+      "end_abs_error_ms": 10.000000000000009,
+      "start_signed_error_ms": 0.0,
+      "end_signed_error_ms": -10.000000000000009,
+      "unit_indices": [
+        3
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S006_90": {
+      "text": "暑い",
+      "normalized_text": "暑い",
+      "reference_start": 0.49,
+      "reference_end": 0.9,
+      "reference_span": [
+        3,
+        5
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        3,
+        5
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.55,
+      "predicted_end": 0.96,
+      "start_abs_error_ms": 60.00000000000006,
+      "end_abs_error_ms": 59.99999999999994,
+      "start_signed_error_ms": 60.00000000000006,
+      "end_signed_error_ms": 59.99999999999994,
+      "unit_indices": [
+        2,
+        3
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S007_50": {
+      "text": "雨",
+      "normalized_text": "雨",
+      "reference_start": 0.52,
+      "reference_end": 0.72,
+      "reference_span": [
+        2,
+        3
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        2,
+        3
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.48,
+      "predicted_end": 0.72,
+      "start_abs_error_ms": 40.000000000000036,
+      "end_abs_error_ms": 0.0,
+      "start_signed_error_ms": -40.000000000000036,
+      "end_signed_error_ms": 0.0,
+      "unit_indices": [
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S008_17": {
+      "text": "酒",
+      "normalized_text": "酒",
+      "reference_start": 0.11,
+      "reference_end": 0.45,
+      "reference_span": [
+        0,
+        1
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        1
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.48,
+      "start_abs_error_ms": 50.0,
+      "end_abs_error_ms": 29.99999999999997,
+      "start_signed_error_ms": 50.0,
+      "end_signed_error_ms": 29.99999999999997,
+      "unit_indices": [
+        0
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S008_53": {
+      "text": "橋",
+      "normalized_text": "橋",
+      "reference_start": 0.49,
+      "reference_end": 0.76,
+      "reference_span": [
+        2,
+        3
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        2,
+        3
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.56,
+      "predicted_end": 0.8,
+      "start_abs_error_ms": 70.00000000000006,
+      "end_abs_error_ms": 40.000000000000036,
+      "start_signed_error_ms": 70.00000000000006,
+      "end_signed_error_ms": 40.000000000000036,
+      "unit_indices": [
+        2
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S009_44": {
+      "text": "熱い",
+      "normalized_text": "熱い",
+      "reference_start": 0.17,
+      "reference_end": 0.71,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.8,
+      "start_abs_error_ms": 10.000000000000009,
+      "end_abs_error_ms": 90.00000000000009,
+      "start_signed_error_ms": -10.000000000000009,
+      "end_signed_error_ms": 90.00000000000009,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S010_32": {
+      "text": "帰る",
+      "normalized_text": "帰る",
+      "reference_start": 0.16,
+      "reference_end": 0.47,
+      "reference_span": [
+        0,
+        2
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        0,
+        2
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.16,
+      "predicted_end": 0.64,
+      "start_abs_error_ms": 0.0,
+      "end_abs_error_ms": 170.00000000000003,
+      "start_signed_error_ms": 0.0,
+      "end_signed_error_ms": 170.00000000000003,
+      "unit_indices": [
+        0,
+        1
+      ],
+      "unavailable_reason": null
+    },
+    "JP_S010_50": {
+      "text": "雨",
+      "normalized_text": "雨",
+      "reference_start": 0.52,
+      "reference_end": 0.71,
+      "reference_span": [
+        2,
+        3
+      ],
+      "recognized": true,
+      "hypothesis_span": [
+        2,
+        3
+      ],
+      "fine_boundaries_available": true,
+      "start_boundary_available": true,
+      "end_boundary_available": true,
+      "predicted_start": 0.48,
+      "predicted_end": 0.72,
+      "start_abs_error_ms": 40.000000000000036,
+      "end_abs_error_ms": 10.000000000000009,
+      "start_signed_error_ms": -40.000000000000036,
+      "end_signed_error_ms": 10.000000000000009,
+      "unit_indices": [
+        1
+      ],
+      "unavailable_reason": null
+    }
+  },
+  "common_onset_count": 16,
+  "common_onset_all_values_equal": true,
+  "common_onsets": {
+    "JP_S001_29": {
+      "reference": 0.07,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 90.0,
+      "signed_error_ms": 90.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S001_30": {
+      "reference": 0.17,
+      "available": true,
+      "predicted": 0.24,
+      "abs_error_ms": 69.99999999999999,
+      "signed_error_ms": 69.99999999999999,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S002_25": {
+      "reference": 0.19,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 30.0,
+      "signed_error_ms": -30.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S002_26": {
+      "reference": 0.18,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 19.99999999999999,
+      "signed_error_ms": -19.99999999999999,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S003_43": {
+      "reference": 0.18,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 19.99999999999999,
+      "signed_error_ms": -19.99999999999999,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S003_44": {
+      "reference": 0.16,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 0.0,
+      "signed_error_ms": 0.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S004_51": {
+      "reference": 0.1717498872897722,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 11.749887289772193,
+      "signed_error_ms": -11.749887289772193,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S005_35": {
+      "reference": 0.04,
+      "available": true,
+      "predicted": 0.0,
+      "abs_error_ms": 40.0,
+      "signed_error_ms": -40.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S005_36": {
+      "reference": 0.1958780591531163,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 35.87805915311629,
+      "signed_error_ms": -35.87805915311629,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S006_07": {
+      "reference": 0.15,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 10.000000000000009,
+      "signed_error_ms": 10.000000000000009,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S007_09": {
+      "reference": 0.1309503011803201,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 29.049698819679893,
+      "signed_error_ms": 29.049698819679893,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S008_17": {
+      "reference": 0.11,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 50.0,
+      "signed_error_ms": 50.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S009_43": {
+      "reference": 0.17,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 10.000000000000009,
+      "signed_error_ms": -10.000000000000009,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S009_44": {
+      "reference": 0.17,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 10.000000000000009,
+      "signed_error_ms": -10.000000000000009,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S010_31": {
+      "reference": 0.08,
+      "available": true,
+      "predicted": 0.08,
+      "abs_error_ms": 0.0,
+      "signed_error_ms": 0.0,
+      "unit_index": 0,
+      "granularity": "token"
+    },
+    "JP_S010_32": {
+      "reference": 0.16,
+      "available": true,
+      "predicted": 0.16,
+      "abs_error_ms": 0.0,
+      "signed_error_ms": 0.0,
+      "unit_index": 0,
+      "granularity": "token"
+    }
+  },
+  "onset_available_counts": {
+    "cohere": 16,
+    "speech-cpp-v0.15.0-cohere": 20
+  },
+  "onset_comparison_note": "All-sample onset MAEs use 16 versus 20 available samples. The 16 common onset records are identical; do not treat the unpaired MAE difference as timing regression.",
+  "old_failure_interval_sequences_equal_count": 8,
+  "old_failure_details": {
+    "JP_S004_52": {
+      "missing_from_old_timed_text": [
+        "箸"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "を",
+          "new_token": "箸を",
+          "start": 0.48,
+          "end": 0.56
+        },
+        {
+          "old_word": "さ",
+          "new_token": "さ",
+          "start": 0.56,
+          "end": 0.8
+        },
+        {
+          "old_word": "わ",
+          "new_token": "わ",
+          "start": 0.8,
+          "end": 0.87
+        },
+        {
+          "old_word": "って",
+          "new_token": "って",
+          "start": 0.88,
+          "end": 1.04
+        },
+        {
+          "old_word": "ください",
+          "new_token": "ください。",
+          "start": 1.04,
+          "end": 1.52
+        }
+      ]
+    },
+    "JP_S006_08": {
+      "missing_from_old_timed_text": [
+        "箸"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "が",
+          "new_token": "箸が",
+          "start": 0.48,
+          "end": 0.56
+        },
+        {
+          "old_word": "長",
+          "new_token": "長",
+          "start": 0.56,
+          "end": 0.88
+        },
+        {
+          "old_word": "い",
+          "new_token": "い",
+          "start": 0.88,
+          "end": 0.96
+        },
+        {
+          "old_word": "です",
+          "new_token": "です。",
+          "start": 0.96,
+          "end": 1.28
+        }
+      ]
+    },
+    "JP_S007_10": {
+      "missing_from_old_timed_text": [
+        "牡蠣"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "を",
+          "new_token": "牡蠣を",
+          "start": 0.48,
+          "end": 0.56
+        },
+        {
+          "old_word": "見",
+          "new_token": "見",
+          "start": 0.56,
+          "end": 0.72
+        },
+        {
+          "old_word": "ました",
+          "new_token": "ました。",
+          "start": 0.72,
+          "end": 0.96
+        }
+      ]
+    },
+    "JP_S007_49": {
+      "missing_from_old_timed_text": [
+        "飴"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": " この",
+          "new_token": "この飴",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "old_word": "が",
+          "new_token": "が",
+          "start": 0.64,
+          "end": 0.8
+        },
+        {
+          "old_word": "好",
+          "new_token": "好",
+          "start": 0.8,
+          "end": 1.04
+        },
+        {
+          "old_word": "き",
+          "new_token": "き",
+          "start": 1.04,
+          "end": 1.11
+        },
+        {
+          "old_word": "です",
+          "new_token": "です。",
+          "start": 1.11,
+          "end": 1.43
+        }
+      ]
+    },
+    "JP_S008_18": {
+      "missing_from_old_timed_text": [
+        "鮭"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "が",
+          "new_token": "鮭が",
+          "start": 0.48,
+          "end": 0.64
+        },
+        {
+          "old_word": "いい",
+          "new_token": "いい",
+          "start": 0.64,
+          "end": 0.88
+        },
+        {
+          "old_word": "です",
+          "new_token": "です。",
+          "start": 0.88,
+          "end": 1.2
+        }
+      ]
+    },
+    "JP_S009_91": {
+      "missing_from_old_timed_text": [
+        "履",
+        "慣"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "毎",
+          "new_token": "毎",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "old_word": "日",
+          "new_token": "日履",
+          "start": 0.4,
+          "end": 0.72
+        },
+        {
+          "old_word": "く",
+          "new_token": "く",
+          "start": 0.8,
+          "end": 1.2
+        },
+        {
+          "old_word": "習",
+          "new_token": "習慣",
+          "start": 1.2,
+          "end": 1.68
+        },
+        {
+          "old_word": "がある",
+          "new_token": "がある。",
+          "start": 1.76,
+          "end": 2
+        }
+      ]
+    },
+    "JP_S009_92": {
+      "missing_from_old_timed_text": [
+        "吐",
+        "慣"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "毎",
+          "new_token": "毎",
+          "start": 0.16,
+          "end": 0.4
+        },
+        {
+          "old_word": "日",
+          "new_token": "日吐",
+          "start": 0.4,
+          "end": 0.72
+        },
+        {
+          "old_word": "く",
+          "new_token": "く",
+          "start": 0.88,
+          "end": 1.2
+        },
+        {
+          "old_word": "習",
+          "new_token": "習慣",
+          "start": 1.28,
+          "end": 1.84
+        },
+        {
+          "old_word": "がある",
+          "new_token": "がある。",
+          "start": 1.84,
+          "end": 2.08
+        }
+      ]
+    },
+    "JP_S010_49": {
+      "missing_from_old_timed_text": [
+        "飴"
+      ],
+      "intervals_exactly_equal": true,
+      "old_word_and_new_token": [
+        {
+          "old_word": "尾",
+          "new_token": "尾",
+          "start": 0.16,
+          "end": 0.24
+        },
+        {
+          "old_word": "の",
+          "new_token": "の飴",
+          "start": 0.24,
+          "end": 0.4
+        },
+        {
+          "old_word": "が",
+          "new_token": "が",
+          "start": 0.64,
+          "end": 0.72
+        },
+        {
+          "old_word": "好",
+          "new_token": "好",
+          "start": 0.72,
+          "end": 0.8
+        },
+        {
+          "old_word": "き",
+          "new_token": "き",
+          "start": 0.8,
+          "end": 1.04
+        },
+        {
+          "old_word": "です",
+          "new_token": "です。",
+          "start": 1.04,
+          "end": 1.36
+        }
+      ]
+    }
+  },
+  "old_successful_sample_count": 32,
+  "all_tokens_equal_count": 29,
+  "all_tokens_equal_ids": [
+    "JP_S001_29",
+    "JP_S001_30",
+    "JP_S001_81",
+    "JP_S001_82",
+    "JP_S002_26",
+    "JP_S002_79",
+    "JP_S002_80",
+    "JP_S003_43",
+    "JP_S003_44",
+    "JP_S003_57",
+    "JP_S003_58",
+    "JP_S004_51",
+    "JP_S004_65",
+    "JP_S004_66",
+    "JP_S005_36",
+    "JP_S005_63",
+    "JP_S005_64",
+    "JP_S006_07",
+    "JP_S006_89",
+    "JP_S006_90",
+    "JP_S007_09",
+    "JP_S007_50",
+    "JP_S008_53",
+    "JP_S008_54",
+    "JP_S009_43",
+    "JP_S009_44",
+    "JP_S010_31",
+    "JP_S010_32",
+    "JP_S010_50"
+  ],
+  "all_tokens_different_count": 3,
+  "all_tokens_different": {
+    "JP_S002_25": {
+      "old_tokens": [
+        [
+          "意",
+          0.16,
+          0.56
+        ],
+        [
+          "見",
+          0.56,
+          0.64
+        ],
+        [
+          "と",
+          0.64,
+          0.72
+        ],
+        [
+          "聞",
+          0.72,
+          0.96
+        ],
+        [
+          "きました。",
+          0.96,
+          1.28
+        ]
+      ],
+      "new_tokens": [
+        [
+          "意",
+          0.16,
+          0.24
+        ],
+        [
+          "見",
+          0.24,
+          0.56
+        ],
+        [
+          "と",
+          0.56,
+          0.72
+        ],
+        [
+          "聞",
+          0.72,
+          0.96
+        ],
+        [
+          "きました。",
+          0.96,
+          1.28
+        ]
+      ]
+    },
+    "JP_S005_35": {
+      "old_tokens": [
+        [
+          "来",
+          0.0,
+          0.16
+        ],
+        [
+          "て",
+          0.16,
+          0.32
+        ],
+        [
+          "ください。",
+          0.32,
+          0.8
+        ]
+      ],
+      "new_tokens": [
+        [
+          "来",
+          0,
+          0.16
+        ],
+        [
+          "て",
+          0.16,
+          0.24
+        ],
+        [
+          "ください。",
+          0.24,
+          0.8
+        ]
+      ]
+    },
+    "JP_S008_17": {
+      "old_tokens": [
+        [
+          "酒",
+          0.16,
+          0.48
+        ],
+        [
+          "が",
+          0.48,
+          0.56
+        ],
+        [
+          "いい",
+          0.64,
+          0.8
+        ],
+        [
+          "です。",
+          0.8,
+          1.12
+        ]
+      ],
+      "new_tokens": [
+        [
+          "酒",
+          0.16,
+          0.48
+        ],
+        [
+          "が",
+          0.48,
+          0.64
+        ],
+        [
+          "いい",
+          0.64,
+          0.8
+        ],
+        [
+          "です。",
+          0.8,
+          1.12
+        ]
+      ]
+    }
+  },
+  "examples": {
+    "JP_S004_52": {
+      "old_word": "を",
+      "new_token": "箸を",
+      "start": 0.48,
+      "end": 0.56,
+      "reference_target": {
+        "text": "箸",
+        "start": 0.1794770390674565,
+        "end": 0.42861617112898465
+      },
+      "target_boundaries_available": false,
+      "reason": "target_boundary_inside_unit"
+    },
+    "JP_S006_08": {
+      "old_word": "が",
+      "new_token": "箸が",
+      "start": 0.48,
+      "end": 0.56,
+      "reference_target": {
+        "text": "箸",
+        "start": 0.16,
+        "end": 0.44
+      },
+      "target_boundaries_available": false,
+      "reason": "target_boundary_inside_unit"
+    },
+    "JP_S007_49": {
+      "old_word": " この",
+      "new_token": "この飴",
+      "start": 0.16,
+      "end": 0.4,
+      "reference_target": {
+        "text": "飴",
+        "start": 0.47,
+        "end": 0.67
+      },
+      "target_boundaries_available": false,
+      "reason": "target_boundary_inside_unit"
+    },
+    "JP_S010_49": {
+      "old_word": "の",
+      "new_token": "の飴",
+      "start": 0.24,
+      "end": 0.4,
+      "reference_target": {
+        "text": "飴",
+        "start": 0.42,
+        "end": 0.61
+      },
+      "target_boundaries_available": false,
+      "reason": "target_boundary_inside_unit"
+    }
+  }
+}

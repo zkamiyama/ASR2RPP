@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "checked_date_jst": "2026-12-10",
+  "release": {
+    "tag": "v0.15.0",
+    "published_at": "2026-12-08T16:29:28Z",
+    "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+    "main_inspected": "2ed21e9e53bf9fe734aecc1266b137e68783e7e4",
+    "url": "https://github.com/nyosegawa/speech.cpp/releases/tag/v0.15.0",
+    "archive": "speech-0.15.0-linux-x64-cpu.zip",
+    "archive_sha256": "00914e50b8e4656422e3618795ce694f7be4ce2940232ce02b4fc03d0d8ba7ce",
+    "checksums_url": "https://github.com/nyosegawa/speech.cpp/releases/download/v0.15.0/SHA256SUMS",
+    "matches_published_checksums": true
+  },
+  "runtime_files": {
+    "speech": {
+      "sha256": "9db23353dbf4b3481f7b1ed3936a6be2c7aa8200d0f9b03143c26fae554d7b0f",
+      "bytes": 10537776
+    },
+    "libspeech.so.4": {
+      "sha256": "ea49b1039d632ecab03625f8e2d514336a919c743828cc8530115fd7ba746f81",
+      "bytes": 7624072
+    },
+    "speech.h": {
+      "sha256": "9a3ab939c1d87e2db471bcb4e60a05e05331056ed231e655a6bd56059a28ae01",
+      "bytes": 96027
+    }
+  },
+  "model": {
+    "repository": "sakasegawa/cohere-transcribe-2.0-GGUF",
+    "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+    "file": "cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+    "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+    "bytes": 2294619296,
+    "upstream_repository": "CohereLabs/cohere-transcribe-2.0",
+    "upstream_revision": "48365bd792a8542f8a833ee468c261106a9dc80d",
+    "weight_type": "Q8_0"
+  },
+  "downloads_verified": [
+    {
+      "name": "cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+      "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+      "bytes": 2294619296,
+      "elapsed_seconds": 328.45,
+      "cached": false
+    },
+    {
+      "name": "japanese_pitch_accent.parquet",
+      "sha256": "38f50187296269d92e374c2d624e4473678a4ea95591a71b78e84e2e03bd2490",
+      "bytes": 213257838,
+      "elapsed_seconds": 50.97,
+      "cached": false
+    }
+  ],
+  "audio_cpp_cli_compatibility_probe": {
+    "arguments": [
+      "--list-loaders",
+      "--json"
+    ],
+    "returncode": 2,
+    "compatible": false,
+    "diagnostic": "speech: there is no subcommand --list-loaders"
+  },
+  "production_changes": {
+    "cohere_provider_changed": false,
+    "cohere_provider": "audio_cpp",
+    "model_toml_changed": false,
+    "app_export_evaluated": false,
+    "decision": "Retain audio_cpp: byte-fallback characters still have no independently aligned times; same ASR text and common target boundaries."
+  },
+  "comparison_limitations": [
+    "Only the speech.cpp CPU Q8 release was newly inferred; the prior three configurations use their saved predictions on byte-identical audio.",
+    "Different GGUF package layouts are used by the two engines; this is a comparison of usable implementations, not an isolated kernel experiment.",
+    "No speech.cpp ASR2RPP provider/export integration was added.",
+    "Reported run wall time is retained for provenance and is not used to compare engine speed."
+  ]
+}

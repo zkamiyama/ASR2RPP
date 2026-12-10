@@ -1,0 +1,1 @@
+{"file":"/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_35.wav","text":"来てください。","stop":"complete","languages":["ja"],"segments":[{"start":0,"end":0.8,"text":"来てください。"}],"tokens":[{"start":0,"end":0.16,"text":"来"},{"start":0.16,"end":0.24,"text":"て"},{"start":0.24,"end":0.8,"text":"ください。"}]}

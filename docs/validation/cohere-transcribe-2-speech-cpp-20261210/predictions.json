@@ -1,0 +1,2338 @@
+{
+  "schema_version": 1,
+  "system": "speech-cpp-v0.15.0-cohere",
+  "metadata": {
+    "created_utc": "2026-12-10T01:49:22.274245+00:00",
+    "system": "speech-cpp-v0.15.0-cohere",
+    "command": [
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+      "asr",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+      "--device",
+      "cpu",
+      "--threads",
+      "8",
+      "--language",
+      "ja",
+      "--transcript-mode",
+      "verbatim",
+      "--timestamps",
+      "--format",
+      "json",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_29.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_30.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_81.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_82.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_25.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_26.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_79.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_80.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_43.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_44.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_57.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_58.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_51.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_52.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_65.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_66.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_35.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_36.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_63.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_64.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_07.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_89.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_90.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_09.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_10.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_50.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_17.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_18.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_53.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_54.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_43.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_44.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_91.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_92.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_31.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_32.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_49.wav",
+      "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_50.wav"
+    ],
+    "working_directory": "/workspace/scratch/8e287b6aa164",
+    "config": {
+      "device": "cpu",
+      "threads": 8,
+      "language": "ja",
+      "transcript_mode": "verbatim",
+      "timestamps": true,
+      "format": "json"
+    },
+    "manifest": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/manifest.json",
+      "bytes": 40112,
+      "sha256": "dab73186a8a805377418ae6f8645f357f793733aba62d8d356586323d27fb95f"
+    },
+    "model": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+      "bytes": 2294619296,
+      "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a"
+    },
+    "binary": {
+      "path": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+      "bytes": 10537776,
+      "sha256": "9db23353dbf4b3481f7b1ed3936a6be2c7aa8200d0f9b03143c26fae554d7b0f"
+    },
+    "sources": [
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-speech-cpp-20261210/run_comparison.py",
+        "bytes": 14167,
+        "sha256": "28ae3c6d16d666c743111634a0d6468d9ed35082e75bb2e978f0ed82fe987c63"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/asr2rpp/quality.py",
+        "bytes": 29165,
+        "sha256": "36b5010dcc98817ca0c30e7aae13d47b75b4366add217429940f44cbc585ba7e"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/tools/benchmark_quality.py",
+        "bytes": 32393,
+        "sha256": "9c70b17680a37adb7dc26b088b035e70513434a82c068fa3d161ede766445b6c"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/cli/asr.cpp",
+        "bytes": 24250,
+        "sha256": "233b0840c375c92317f30ca832d22e873b60e6c4a7c79f2a0d5ff733d65733ca"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/common/transcript.cpp",
+        "bytes": 8474,
+        "sha256": "5efba5fd3082077c90a6011d18caf1d34fe28ac98be7de9e93621b67f5d4b838"
+      }
+    ],
+    "source_revisions": {
+      "asr2rpp": "d64ad31dd162938e3541f9a15ed785ea76db9fcd",
+      "speech_cpp_inspected_checkout": "13bb86b506776965308efc64808303d2fdc37cb7"
+    },
+    "source_note": "Inspected checkout revision is not a build attestation for the prebuilt executable; binary SHA256 identifies what ran.",
+    "baseline_predictions": [
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/anime-vad.predictions.json",
+        "bytes": 54686,
+        "sha256": "cbbaecf679064cd59a49365a3c70780fc2cfc6e71e77b26e286545f45763c48b"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/anime-qwen.predictions.json",
+        "bytes": 75947,
+        "sha256": "1cbb7c04e7644b4cb9cd4452cabd8efb75ad23f574fad041d957a098f74ff007"
+      },
+      {
+        "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/docs/validation/cohere-transcribe-2-20261210/cohere.predictions.json",
+        "bytes": 80722,
+        "sha256": "45b692ee281b5d39611d40df5a8df35a87538d33db934145ea1224e7cfe9bc53"
+      }
+    ],
+    "host": {
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    "sample_count": 40,
+    "audio_seconds": 65.11,
+    "app_export_evaluated": false,
+    "status_semantics": "ok means native JSON accepted by this adapter, not successful ASR2RPP timed export",
+    "text_evaluation": "native CLI full transcript; ASR2RPP exporter was not run",
+    "asr_text_evaluation": "native text retained even when timing adaptation fails; missing or malformed output scores as empty",
+    "units_evaluation": "Exact native tokens in seconds; no interpolation, splitting, merging, or coverage repair",
+    "timing_note": "Text preservation in a token does not establish an independent timestamp for each character; the scorer requires both target boundaries.",
+    "scorer_delivered_cer_note": "For this system only, delivered_cer means adapter-accepted native transcript, not ASR2RPP export success.",
+    "reference_sent_to_inference": false,
+    "existing_run": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/direct-run",
+    "native_invocation": {
+      "command": [
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/unpacked/speech",
+        "asr",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+        "--device",
+        "cpu",
+        "--threads",
+        "8",
+        "--language",
+        "ja",
+        "--transcript-mode",
+        "verbatim",
+        "--timestamps",
+        "--format",
+        "json",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_29.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_30.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_81.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S001_82.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_25.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_26.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_79.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S002_80.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_43.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_44.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_57.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S003_58.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_51.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_52.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_65.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S004_66.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_35.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_36.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_63.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S005_64.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_07.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_89.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_90.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_09.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_10.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_50.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_17.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_18.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_53.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S008_54.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_43.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_44.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_91.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S009_92.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_31.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_32.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_49.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S010_50.wav"
+      ],
+      "started_utc": "2026-12-10T01:46:35.443607+00:00",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "sample_count": 40,
+      "reference_sent_to_inference": false,
+      "manifest": "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/manifest.json",
+      "manifest_sha256": "dab73186a8a805377418ae6f8645f357f793733aba62d8d356586323d27fb95f",
+      "speech_version": "speech.cpp 0.15.0, C API 4.6",
+      "binary_sha256": "9db23353dbf4b3481f7b1ed3936a6be2c7aa8200d0f9b03143c26fae554d7b0f",
+      "model_sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+      "model_sha256_verification": "download-verification.json",
+      "returncode": 0,
+      "output_records": 40,
+      "elapsed_seconds": 20.387,
+      "finished_utc": "2026-12-10T01:46:55.875985+00:00",
+      "native.stdout.jsonl_sha256": "62ee784bb8d7f2b257f49386324cc0add4de42a9eabd69dff9f0d179f4de3b05",
+      "native.stderr.log_sha256": "76a4e0c946c2e9b31d0941570f841cbaadc816c0e654f139acc2b6787378d48b"
+    },
+    "native_started_utc": "2026-12-10T01:46:35.443607+00:00",
+    "native_finished_utc": "2026-12-10T01:46:55.875985+00:00",
+    "native_elapsed_seconds": 20.387,
+    "collected_utc": "2026-12-10T01:49:23.890949+00:00",
+    "native_returncode": 0,
+    "invocation_error": null,
+    "protocol_errors": [],
+    "changed_audio_ids": [],
+    "native_adapter_counts": {
+      "ok": 40
+    },
+    "asr_counts": {
+      "ok": 40
+    }
+  },
+  "records": [
+    {
+      "id": "JP_S001_29",
+      "audio_sha256": "f734f8f92ed16451df0d53e5d52be271feb33995e774f97b355ad575f94bbee8",
+      "status": "ok",
+      "text": "着るのが嫌だ。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "着",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "のが",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "嫌",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "だ。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "着るのが嫌だ。",
+      "artifact": "native/0001.json",
+      "artifact_sha256": "ce5f45934ff37a42d314c4e43a45f8d484417445a6a092bceb1edd154cc66ac7",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0001.json:text",
+      "units_text": "着るのが嫌だ。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S001_30",
+      "audio_sha256": "afb2da56c7157c23ef5c90341be306891cbf821254690a1d99773ce3c5e9e7ea",
+      "status": "ok",
+      "text": "切るのが嫌だ。",
+      "units": [
+        {
+          "start": 0.24,
+          "end": 0.48,
+          "text": "切",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "のが",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "嫌",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "だ。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "切るのが嫌だ。",
+      "artifact": "native/0002.json",
+      "artifact_sha256": "4bdbc7739b74d65532a5668d9729c7f7cd51364263da708f79a621fa70caeed8",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0002.json:text",
+      "units_text": "切るのが嫌だ。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S001_81",
+      "audio_sha256": "e3b4a8b08bc3d94a3deb6bc41d77378eef39a8bc4d4f9b8093d2a76a13894623",
+      "status": "ok",
+      "text": "時間をかけてきて怒られた。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.56,
+          "text": "時間",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "か",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "けて",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "き",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.36,
+          "text": "て",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.76,
+          "text": "怒",
+          "granularity": "token"
+        },
+        {
+          "start": 1.76,
+          "end": 1.84,
+          "text": "ら",
+          "granularity": "token"
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "text": "れた。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "時間をかけてきて怒られた。",
+      "artifact": "native/0003.json",
+      "artifact_sha256": "ed1eacffd3c32d789f7798166de29aa174f58294d2c296abe6e968577859b308",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0003.json:text",
+      "units_text": "時間をかけてきて怒られた。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S001_82",
+      "audio_sha256": "a64ee8d7e566bedef2a8719aa484bf8d1b8bdf1f338ebf9fa406426fb73b06ad",
+      "status": "ok",
+      "text": "時間をかけて来て怒られた。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.56,
+          "text": "時間",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "か",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "けて",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "来",
+          "granularity": "token"
+        },
+        {
+          "start": 1.28,
+          "end": 1.36,
+          "text": "て",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.76,
+          "text": "怒",
+          "granularity": "token"
+        },
+        {
+          "start": 1.76,
+          "end": 1.84,
+          "text": "ら",
+          "granularity": "token"
+        },
+        {
+          "start": 1.84,
+          "end": 2.01,
+          "text": "れた。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "時間をかけて来て怒られた。",
+      "artifact": "native/0004.json",
+      "artifact_sha256": "2d572c53888caaa7dfc68b3095137e1b6619b900e5a403563f42b867f84c18ef",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0004.json:text",
+      "units_text": "時間をかけて来て怒られた。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S002_25",
+      "audio_sha256": "402705a9b63fdb8d41711c66c61fdf2a7f09f57d5da9928e1b9a4730d0ab9040",
+      "status": "ok",
+      "text": "意見と聞きました。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "意",
+          "granularity": "token"
+        },
+        {
+          "start": 0.24,
+          "end": 0.56,
+          "text": "見",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "と",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "聞",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "きました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "意見と聞きました。",
+      "artifact": "native/0005.json",
+      "artifact_sha256": "f20448ff171f062c23612812c6a93449b7f5ddb49a42c0a3a40a55fd7377f965",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0005.json:text",
+      "units_text": "意見と聞きました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S002_26",
+      "audio_sha256": "080c3665ef25532a37e0677d28a2d5ba61830f178d4515c1b241a77e0638be8d",
+      "status": "ok",
+      "text": "意見と聞きました。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.32,
+          "text": "意",
+          "granularity": "token"
+        },
+        {
+          "start": 0.32,
+          "end": 0.56,
+          "text": "見",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "と",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 1.04,
+          "text": "聞",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.28,
+          "text": "きました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "意見と聞きました。",
+      "artifact": "native/0006.json",
+      "artifact_sha256": "ad692c89a576ce1a0290222f03d75edbda7e43d92379db7e0336a59644e80229",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0006.json:text",
+      "units_text": "意見と聞きました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S002_79",
+      "audio_sha256": "a89fa2f57e397c2380c35d2ba90bbb96423c492c828d3db6aa4ac2e8bee3278f",
+      "status": "ok",
+      "text": "そこで買ってほしいです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.41,
+          "text": "そ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.41,
+          "end": 0.48,
+          "text": "こ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "で",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "買",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "って",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.03,
+          "text": "ほ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.44,
+          "text": "しい",
+          "granularity": "token"
+        },
+        {
+          "start": 1.44,
+          "end": 1.84,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "そこで買ってほしいです。",
+      "artifact": "native/0007.json",
+      "artifact_sha256": "800bef58024d6bab4fdc8919fe9d75c55fe23f35dc8052e2225913bb6562ba54",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0007.json:text",
+      "units_text": "そこで買ってほしいです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S002_80",
+      "audio_sha256": "8fbe4657e52a98e76064587d1e4ef18813cfa098ecfe87ee9ff756d44b2882de",
+      "status": "ok",
+      "text": "そこで勝ってほしいです。",
+      "units": [
+        {
+          "start": 0.08,
+          "end": 0.4,
+          "text": "そ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "text": "こ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "で",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "勝",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "って",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "ほ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.36,
+          "text": "しい",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.68,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "そこで勝ってほしいです。",
+      "artifact": "native/0008.json",
+      "artifact_sha256": "fdaf375fe33e1e32754cf5613303c36fc18a295e6f641e627a38cbbb38ea9ac5",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0008.json:text",
+      "units_text": "そこで勝ってほしいです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S003_43",
+      "audio_sha256": "98327cd2841afe24bf57e7db32875b77ece49f34bad1902ba0287f2fa0990496",
+      "status": "ok",
+      "text": "熱いベーコンですね。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.47,
+          "text": "熱",
+          "granularity": "token"
+        },
+        {
+          "start": 0.47,
+          "end": 0.56,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "ベ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "ー",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "コ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "ン",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ですね。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "熱いベーコンですね。",
+      "artifact": "native/0009.json",
+      "artifact_sha256": "1a3837c4c258291a76aa1af0bc86d7907e7bd23b5dda7f03c62dd3f446c2bb2e",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0009.json:text",
+      "units_text": "熱いベーコンですね。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S003_44",
+      "audio_sha256": "070654815da4acab616b6bcfe8e28b50c7ca5ac78ed8f782f1a8ee05b04e64e1",
+      "status": "ok",
+      "text": "熱いベーコンですね。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "熱",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "ベ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "ー",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "コ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "ン",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ですね。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "熱いベーコンですね。",
+      "artifact": "native/0010.json",
+      "artifact_sha256": "fe49ffed33f4d7c4fa3e62d62ccc7cd014c8f0b64264444914c3fd19ab1c57d2",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0010.json:text",
+      "units_text": "熱いベーコンですね。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S003_57",
+      "audio_sha256": "11aaf3326fe0251fbd3fbbfe3405f0a020884f746e8a2907e1fb09657cb0cdb8",
+      "status": "ok",
+      "text": "近所の石を探しています。",
+      "units": [
+        {
+          "start": 0.56,
+          "end": 0.96,
+          "text": "近",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "所",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "の",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "石",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.44,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 1.44,
+          "end": 1.76,
+          "text": "探",
+          "granularity": "token"
+        },
+        {
+          "start": 1.92,
+          "end": 2.24,
+          "text": "しています。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "近所の石を探しています。",
+      "artifact": "native/0011.json",
+      "artifact_sha256": "65564671ffe5da0a5e60e38ecc05d71779c5db988d3ea17fc76071b30f367608",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0011.json:text",
+      "units_text": "近所の石を探しています。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S003_58",
+      "audio_sha256": "c12aa2d965f5ae0202bcd868164c49c3e0f1d21ab5ec07fc1332cb57c90e4e31",
+      "status": "ok",
+      "text": "近所の医師を探しています。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.39,
+          "text": "近",
+          "granularity": "token"
+        },
+        {
+          "start": 0.39,
+          "end": 0.48,
+          "text": "所",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "の",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "医",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "師",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.36,
+          "text": "探",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.69,
+          "text": "しています。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "近所の医師を探しています。",
+      "artifact": "native/0012.json",
+      "artifact_sha256": "fdea45f5846bd81241b3c054cdc7c1cd5327507a138d5fc2cbe56bd08e61e8cf",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0012.json:text",
+      "units_text": "近所の医師を探しています。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S004_51",
+      "audio_sha256": "82a5971bba88454ee55ce1b50404006af6c5d18819b6e485439fbefaa4f36f6b",
+      "status": "ok",
+      "text": "橋をさわってください。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "橋",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "さ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "わ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "って",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.52,
+          "text": "ください。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "橋をさわってください。",
+      "artifact": "native/0013.json",
+      "artifact_sha256": "627ae8c5d87a27b811b622c8b61814a23dd4ffb8e61c345c85117bbe487c2009",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0013.json:text",
+      "units_text": "橋をさわってください。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S004_52",
+      "audio_sha256": "8ea527c1419a091f625bb7b174e59b1c424d9b6686e947d330f062b4b29519aa",
+      "status": "ok",
+      "text": "箸をさわってください。",
+      "units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "さ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 0.87,
+          "text": "わ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.04,
+          "text": "って",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.52,
+          "text": "ください。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "箸をさわってください。",
+      "artifact": "native/0014.json",
+      "artifact_sha256": "e2ba4bbd86cf400980b4d2c424c84028c7804b933759dc3646f7fc8ac1745ef6",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0014.json:text",
+      "units_text": "箸をさわってください。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S004_65",
+      "audio_sha256": "cf830e6c936dc135010842a1c8387c895ba7c518424bfdf36087d4d8f4b613d5",
+      "status": "ok",
+      "text": "最近両親を痛めている。",
+      "units": [
+        {
+          "start": 0.08,
+          "end": 0.4,
+          "text": "最",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.64,
+          "text": "近",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "両",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "親",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.52,
+          "text": "痛",
+          "granularity": "token"
+        },
+        {
+          "start": 1.52,
+          "end": 1.6,
+          "text": "めて",
+          "granularity": "token"
+        },
+        {
+          "start": 1.68,
+          "end": 1.92,
+          "text": "いる。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "最近両親を痛めている。",
+      "artifact": "native/0015.json",
+      "artifact_sha256": "2f867f3d751890a4a99e77560415c1eb7874a95d8f8696c757df4fab46f52adb",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0015.json:text",
+      "units_text": "最近両親を痛めている。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S004_66",
+      "audio_sha256": "7680ae34aa6476ebc3fa8ee44c981467a8b4d5c5c9634554eaf826f2f224d684",
+      "status": "ok",
+      "text": "最近両親を痛めている。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "最",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.64,
+          "text": "近",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "両",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "親",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.52,
+          "text": "痛",
+          "granularity": "token"
+        },
+        {
+          "start": 1.52,
+          "end": 1.6,
+          "text": "めて",
+          "granularity": "token"
+        },
+        {
+          "start": 1.6,
+          "end": 1.84,
+          "text": "いる。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "最近両親を痛めている。",
+      "artifact": "native/0016.json",
+      "artifact_sha256": "3e58d3c7a4eee163f04652b8f2309980362db2da3267d075445bf219e51847f9",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0016.json:text",
+      "units_text": "最近両親を痛めている。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S005_35",
+      "audio_sha256": "1d7ff4970ce76354a3830f27d7f2bd244f875d585714d9c95c9eca54a98fdb05",
+      "status": "ok",
+      "text": "来てください。",
+      "units": [
+        {
+          "start": 0,
+          "end": 0.16,
+          "text": "来",
+          "granularity": "token"
+        },
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "て",
+          "granularity": "token"
+        },
+        {
+          "start": 0.24,
+          "end": 0.8,
+          "text": "ください。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "来てください。",
+      "artifact": "native/0017.json",
+      "artifact_sha256": "3b5ebb8ed710751d7c2f1678e61952d75e354ce1c322ffe7c55553c8557d02b2",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0017.json:text",
+      "units_text": "来てください。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S005_36",
+      "audio_sha256": "c1d4dc043e935476d78d96526a9286289f0d42877092bc83d8dc2149e73fb4da",
+      "status": "ok",
+      "text": "来てください。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.32,
+          "text": "来",
+          "granularity": "token"
+        },
+        {
+          "start": 0.32,
+          "end": 0.4,
+          "text": "て",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.96,
+          "text": "ください。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "来てください。",
+      "artifact": "native/0018.json",
+      "artifact_sha256": "bd5312e72df0ad7f060f30290e6e36613ae966a6b81f5ba3abb4449034fa742d",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0018.json:text",
+      "units_text": "来てください。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S005_63",
+      "audio_sha256": "46febc7a9a875a6d59a6c466d666f47018b9f35d90b76100bc43b7cee844cf1e",
+      "status": "ok",
+      "text": "本屋の酒を出す。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "本",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.56,
+          "text": "屋",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "の",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "酒",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "出",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "す。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "本屋の酒を出す。",
+      "artifact": "native/0019.json",
+      "artifact_sha256": "1148b19c64d9556b51ff9e9b79010a544204f894e387602f9bac6a623c59b298",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0019.json:text",
+      "units_text": "本屋の酒を出す。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S005_64",
+      "audio_sha256": "aba141d8d94fcefa9b5f87326cbdcd1c02b9f26b914980c4d66cea56c16d755d",
+      "status": "ok",
+      "text": "今夜の酒を出す。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "今",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.56,
+          "text": "夜",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "の",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "酒",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "出",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "す。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "今夜の酒を出す。",
+      "artifact": "native/0020.json",
+      "artifact_sha256": "65499ae317ab569c511256a2fc9f110aaad0964c4e010c212171c9b86fc03c39",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0020.json:text",
+      "units_text": "今夜の酒を出す。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S006_07",
+      "audio_sha256": "56fc9a33c90cd891ecb3af13aaeb1f12f5a314b4e1f59e669ae3b7b7da4c263a",
+      "status": "ok",
+      "text": "足が長いです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "足",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.63,
+          "text": "長",
+          "granularity": "token"
+        },
+        {
+          "start": 0.63,
+          "end": 0.96,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "足が長いです。",
+      "artifact": "native/0021.json",
+      "artifact_sha256": "2932a30d104370fdb8c59b37484735c9d8be61f1e1a170a273c49e7432da97b7",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0021.json:text",
+      "units_text": "足が長いです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S006_08",
+      "audio_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "status": "ok",
+      "text": "箸が長いです。",
+      "units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "箸が長いです。",
+      "artifact": "native/0022.json",
+      "artifact_sha256": "eaa236fe538016a43450e88fc04a78beca05fe45b9fccfb723c7f1c1041dd982",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0022.json:text",
+      "units_text": "箸が長いです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S006_89",
+      "audio_sha256": "b0c3ee226dc73baf6a40bd617021b782b2cf26f092c8285c9d43b69ec3227ba0",
+      "status": "ok",
+      "text": "かなり暑いようです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "かな",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.55,
+          "text": "り",
+          "granularity": "token"
+        },
+        {
+          "start": 0.55,
+          "end": 0.88,
+          "text": "暑",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.12,
+          "text": "よう",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "かなり暑いようです。",
+      "artifact": "native/0023.json",
+      "artifact_sha256": "d32c87740ef04ea9c3593696a115c53c4851a9382a4910ace4e878572c0e7d89",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0023.json:text",
+      "units_text": "かなり暑いようです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S006_90",
+      "audio_sha256": "d10b080c038a6482a431ad1b12b4bc4a221f745c03ed3a2293ff6faa1bf13494",
+      "status": "ok",
+      "text": "かなり暑いようです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "かな",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.55,
+          "text": "り",
+          "granularity": "token"
+        },
+        {
+          "start": 0.55,
+          "end": 0.88,
+          "text": "暑",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "よう",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.36,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "かなり暑いようです。",
+      "artifact": "native/0024.json",
+      "artifact_sha256": "df94b45f33818cbb2beeedd19b93a41502336c1998e279d2676e2356fa8f4ddc",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0024.json:text",
+      "units_text": "かなり暑いようです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S007_09",
+      "audio_sha256": "717e1175db45a2e1a140000d89ef6440a3f823f19bc1cbdc26136061e16095d0",
+      "status": "ok",
+      "text": "秋を見ました。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "秋",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "見",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "ました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "秋を見ました。",
+      "artifact": "native/0025.json",
+      "artifact_sha256": "9c73ea73a6b55baffc3f66e2fe0f887395061159fffacb57a191aa08d2f8b46e",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0025.json:text",
+      "units_text": "秋を見ました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S007_10",
+      "audio_sha256": "63f88c9ae89755182aa9144fd44ef8e7e766578a65ac4a6aa3b162fed0ff896e",
+      "status": "ok",
+      "text": "牡蠣を見ました。",
+      "units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "牡蠣を",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "見",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "ました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "牡蠣を見ました。",
+      "artifact": "native/0026.json",
+      "artifact_sha256": "0873d900fa9195309afeb6045ae5eb0616725750432cc234089eef4fc07f50fe",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0026.json:text",
+      "units_text": "牡蠣を見ました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S007_49",
+      "audio_sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df",
+      "status": "ok",
+      "text": "この飴が好きです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "この飴",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "好",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.11,
+          "text": "き",
+          "granularity": "token"
+        },
+        {
+          "start": 1.11,
+          "end": 1.43,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "この飴が好きです。",
+      "artifact": "native/0027.json",
+      "artifact_sha256": "4b02755efcab428390fca32f8e37b23e171837f94f906b3026e4295e30764322",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0027.json:text",
+      "units_text": "この飴が好きです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S007_50",
+      "audio_sha256": "7cf4cb2ca6c98880417166f49a94ff8e42eddc90508dbabccb41348cc6b77118",
+      "status": "ok",
+      "text": "この雨が好きです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "この",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.72,
+          "text": "雨",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "好",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "き",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.36,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "この雨が好きです。",
+      "artifact": "native/0028.json",
+      "artifact_sha256": "e932c3162723634ff9764fc73014ba86fa7af405004f500734a04efe50c7bb67",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0028.json:text",
+      "units_text": "この雨が好きです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S008_17",
+      "audio_sha256": "16c34bd4881615f67ddce0bbc4d023b6ad3c040efd8deb313262ca0daa67cf7e",
+      "status": "ok",
+      "text": "酒がいいです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "酒",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "いい",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "酒がいいです。",
+      "artifact": "native/0029.json",
+      "artifact_sha256": "d045d29b0b5dad9320ef483a8e94c5f6dc05acf6654c688df216526f11bb2853",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0029.json:text",
+      "units_text": "酒がいいです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S008_18",
+      "audio_sha256": "4061f4ec3cfff434f516823f6d3e32c7ac51dc793275a298bb1c78b692879b45",
+      "status": "ok",
+      "text": "鮭がいいです。",
+      "units": [
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "鮭が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "いい",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.2,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "鮭がいいです。",
+      "artifact": "native/0030.json",
+      "artifact_sha256": "07a0bdadf795ea5c1b5216da6a91fd49a4d6ff3e48843ffed5ae194497fa6890",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0030.json:text",
+      "units_text": "鮭がいいです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S008_53",
+      "audio_sha256": "9de3b7245dd811340b5ada878b38a4941a40937e0e2fcd37b7d2e6af92d8ef09",
+      "status": "ok",
+      "text": "古い橋が壊れました。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "古",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "橋",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 0.88,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "壊",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "れ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "古い橋が壊れました。",
+      "artifact": "native/0031.json",
+      "artifact_sha256": "c7f6cc4e129d2530a277ea8629ac5725adaf6eae1ed09a4c98f5bb3cbeb82325",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0031.json:text",
+      "units_text": "古い橋が壊れました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S008_54",
+      "audio_sha256": "0d96edb0e1f929eb43fd3d346832b753704ca9ddea3e562a101060d6bcf70166",
+      "status": "ok",
+      "text": "古い橋が壊れました。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "古",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "橋",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 0.88,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "壊",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "れ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.28,
+          "end": 1.52,
+          "text": "ました。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "古い橋が壊れました。",
+      "artifact": "native/0032.json",
+      "artifact_sha256": "820fdfa3dba2c1986542d455c26ff29862cd8fce03362cd88a73849558ba0ebf",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0032.json:text",
+      "units_text": "古い橋が壊れました。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S009_43",
+      "audio_sha256": "8b2079916c8839bea9b1e65bb1b138b7f1cd2dfc26b867f2ab5fc40639dd614c",
+      "status": "ok",
+      "text": "熱いベーコンですね。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "熱",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "ベ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "ー",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "コ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.36,
+          "text": "ン",
+          "granularity": "token"
+        },
+        {
+          "start": 1.36,
+          "end": 1.52,
+          "text": "ですね。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "熱いベーコンですね。",
+      "artifact": "native/0033.json",
+      "artifact_sha256": "0c699076226cb4337f6c88ec52a8204775d7b07d3fbea0c289d2f20dcb53bd04",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0033.json:text",
+      "units_text": "熱いベーコンですね。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S009_44",
+      "audio_sha256": "a1041b7d13c9ff6a55887e6190f1f7840c257cb40b406fceed2d5e3fb6221192",
+      "status": "ok",
+      "text": "熱いベーコンですね。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.72,
+          "text": "熱",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "い",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 0.96,
+          "text": "ベ",
+          "granularity": "token"
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "ー",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "コ",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ン",
+          "granularity": "token"
+        },
+        {
+          "start": 1.44,
+          "end": 1.6,
+          "text": "ですね。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "熱いベーコンですね。",
+      "artifact": "native/0034.json",
+      "artifact_sha256": "9cab746e86f36757dbce497bb9e2e4e88e0721eb5cc51b7f13f76e16ab808a83",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0034.json:text",
+      "units_text": "熱いベーコンですね。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S009_91",
+      "audio_sha256": "b8e4cfc5d806647ae3498a9701a51d08ea4a62f3714fa8fb4461ddd075773611",
+      "status": "ok",
+      "text": "毎日履く習慣がある。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "毎",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "text": "日履",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.2,
+          "text": "く",
+          "granularity": "token"
+        },
+        {
+          "start": 1.2,
+          "end": 1.68,
+          "text": "習慣",
+          "granularity": "token"
+        },
+        {
+          "start": 1.76,
+          "end": 2,
+          "text": "がある。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "毎日履く習慣がある。",
+      "artifact": "native/0035.json",
+      "artifact_sha256": "a9c3ce01d759597d2fdcebabd5b4cc36bd3736146ac50e2d79c01d52899ec0dd",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0035.json:text",
+      "units_text": "毎日履く習慣がある。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S009_92",
+      "audio_sha256": "006b0e04ebd4d958d489e682096ab54521053161e2a94a42e4e785f9709e13ac",
+      "status": "ok",
+      "text": "毎日吐く習慣がある。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "毎",
+          "granularity": "token"
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "text": "日吐",
+          "granularity": "token"
+        },
+        {
+          "start": 0.88,
+          "end": 1.2,
+          "text": "く",
+          "granularity": "token"
+        },
+        {
+          "start": 1.28,
+          "end": 1.84,
+          "text": "習慣",
+          "granularity": "token"
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "text": "がある。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "毎日吐く習慣がある。",
+      "artifact": "native/0036.json",
+      "artifact_sha256": "16200471e9f8b94284a95f347d5de2f9ffccb286d5e5e98cf6f71a18d01a33b2",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0036.json:text",
+      "units_text": "毎日吐く習慣がある。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S010_31",
+      "audio_sha256": "7d04f1dc3c17360d4ca22dca3d7d90fcd02e3989827a8290fbde8076ecd65afa",
+      "status": "ok",
+      "text": "買えるはずだ。",
+      "units": [
+        {
+          "start": 0.08,
+          "end": 0.48,
+          "text": "買",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "える",
+          "granularity": "token"
+        },
+        {
+          "start": 0.56,
+          "end": 0.71,
+          "text": "は",
+          "granularity": "token"
+        },
+        {
+          "start": 0.71,
+          "end": 0.8,
+          "text": "ず",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "だ。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "買えるはずだ。",
+      "artifact": "native/0037.json",
+      "artifact_sha256": "31847e6a43cc25580074f102e2567b029d87b8c86e8f7cf6355dec048ab840fe",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0037.json:text",
+      "units_text": "買えるはずだ。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S010_32",
+      "audio_sha256": "43c9fc3f2deb9f9d43bddc6f82b06bbe1af5abdd7e3827a609ac22cf4dc3508e",
+      "status": "ok",
+      "text": "帰るはずだ。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "帰",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "は",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "ず",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 0.96,
+          "text": "だ。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "帰るはずだ。",
+      "artifact": "native/0038.json",
+      "artifact_sha256": "5f06e20b8d5f87ca040e271bb946ac0cee01ea298066516b43b902a067ce4827",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0038.json:text",
+      "units_text": "帰るはずだ。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S010_49",
+      "audio_sha256": "66cd414c1267084b1b0fca5000c639d768a6bd9975ab1ebb6a0ef9112b5e6405",
+      "status": "ok",
+      "text": "尾の飴が好きです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "尾",
+          "granularity": "token"
+        },
+        {
+          "start": 0.24,
+          "end": 0.4,
+          "text": "の飴",
+          "granularity": "token"
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "好",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "き",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.36,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "尾の飴が好きです。",
+      "artifact": "native/0039.json",
+      "artifact_sha256": "db71cd5713fcb9b72d65f2d36e7d289f785d3a241efdf9b490abb0b0648702d3",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0039.json:text",
+      "units_text": "尾の飴が好きです。",
+      "normalized_units_cover_text": true
+    },
+    {
+      "id": "JP_S010_50",
+      "audio_sha256": "14a774331e5ead83ee94b7d592da13ffd715ddc49c20101c5242bf5167d7f74b",
+      "status": "ok",
+      "text": "この雨が好きです。",
+      "units": [
+        {
+          "start": 0.24,
+          "end": 0.48,
+          "text": "この",
+          "granularity": "token"
+        },
+        {
+          "start": 0.48,
+          "end": 0.72,
+          "text": "雨",
+          "granularity": "token"
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "が",
+          "granularity": "token"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "好",
+          "granularity": "token"
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "き",
+          "granularity": "token"
+        },
+        {
+          "start": 1.12,
+          "end": 1.36,
+          "text": "です。",
+          "granularity": "token"
+        }
+      ],
+      "asr_status": "ok",
+      "asr_text": "この雨が好きです。",
+      "artifact": "native/0040.json",
+      "artifact_sha256": "acf6c99c4eb6fa0cb7c069b9e72f145678448e898feb1a86d8b72bd105f333a5",
+      "native_stop": "complete",
+      "native_untimed": null,
+      "asr_text_source": "native/0040.json:text",
+      "units_text": "この雨が好きです。",
+      "normalized_units_cover_text": true
+    }
+  ]
+}

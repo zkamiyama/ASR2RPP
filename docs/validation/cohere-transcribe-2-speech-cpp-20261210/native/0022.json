@@ -1,0 +1,1 @@
+{"file":"/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav","text":"箸が長いです。","stop":"complete","languages":["ja"],"segments":[{"start":0.48,"end":1.28,"text":"箸が長いです。"}],"tokens":[{"start":0.48,"end":0.56,"text":"箸が"},{"start":0.56,"end":0.88,"text":"長"},{"start":0.88,"end":0.96,"text":"い"},{"start":0.96,"end":1.28,"text":"です。"}]}

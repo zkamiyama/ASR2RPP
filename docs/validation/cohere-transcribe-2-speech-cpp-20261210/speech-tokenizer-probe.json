@@ -1,0 +1,1034 @@
+{
+  "times_are_synthetic": true,
+  "characters": [
+    {
+      "character": "箸",
+      "direct_ctc_labels": [
+        232,
+        175,
+        185
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE7>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xAE>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xB8>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "牡",
+      "direct_ctc_labels": [
+        232,
+        138,
+        162
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE7>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0x89>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA1>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "蠣",
+      "direct_ctc_labels": [
+        233,
+        161,
+        164
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE8>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA0>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA3>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "飴",
+      "direct_ctc_labels": [
+        234,
+        164,
+        181
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE9>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA3>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xB4>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "鮭",
+      "direct_ctc_labels": [
+        234,
+        175,
+        174
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE9>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xAE>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xAD>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "履",
+      "direct_ctc_labels": [
+        230,
+        178,
+        166
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE5>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xB1>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA5>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "慣",
+      "direct_ctc_labels": [
+        231,
+        134,
+        164
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE6>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0x85>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0xA3>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "character": "吐",
+      "direct_ctc_labels": [
+        230,
+        145,
+        145
+      ],
+      "pieces": [
+        {
+          "piece": "▁",
+          "decoded": "",
+          "labels": []
+        },
+        {
+          "piece": "<0xE5>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0x90>",
+          "decoded": "�",
+          "labels": []
+        },
+        {
+          "piece": "<0x90>",
+          "decoded": "�",
+          "labels": []
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "text": "箸が長いです。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "箸",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "箸",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "箸",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "箸",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "が",
+          "source_text": "が",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12585
+          ]
+        },
+        {
+          "text": "長",
+          "source_text": "長",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": [
+            13208
+          ]
+        },
+        {
+          "text": "い",
+          "source_text": "い",
+          "begin_byte": 9,
+          "end_byte": 12,
+          "labels": [
+            9520
+          ]
+        },
+        {
+          "text": "です",
+          "source_text": "です",
+          "begin_byte": 12,
+          "end_byte": 18,
+          "labels": [
+            972
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 18,
+          "end_byte": 21,
+          "labels": []
+        }
+      ],
+      "timeable_text": "が長いです",
+      "synthetic_display_tokens": [
+        {
+          "text": "箸が",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "長",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "い",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "です。",
+          "start": 1.75,
+          "end": 1.85
+        }
+      ]
+    },
+    {
+      "text": "牡蠣を見ました。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "牡",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "牡",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "牡",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "牡",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "蠣",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "蠣",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "蠣",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": []
+        },
+        {
+          "text": "を",
+          "source_text": "を",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": [
+            12608
+          ]
+        },
+        {
+          "text": "見",
+          "source_text": "見",
+          "begin_byte": 9,
+          "end_byte": 12,
+          "labels": [
+            12843
+          ]
+        },
+        {
+          "text": "ました",
+          "source_text": "ました",
+          "begin_byte": 12,
+          "end_byte": 21,
+          "labels": [
+            2069
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 21,
+          "end_byte": 24,
+          "labels": []
+        }
+      ],
+      "timeable_text": "を見ました",
+      "synthetic_display_tokens": [
+        {
+          "text": "牡蠣を",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "見",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "ました。",
+          "start": 1.5,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "text": "この飴が好きです。",
+      "words": [
+        {
+          "text": "この",
+          "source_text": "この",
+          "begin_byte": 0,
+          "end_byte": 6,
+          "labels": [
+            5941
+          ]
+        },
+        {
+          "text": "�",
+          "source_text": "飴",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "飴",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "飴",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "が",
+          "source_text": "が",
+          "begin_byte": 9,
+          "end_byte": 12,
+          "labels": [
+            12585
+          ]
+        },
+        {
+          "text": "好",
+          "source_text": "好",
+          "begin_byte": 12,
+          "end_byte": 15,
+          "labels": [
+            12901
+          ]
+        },
+        {
+          "text": "き",
+          "source_text": "き",
+          "begin_byte": 15,
+          "end_byte": 18,
+          "labels": [
+            12660
+          ]
+        },
+        {
+          "text": "です",
+          "source_text": "です",
+          "begin_byte": 18,
+          "end_byte": 24,
+          "labels": [
+            972
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 24,
+          "end_byte": 27,
+          "labels": []
+        }
+      ],
+      "timeable_text": "このが好きです",
+      "synthetic_display_tokens": [
+        {
+          "text": "この飴",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "が",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "好",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "き",
+          "start": 1.75,
+          "end": 1.85
+        },
+        {
+          "text": "です。",
+          "start": 2,
+          "end": 2.1
+        }
+      ]
+    },
+    {
+      "text": "鮭がいいです。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "鮭",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "鮭",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "鮭",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "鮭",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "が",
+          "source_text": "が",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12585
+          ]
+        },
+        {
+          "text": "いい",
+          "source_text": "いい",
+          "begin_byte": 6,
+          "end_byte": 12,
+          "labels": [
+            4484
+          ]
+        },
+        {
+          "text": "です",
+          "source_text": "です",
+          "begin_byte": 12,
+          "end_byte": 18,
+          "labels": [
+            972
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 18,
+          "end_byte": 21,
+          "labels": []
+        }
+      ],
+      "timeable_text": "がいいです",
+      "synthetic_display_tokens": [
+        {
+          "text": "鮭が",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "いい",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "です。",
+          "start": 1.5,
+          "end": 1.6
+        }
+      ]
+    },
+    {
+      "text": "毎日履く習慣がある。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "毎",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "毎",
+          "source_text": "毎",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": [
+            14205
+          ]
+        },
+        {
+          "text": "日",
+          "source_text": "日",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12756
+          ]
+        },
+        {
+          "text": "�",
+          "source_text": "履",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "履",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "履",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        },
+        {
+          "text": "く",
+          "source_text": "く",
+          "begin_byte": 9,
+          "end_byte": 12,
+          "labels": [
+            12653
+          ]
+        },
+        {
+          "text": "習",
+          "source_text": "習",
+          "begin_byte": 12,
+          "end_byte": 15,
+          "labels": [
+            14044
+          ]
+        },
+        {
+          "text": "�",
+          "source_text": "慣",
+          "begin_byte": 15,
+          "end_byte": 18,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "慣",
+          "begin_byte": 15,
+          "end_byte": 18,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "慣",
+          "begin_byte": 15,
+          "end_byte": 18,
+          "labels": []
+        },
+        {
+          "text": "がある",
+          "source_text": "がある",
+          "begin_byte": 18,
+          "end_byte": 27,
+          "labels": [
+            7976
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 27,
+          "end_byte": 30,
+          "labels": []
+        }
+      ],
+      "timeable_text": "毎日く習がある",
+      "synthetic_display_tokens": [
+        {
+          "text": "毎",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "日履",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "く",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "習慣",
+          "start": 1.75,
+          "end": 1.85
+        },
+        {
+          "text": "がある。",
+          "start": 2,
+          "end": 2.1
+        }
+      ]
+    },
+    {
+      "text": "吐く。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "吐",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "吐",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "吐",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "�",
+          "source_text": "吐",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "く",
+          "source_text": "く",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12653
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": []
+        }
+      ],
+      "timeable_text": "く",
+      "synthetic_display_tokens": [
+        {
+          "text": "吐く。",
+          "start": 1,
+          "end": 1.1
+        }
+      ]
+    },
+    {
+      "text": "橋が長いです。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "橋",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "橋",
+          "source_text": "橋",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": [
+            14195
+          ]
+        },
+        {
+          "text": "が",
+          "source_text": "が",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12585
+          ]
+        },
+        {
+          "text": "長",
+          "source_text": "長",
+          "begin_byte": 6,
+          "end_byte": 9,
+          "labels": [
+            13208
+          ]
+        },
+        {
+          "text": "い",
+          "source_text": "い",
+          "begin_byte": 9,
+          "end_byte": 12,
+          "labels": [
+            9520
+          ]
+        },
+        {
+          "text": "です",
+          "source_text": "です",
+          "begin_byte": 12,
+          "end_byte": 18,
+          "labels": [
+            972
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 18,
+          "end_byte": 21,
+          "labels": []
+        }
+      ],
+      "timeable_text": "橋が長いです",
+      "synthetic_display_tokens": [
+        {
+          "text": "橋",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "が",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "長",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "い",
+          "start": 1.75,
+          "end": 1.85
+        },
+        {
+          "text": "です。",
+          "start": 2,
+          "end": 2.1
+        }
+      ]
+    },
+    {
+      "text": "酒がいいです。",
+      "words": [
+        {
+          "text": "",
+          "source_text": "酒",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": []
+        },
+        {
+          "text": "酒",
+          "source_text": "酒",
+          "begin_byte": 0,
+          "end_byte": 3,
+          "labels": [
+            14097
+          ]
+        },
+        {
+          "text": "が",
+          "source_text": "が",
+          "begin_byte": 3,
+          "end_byte": 6,
+          "labels": [
+            12585
+          ]
+        },
+        {
+          "text": "いい",
+          "source_text": "いい",
+          "begin_byte": 6,
+          "end_byte": 12,
+          "labels": [
+            4484
+          ]
+        },
+        {
+          "text": "です",
+          "source_text": "です",
+          "begin_byte": 12,
+          "end_byte": 18,
+          "labels": [
+            972
+          ]
+        },
+        {
+          "text": "。",
+          "source_text": "。",
+          "begin_byte": 18,
+          "end_byte": 21,
+          "labels": []
+        }
+      ],
+      "timeable_text": "酒がいいです",
+      "synthetic_display_tokens": [
+        {
+          "text": "酒",
+          "start": 1,
+          "end": 1.1
+        },
+        {
+          "text": "が",
+          "start": 1.25,
+          "end": 1.35
+        },
+        {
+          "text": "いい",
+          "start": 1.5,
+          "end": 1.6
+        },
+        {
+          "text": "です。",
+          "start": 1.75,
+          "end": 1.85
+        }
+      ]
+    }
+  ],
+  "scope": "Unmodified native primitives; verbatim Words method bodies with tokenizer-JSON constructor; verbatim display-token assembly with synthetic times. No acoustic head or neural inference.",
+  "speech_cpp_release_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+  "speech_cpp_main_commit_checked": "2ed21e9e53bf9fe734aecc1266b137e68783e7e4",
+  "source_excerpts_sha256": {
+    "Words_method_bodies": "da09933db17733cca665d3086e6f27a37e005b29e24111f967b096d01c5007be",
+    "Recognizer_time_display_assembly": "8157da73b6925d91157102806e675949d42b10730c7bfc42bd725a0ea2233604"
+  },
+  "inputs": {
+    "hf-tokenizer.json": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+    "hf-alignment-tokenizer.json": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587"
+  },
+  "compile_command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-I/workspace/scratch/8e287b6aa164/investigation/speech-cpp/src/families/cohere-transcribe",
+    "-I/workspace/scratch/8e287b6aa164/investigation/speech-cpp/src/common",
+    "-I/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/common",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/src/families/cohere-transcribe/tokenizer.cpp",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/src/common/utf8.cpp",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/src/common/unicode.cpp",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-cpp/tools/common/json-reader.cpp",
+    "/workspace/scratch/8e287b6aa164/research/speech-cpp-cohere-timestamps/probe_native_tokenizer.cpp",
+    "-o",
+    "/workspace/scratch/8e287b6aa164/research/speech-cpp-cohere-timestamps/probe_native_tokenizer"
+  ],
+  "run_command": [
+    "/workspace/scratch/8e287b6aa164/research/speech-cpp-cohere-timestamps/probe_native_tokenizer",
+    "/workspace/scratch/8e287b6aa164/research/speech-cpp-cohere-timestamps/native-tokenizer-input.json"
+  ]
+}

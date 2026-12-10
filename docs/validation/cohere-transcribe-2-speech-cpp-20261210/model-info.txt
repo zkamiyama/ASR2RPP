@@ -1,0 +1,15 @@
+cohere-transcribe-2.0
+organization   CohereLabs
+basename       cohere-transcribe
+size label     2.1B
+version        v2.0
+license        Apache-2.0
+source         https://huggingface.co/CohereLabs/cohere-transcribe-2.0 at 48365bd792a8542f8a833ee468c261106a9dc80d
+weight type    Q8_0
+architecture   cohere-transcribe, layout 1
+task           recognition at 16000 Hz
+languages      ar, de, el, en, es, fr, it, ja, ko, nl, pl, pt, vi, zh
+options        language         string, default auto, one of ar, de, el, en, es, fr, it, ja, ko, nl, pl, pt, vi, zh (or auto, or a region or script of one); steers
+               timestamps       bool, default false; steers
+               transcript_mode  string, default verbatim, one of verbatim, clean; steers
+size           2.29 GB file, 2.29 GB of weights

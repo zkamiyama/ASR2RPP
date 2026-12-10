@@ -1,0 +1,381 @@
+{
+  "scope": "Text preprocessing on all 40 previously transcribed texts; no audio or time estimation",
+  "records": [
+    {
+      "id": "JP_S001_29",
+      "asr_text": "着るのが嫌だ。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "着るのが嫌だ",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "着るのが嫌だ",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S001_30",
+      "asr_text": "切るのが嫌だ。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "切るのが嫌だ",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "切るのが嫌だ",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S001_81",
+      "asr_text": "時間をかけてきて怒られた。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "時間をかけてきて怒られた",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "時間をかけてきて怒られた",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S001_82",
+      "asr_text": "時間をかけて来て怒られた。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "時間をかけて来て怒られた",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "時間をかけて来て怒られた",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S002_25",
+      "asr_text": "意見と聞きました。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "意見と聞きました",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "意見と聞きました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S002_26",
+      "asr_text": "意見と聞きました。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "意見と聞きました",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "意見と聞きました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S002_79",
+      "asr_text": "そこで買ってほしいです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "そこで買ってほしいです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "そこで買ってほしいです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S002_80",
+      "asr_text": "そこで勝ってほしいです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "そこで勝ってほしいです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "そこで勝ってほしいです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S003_43",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "熱いベーコンですね",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "熱いベーコンですね",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S003_44",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "熱いベーコンですね",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "熱いベーコンですね",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S003_57",
+      "asr_text": "近所の石を探しています。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "近所の石を探しています",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "近所の石を探しています",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S003_58",
+      "asr_text": "近所の医師を探しています。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "近所の医師を探しています",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "近所の医師を探しています",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S004_51",
+      "asr_text": "橋をさわってください。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "橋をさわってください",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "橋をさわってください",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S004_52",
+      "asr_text": "箸をさわってください。",
+      "original_export_status": "error",
+      "official_timing_target_text": "をさわってください",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "箸をさわってください",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S004_65",
+      "asr_text": "最近両親を痛めている。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "最近両親を痛めている",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "最近両親を痛めている",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S004_66",
+      "asr_text": "最近両親を痛めている。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "最近両親を痛めている",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "最近両親を痛めている",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S005_35",
+      "asr_text": "来てください。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "来てください",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "来てください",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S005_36",
+      "asr_text": "来てください。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "来てください",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "来てください",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S005_63",
+      "asr_text": "本屋の酒を出す。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "本屋の酒を出す",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "本屋の酒を出す",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S005_64",
+      "asr_text": "今夜の酒を出す。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "今夜の酒を出す",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "今夜の酒を出す",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S006_07",
+      "asr_text": "足が長いです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "足が長いです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "足が長いです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S006_08",
+      "asr_text": "箸が長いです。",
+      "original_export_status": "error",
+      "official_timing_target_text": "が長いです",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "箸が長いです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S006_89",
+      "asr_text": "かなり暑いようです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "かなり暑いようです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "かなり暑いようです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S006_90",
+      "asr_text": "かなり暑いようです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "かなり暑いようです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "かなり暑いようです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S007_09",
+      "asr_text": "秋を見ました。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "秋を見ました",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "秋を見ました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S007_10",
+      "asr_text": "牡蠣を見ました。",
+      "original_export_status": "error",
+      "official_timing_target_text": "を見ました",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "牡蠣を見ました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S007_49",
+      "asr_text": "この飴が好きです。",
+      "original_export_status": "error",
+      "official_timing_target_text": "このが好きです",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "この飴が好きです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S007_50",
+      "asr_text": "この雨が好きです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "この雨が好きです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "この雨が好きです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S008_17",
+      "asr_text": "酒がいいです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "酒がいいです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "酒がいいです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S008_18",
+      "asr_text": "鮭がいいです。",
+      "original_export_status": "error",
+      "official_timing_target_text": "がいいです",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "鮭がいいです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S008_53",
+      "asr_text": "古い橋が壊れました。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "古い橋が壊れました",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "古い橋が壊れました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S008_54",
+      "asr_text": "古い橋が壊れました。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "古い橋が壊れました",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "古い橋が壊れました",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S009_43",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "熱いベーコンですね",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "熱いベーコンですね",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S009_44",
+      "asr_text": "熱いベーコンですね。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "熱いベーコンですね",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "熱いベーコンですね",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S009_91",
+      "asr_text": "毎日履く習慣がある。",
+      "original_export_status": "error",
+      "official_timing_target_text": "毎日く習がある",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "毎日履く習慣がある",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S009_92",
+      "asr_text": "毎日吐く習慣がある。",
+      "original_export_status": "error",
+      "official_timing_target_text": "毎日く習がある",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "毎日吐く習慣がある",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S010_31",
+      "asr_text": "買えるはずだ。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "買えるはずだ",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "買えるはずだ",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S010_32",
+      "asr_text": "帰るはずだ。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "帰るはずだ",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "帰るはずだ",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S010_49",
+      "asr_text": "尾の飴が好きです。",
+      "original_export_status": "error",
+      "official_timing_target_text": "尾のが好きです",
+      "official_lexical_coverage_ok": false,
+      "grouped_timing_target_text": "尾の飴が好きです",
+      "grouped_lexical_coverage_ok": true
+    },
+    {
+      "id": "JP_S010_50",
+      "asr_text": "この雨が好きです。",
+      "original_export_status": "ok",
+      "official_timing_target_text": "この雨が好きです",
+      "official_lexical_coverage_ok": true,
+      "grouped_timing_target_text": "この雨が好きです",
+      "grouped_lexical_coverage_ok": true
+    }
+  ],
+  "summary": {
+    "count": 40,
+    "official_target_coverage_count": 32,
+    "grouped_target_coverage_count": 40,
+    "failed_ids_match_original_export_failures": true,
+    "failure_ids": [
+      "JP_S004_52",
+      "JP_S006_08",
+      "JP_S007_10",
+      "JP_S007_49",
+      "JP_S008_18",
+      "JP_S009_91",
+      "JP_S009_92",
+      "JP_S010_49"
+    ]
+  }
+}

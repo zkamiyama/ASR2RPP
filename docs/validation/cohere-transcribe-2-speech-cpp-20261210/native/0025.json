@@ -1,0 +1,1 @@
+{"file":"/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_09.wav","text":"秋を見ました。","stop":"complete","languages":["ja"],"segments":[{"start":0.16,"end":0.96,"text":"秋を見ました。"}],"tokens":[{"start":0.16,"end":0.48,"text":"秋"},{"start":0.48,"end":0.56,"text":"を"},{"start":0.56,"end":0.72,"text":"見"},{"start":0.72,"end":0.96,"text":"ました。"}]}
