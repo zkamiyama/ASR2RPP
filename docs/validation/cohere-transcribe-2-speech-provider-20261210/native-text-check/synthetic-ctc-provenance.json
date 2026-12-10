@@ -1,0 +1,48 @@
+{
+  "scope": "Actual compiled Words and Aligner with a generated metadata-only GGUF and synthetic logits; no neural model weights or audio",
+  "check_source": "/workspace/scratch/8e287b6aa164/ASR2RPP/native/speech_alignment_check.cpp",
+  "check_source_sha256": "bab42a324033fafe2a77c42e1e4057146f918db6ac6ac694b2a2ec94d97ee0f4",
+  "positive": {
+    "binary": "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/speech-alignment-check",
+    "sha256": "acff930cb82408c55ddd926bb9dd46731b32bf842cfd2f6b8454e72fdc9b725f",
+    "returncode": 0,
+    "result": {
+      "schema_version": 1,
+      "status": "passed",
+      "word_cases": 20,
+      "ctc_cases": 4,
+      "model_weights": false,
+      "neural_inference": false
+    },
+    "source_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055"
+  },
+  "negative": {
+    "compile": [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-I",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/src/common",
+      "-I",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/src/families",
+      "-I",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/ggml/include",
+      "/workspace/scratch/8e287b6aa164/ASR2RPP/native/speech_alignment_check.cpp",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/build-cpu/libcoheretranscribe.a",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/build-cpu/libspeechcommon.a",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/build-cpu/ggml/src/libggml.a",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/build-cpu/ggml/src/libggml-cpu.a",
+      "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-native-build/speech_cpp/build-cpu/ggml/src/libggml-base.a",
+      "-pthread",
+      "-o",
+      "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/speech-alignment-check-unpatched"
+    ],
+    "run": [
+      "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/speech-alignment-check-unpatched",
+      "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/synthetic-ctc-negative"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Cohere alignment regression: byte fallback must restore 箸\n"
+  }
+}

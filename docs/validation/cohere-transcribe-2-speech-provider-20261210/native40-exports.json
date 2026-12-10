@@ -1,0 +1,5558 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Actual ASR2RPP CLI, built speech_cpp CPU provider, all three export formats; OTIO read back, RPP structure/reference checked, JSON schema/native values/source hashes checked. REAPER application playback not tested.",
+  "command": [
+    "asr2rpp",
+    "run",
+    "<same 40 manifest WAVs>",
+    "--asr",
+    "cohere-transcribe-2",
+    "--asr-device",
+    "cpu",
+    "--threads",
+    "8",
+    "--timing",
+    "native",
+    "--format",
+    "rpp,otio,json",
+    "--output-dir",
+    "<isolated native40 directory>"
+  ],
+  "runtime": {
+    "runtime": "speech_cpp",
+    "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+    "sha256": "911a31c9f5c7f8cc631ab65bc74fc7ec70c6d71cb6a1ab4f018852e406c7fac6",
+    "build": {
+      "repository": "nyosegawa/speech.cpp",
+      "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+      "backend": "cpu",
+      "build_recipe_sha256": "70ff5b2053009456709b5cbe42d3762b0079984e2b4314f20a6c0dc3db244349",
+      "cuda_architectures": null
+    },
+    "requested_device": "cpu"
+  },
+  "model": {
+    "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+    "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+    "files": {
+      "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+        "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+        "size": 2294619296,
+        "retained": true
+      }
+    },
+    "verification": "sha256 (content rechecked at model resolution)"
+  },
+  "model_definition": {
+    "path": "/workspace/scratch/8e287b6aa164/ASR2RPP/models/cohere-transcribe-2.toml",
+    "sha256": "02048e01a55f830fb6ebeba43b3e89ab79753e161a038d645963df1170cd2018"
+  },
+  "summary": {
+    "samples": 40,
+    "rpp_written": 40,
+    "otio_readback": 40,
+    "json_validated": 40,
+    "native_token_text_and_times_preserved": 40,
+    "same_full_asr_text_as_previous_speech": 40,
+    "same_all_token_values_as_previous_speech": 40
+  },
+  "records": [
+    {
+      "id": "JP_S001_29",
+      "source_sha256": "f734f8f92ed16451df0d53e5d52be271feb33995e774f97b355ad575f94bbee8",
+      "asr_text": "着るのが嫌だ。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000000.wav",
+        "text": "着るのが嫌だ。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.28,
+            "text": "着るのが嫌だ。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "着"
+          },
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "る"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "のが"
+          },
+          {
+            "start": 0.8,
+            "end": 1.12,
+            "text": "嫌"
+          },
+          {
+            "start": 1.12,
+            "end": 1.28,
+            "text": "だ。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "着",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "のが",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "嫌",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "だ。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "d70410573757aa76203e1b99eb9deb3aabd5efb36babd2ecfe584a4c871081ab",
+          "bytes": 637
+        },
+        "otio": {
+          "sha256": "70f2225afac7e2f4900eff506749828339c92e7ef41780ad08f92964c99b5403",
+          "bytes": 8446
+        },
+        "json": {
+          "sha256": "d792c3fc3e4d91756852ae7fcabdd500e20ffda8e097ae9610fc46b5c4b7e76a",
+          "bytes": 20286
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S001_30",
+      "source_sha256": "afb2da56c7157c23ef5c90341be306891cbf821254690a1d99773ce3c5e9e7ea",
+      "asr_text": "切るのが嫌だ。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000001.wav",
+        "text": "切るのが嫌だ。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.24,
+            "end": 1.28,
+            "text": "切るのが嫌だ。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.24,
+            "end": 0.48,
+            "text": "切"
+          },
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "る"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "のが"
+          },
+          {
+            "start": 0.8,
+            "end": 1.12,
+            "text": "嫌"
+          },
+          {
+            "start": 1.12,
+            "end": 1.28,
+            "text": "だ。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.24,
+          "end": 0.48,
+          "text": "切",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "のが",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "嫌",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "だ。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "f3abb6baff48ea0671c009f6e87d52232ead4c3b5561f2e418105ab2c75d8226",
+          "bytes": 637
+        },
+        "otio": {
+          "sha256": "963d72b2e3893fc2008100cf96178196c3f3b2ac12eec0ab39b8eed88f77abaa",
+          "bytes": 8438
+        },
+        "json": {
+          "sha256": "e4c18a14829f93c5262aa11bb4e0fd57f86d37c1d076dcee58490139475593fe",
+          "bytes": 20286
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S001_81",
+      "source_sha256": "e3b4a8b08bc3d94a3deb6bc41d77378eef39a8bc4d4f9b8093d2a76a13894623",
+      "asr_text": "時間をかけてきて怒られた。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000002.wav",
+        "text": "時間をかけてきて怒られた。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 2.08,
+            "text": "時間をかけてきて怒られた。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.56,
+            "text": "時間"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "を"
+          },
+          {
+            "start": 0.64,
+            "end": 0.96,
+            "text": "か"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "けて"
+          },
+          {
+            "start": 1.04,
+            "end": 1.2,
+            "text": "き"
+          },
+          {
+            "start": 1.2,
+            "end": 1.36,
+            "text": "て"
+          },
+          {
+            "start": 1.36,
+            "end": 1.76,
+            "text": "怒"
+          },
+          {
+            "start": 1.76,
+            "end": 1.84,
+            "text": "ら"
+          },
+          {
+            "start": 1.84,
+            "end": 2.08,
+            "text": "れた。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.56,
+          "text": "時間",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "か",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "けて",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "き",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.36,
+          "text": "て",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.76,
+          "text": "怒",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.76,
+          "end": 1.84,
+          "text": "ら",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "text": "れた。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "3641499a67e7cfbfd3b126e6948b9b23ef44293cddf53700d45fe57b36875b2c",
+          "bytes": 655
+        },
+        "otio": {
+          "sha256": "e35d3027421b2e1498d8eb1c406320a4f29a7970af4b69ab1bf9d6e03a3154bc",
+          "bytes": 8519
+        },
+        "json": {
+          "sha256": "d74926aee1088c453053f4fb4464ff6a7e4559ac757f33afd93a442ab50a552d",
+          "bytes": 25775
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S001_82",
+      "source_sha256": "a64ee8d7e566bedef2a8719aa484bf8d1b8bdf1f338ebf9fa406426fb73b06ad",
+      "asr_text": "時間をかけて来て怒られた。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000003.wav",
+        "text": "時間をかけて来て怒られた。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 2.01,
+            "text": "時間をかけて来て怒られた。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.56,
+            "text": "時間"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "を"
+          },
+          {
+            "start": 0.64,
+            "end": 0.96,
+            "text": "か"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "けて"
+          },
+          {
+            "start": 1.12,
+            "end": 1.28,
+            "text": "来"
+          },
+          {
+            "start": 1.28,
+            "end": 1.36,
+            "text": "て"
+          },
+          {
+            "start": 1.36,
+            "end": 1.76,
+            "text": "怒"
+          },
+          {
+            "start": 1.76,
+            "end": 1.84,
+            "text": "ら"
+          },
+          {
+            "start": 1.84,
+            "end": 2.01,
+            "text": "れた。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.56,
+          "text": "時間",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "か",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "けて",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "来",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.28,
+          "end": 1.36,
+          "text": "て",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.76,
+          "text": "怒",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.76,
+          "end": 1.84,
+          "text": "ら",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.84,
+          "end": 2.01,
+          "text": "れた。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "3a4ed822208fb812e33197f87e92f56fa521018b0cf37bd026df203a43f676b7",
+          "bytes": 655
+        },
+        "otio": {
+          "sha256": "5acf6cf74f4a055ebd6c01eaf630e007357712e3ad8d27bf34344609f61aec72",
+          "bytes": 8489
+        },
+        "json": {
+          "sha256": "e369ff1f2d8cafef1cbaafecf166a914ba866a9c5c44f4285ad4f7b2fc40e33c",
+          "bytes": 25787
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S002_25",
+      "source_sha256": "402705a9b63fdb8d41711c66c61fdf2a7f09f57d5da9928e1b9a4730d0ab9040",
+      "asr_text": "意見と聞きました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000004.wav",
+        "text": "意見と聞きました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.28,
+            "text": "意見と聞きました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.24,
+            "text": "意"
+          },
+          {
+            "start": 0.24,
+            "end": 0.56,
+            "text": "見"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "と"
+          },
+          {
+            "start": 0.72,
+            "end": 0.96,
+            "text": "聞"
+          },
+          {
+            "start": 0.96,
+            "end": 1.28,
+            "text": "きました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "意",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.24,
+          "end": 0.56,
+          "text": "見",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "と",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "聞",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "きました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "8e35bf3a8c82d767b092a0009a2eb499290e53ede048b4efa4486bd085577a00",
+          "bytes": 643
+        },
+        "otio": {
+          "sha256": "e82971d7fe574bab6d36a80730b0aeb5babf9575c5f18c909e53197dd216c7cd",
+          "bytes": 8458
+        },
+        "json": {
+          "sha256": "fdcb4d8761f9840b6dbf0e15793988fe0217ea0134a687481424594710db0e1f",
+          "bytes": 20370
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S002_26",
+      "source_sha256": "080c3665ef25532a37e0677d28a2d5ba61830f178d4515c1b241a77e0638be8d",
+      "asr_text": "意見と聞きました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000005.wav",
+        "text": "意見と聞きました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.28,
+            "text": "意見と聞きました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.32,
+            "text": "意"
+          },
+          {
+            "start": 0.32,
+            "end": 0.56,
+            "text": "見"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "と"
+          },
+          {
+            "start": 0.72,
+            "end": 1.04,
+            "text": "聞"
+          },
+          {
+            "start": 1.04,
+            "end": 1.28,
+            "text": "きました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.32,
+          "text": "意",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.32,
+          "end": 0.56,
+          "text": "見",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "と",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 1.04,
+          "text": "聞",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.28,
+          "text": "きました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "232ff9b598551c5a562c23c7c1468a016a1549ed387d873dc73b9e42d1092327",
+          "bytes": 643
+        },
+        "otio": {
+          "sha256": "5cf3a8905ebf72ea4817b6a02ea244f2d3f98a4f91a47b1bf2d7202c9503bbd8",
+          "bytes": 8458
+        },
+        "json": {
+          "sha256": "73172537c4b8228ed1d91da0d7e15b9e92b996d559c0fe4a734b1b97b6025ea9",
+          "bytes": 20370
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S002_79",
+      "source_sha256": "a89fa2f57e397c2380c35d2ba90bbb96423c492c828d3db6aa4ac2e8bee3278f",
+      "asr_text": "そこで買ってほしいです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000006.wav",
+        "text": "そこで買ってほしいです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.84,
+            "text": "そこで買ってほしいです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.41,
+            "text": "そ"
+          },
+          {
+            "start": 0.41,
+            "end": 0.48,
+            "text": "こ"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "で"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "買"
+          },
+          {
+            "start": 0.72,
+            "end": 0.96,
+            "text": "って"
+          },
+          {
+            "start": 0.96,
+            "end": 1.03,
+            "text": "ほ"
+          },
+          {
+            "start": 1.36,
+            "end": 1.44,
+            "text": "しい"
+          },
+          {
+            "start": 1.44,
+            "end": 1.84,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.41,
+          "text": "そ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.41,
+          "end": 0.48,
+          "text": "こ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "で",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "買",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "って",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.03,
+          "text": "ほ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.44,
+          "text": "しい",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.44,
+          "end": 1.84,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "cb2a3372646ed3c696d4e501e97a6a769f1e901f82a749ebc9bd1e84b17170ae",
+          "bytes": 652
+        },
+        "otio": {
+          "sha256": "c345f3360efd320e80b373004bfcd6b5b08c865d0461f6dc69a0657018f5c514",
+          "bytes": 8490
+        },
+        "json": {
+          "sha256": "15090edf82da152e9b67c42b820289d32d38230c65a0bb3cf32f00f4e4ed2feb",
+          "bytes": 24436
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S002_80",
+      "source_sha256": "8fbe4657e52a98e76064587d1e4ef18813cfa098ecfe87ee9ff756d44b2882de",
+      "asr_text": "そこで勝ってほしいです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000007.wav",
+        "text": "そこで勝ってほしいです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.08,
+            "end": 1.68,
+            "text": "そこで勝ってほしいです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.08,
+            "end": 0.4,
+            "text": "そ"
+          },
+          {
+            "start": 0.4,
+            "end": 0.48,
+            "text": "こ"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "で"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "勝"
+          },
+          {
+            "start": 0.72,
+            "end": 0.88,
+            "text": "って"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "ほ"
+          },
+          {
+            "start": 0.96,
+            "end": 1.36,
+            "text": "しい"
+          },
+          {
+            "start": 1.36,
+            "end": 1.68,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.08,
+          "end": 0.4,
+          "text": "そ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "text": "こ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "で",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "勝",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "って",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "ほ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.36,
+          "text": "しい",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.68,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "e35da001e6741e999c4673581ec6b3671a3e78766f29d4636ac02343717323e2",
+          "bytes": 651
+        },
+        "otio": {
+          "sha256": "a4abdc31ec4ea40e2372de3ac66036bdaa0b7db8cdb0007d050ad5391a3c4ead",
+          "bytes": 8480
+        },
+        "json": {
+          "sha256": "d0661262a84f12938cb8d9b47c35d823aee7aa9f8a98430975700be214c2866e",
+          "bytes": 24424
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S003_43",
+      "source_sha256": "98327cd2841afe24bf57e7db32875b77ece49f34bad1902ba0287f2fa0990496",
+      "asr_text": "熱いベーコンですね。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000008.wav",
+        "text": "熱いベーコンですね。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "熱いベーコンですね。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.47,
+            "text": "熱"
+          },
+          {
+            "start": 0.47,
+            "end": 0.56,
+            "text": "い"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "ベ"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "ー"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "コ"
+          },
+          {
+            "start": 1.04,
+            "end": 1.2,
+            "text": "ン"
+          },
+          {
+            "start": 1.2,
+            "end": 1.44,
+            "text": "ですね。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.47,
+          "text": "熱",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.47,
+          "end": 0.56,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "ベ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "ー",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "コ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "ン",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ですね。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "2797f2ad6591b56f76534ffa310a19c4140a6aec310dea3def8c20e5ee55f562",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "030f10ad91f88bffa80fcd9df6bd32790a39245e584196cf5b15791f9b40d608",
+          "bytes": 8454
+        },
+        "json": {
+          "sha256": "4d4b56a7175e0ddc2912c4628287c3a57b9fa13c5a795315a95356c2741f88cc",
+          "bytes": 23012
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S003_44",
+      "source_sha256": "070654815da4acab616b6bcfe8e28b50c7ca5ac78ed8f782f1a8ee05b04e64e1",
+      "asr_text": "熱いベーコンですね。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000009.wav",
+        "text": "熱いベーコンですね。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "熱いベーコンですね。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "熱"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "い"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "ベ"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "ー"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "コ"
+          },
+          {
+            "start": 1.04,
+            "end": 1.2,
+            "text": "ン"
+          },
+          {
+            "start": 1.2,
+            "end": 1.44,
+            "text": "ですね。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "熱",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "ベ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "ー",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "コ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "ン",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ですね。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "2381e3f4a2254b53cd43849145dfbb7d27c1d3631461373578d1a2be6b392b43",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "6a8f3f5cd302b28b146eca731344a1da18c9092e9cd8e43972e4b09193e4e40d",
+          "bytes": 8454
+        },
+        "json": {
+          "sha256": "274f272f2e3b2972446180faf4d19dcd47a688b20b706961e038819a21bd2b1d",
+          "bytes": 23012
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S003_57",
+      "source_sha256": "11aaf3326fe0251fbd3fbbfe3405f0a020884f746e8a2907e1fb09657cb0cdb8",
+      "asr_text": "近所の石を探しています。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000010.wav",
+        "text": "近所の石を探しています。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.56,
+            "end": 2.24,
+            "text": "近所の石を探しています。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.56,
+            "end": 0.96,
+            "text": "近"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "所"
+          },
+          {
+            "start": 1.04,
+            "end": 1.12,
+            "text": "の"
+          },
+          {
+            "start": 1.12,
+            "end": 1.28,
+            "text": "石"
+          },
+          {
+            "start": 1.36,
+            "end": 1.44,
+            "text": "を"
+          },
+          {
+            "start": 1.44,
+            "end": 1.76,
+            "text": "探"
+          },
+          {
+            "start": 1.92,
+            "end": 2.24,
+            "text": "しています。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.56,
+          "end": 0.96,
+          "text": "近",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "所",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "の",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "石",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.44,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.44,
+          "end": 1.76,
+          "text": "探",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.92,
+          "end": 2.24,
+          "text": "しています。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "bd276ebd7c1d9b136a2e0e84eb56113bb4f90e6cb327e3826a7d5345217bb4f3",
+          "bytes": 652
+        },
+        "otio": {
+          "sha256": "aaa1b6c03f342aaf000aa488255f113061df1b369f0ee2e1a5a6fbd1760635c8",
+          "bytes": 8517
+        },
+        "json": {
+          "sha256": "2f03a642db920b1a8a922086cd452c4b1ec56668d78372156bc13e44c85b2021",
+          "bytes": 23122
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S003_58",
+      "source_sha256": "c12aa2d965f5ae0202bcd868164c49c3e0f1d21ab5ec07fc1332cb57c90e4e31",
+      "asr_text": "近所の医師を探しています。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000011.wav",
+        "text": "近所の医師を探しています。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.69,
+            "text": "近所の医師を探しています。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.39,
+            "text": "近"
+          },
+          {
+            "start": 0.39,
+            "end": 0.48,
+            "text": "所"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "の"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "医"
+          },
+          {
+            "start": 0.64,
+            "end": 0.88,
+            "text": "師"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "を"
+          },
+          {
+            "start": 0.96,
+            "end": 1.36,
+            "text": "探"
+          },
+          {
+            "start": 1.36,
+            "end": 1.69,
+            "text": "しています。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.39,
+          "text": "近",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.39,
+          "end": 0.48,
+          "text": "所",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "の",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "医",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "師",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.36,
+          "text": "探",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.69,
+          "text": "しています。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "3a4003fe138157fe1ffa75ed7231b319af329d2d22a6304b1e6d298ac0e83b7d",
+          "bytes": 655
+        },
+        "otio": {
+          "sha256": "199cb237447ab6ee1403350eaa677597566db59d7c6d0e502d1c8f6caf1c1929",
+          "bytes": 8472
+        },
+        "json": {
+          "sha256": "f7362780b8ddb23c67bb746a8b7943673561f532dd15e66b814ee24efef7cf90",
+          "bytes": 24458
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S004_51",
+      "source_sha256": "82a5971bba88454ee55ce1b50404006af6c5d18819b6e485439fbefaa4f36f6b",
+      "asr_text": "橋をさわってください。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000012.wav",
+        "text": "橋をさわってください。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.52,
+            "text": "橋をさわってください。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "橋"
+          },
+          {
+            "start": 0.4,
+            "end": 0.48,
+            "text": "を"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "さ"
+          },
+          {
+            "start": 0.56,
+            "end": 0.8,
+            "text": "わ"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "って"
+          },
+          {
+            "start": 1.04,
+            "end": 1.52,
+            "text": "ください。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "橋",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "さ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "わ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "って",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.52,
+          "text": "ください。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "bc40882745a2f596030477d51bb9b0069386557cd3989a02601cd6c14d745a84",
+          "bytes": 649
+        },
+        "otio": {
+          "sha256": "151365c137624cc2308010b090dc70f487a0454345be5513d676e605b16a85d4",
+          "bytes": 8470
+        },
+        "json": {
+          "sha256": "638723cbe0fb54e8ebe7243a26fa66de813fda353498525873b52d2ef1104f52",
+          "bytes": 21734
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S004_52",
+      "source_sha256": "8ea527c1419a091f625bb7b174e59b1c424d9b6686e947d330f062b4b29519aa",
+      "asr_text": "箸をさわってください。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000013.wav",
+        "text": "箸をさわってください。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 1.52,
+            "text": "箸をさわってください。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "箸を"
+          },
+          {
+            "start": 0.56,
+            "end": 0.8,
+            "text": "さ"
+          },
+          {
+            "start": 0.8,
+            "end": 0.87,
+            "text": "わ"
+          },
+          {
+            "start": 0.88,
+            "end": 1.04,
+            "text": "って"
+          },
+          {
+            "start": 1.04,
+            "end": 1.52,
+            "text": "ください。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "さ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 0.87,
+          "text": "わ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.04,
+          "text": "って",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.52,
+          "text": "ください。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "0199c3cb3cb1ea662805797490a823fecbb1fbd9141c4427660841e97cfb2ede",
+          "bytes": 649
+        },
+        "otio": {
+          "sha256": "3256c7c4b26eb8e7336f8f98e8380c8ce299ac8e244fa6abdcecff440ac15337",
+          "bytes": 8462
+        },
+        "json": {
+          "sha256": "c6fe875b9e54cbb82ca29d6a6f8eedb64a71336ff3f42668564455d7eacb944d",
+          "bytes": 20430
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S004_65",
+      "source_sha256": "cf830e6c936dc135010842a1c8387c895ba7c518424bfdf36087d4d8f4b613d5",
+      "asr_text": "最近両親を痛めている。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000014.wav",
+        "text": "最近両親を痛めている。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.08,
+            "end": 1.92,
+            "text": "最近両親を痛めている。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.08,
+            "end": 0.4,
+            "text": "最"
+          },
+          {
+            "start": 0.4,
+            "end": 0.64,
+            "text": "近"
+          },
+          {
+            "start": 0.64,
+            "end": 0.88,
+            "text": "両"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "親"
+          },
+          {
+            "start": 1.12,
+            "end": 1.2,
+            "text": "を"
+          },
+          {
+            "start": 1.2,
+            "end": 1.52,
+            "text": "痛"
+          },
+          {
+            "start": 1.52,
+            "end": 1.6,
+            "text": "めて"
+          },
+          {
+            "start": 1.68,
+            "end": 1.92,
+            "text": "いる。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.08,
+          "end": 0.4,
+          "text": "最",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.64,
+          "text": "近",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "両",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "親",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.52,
+          "text": "痛",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.52,
+          "end": 1.6,
+          "text": "めて",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.68,
+          "end": 1.92,
+          "text": "いる。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "f8c3607b1c11e2064363de16332c928c8d2f9fe1abdc6788dd2ff75094bfbaaa",
+          "bytes": 649
+        },
+        "otio": {
+          "sha256": "e3c4f229e87a051b77e9e8342cefd071019542b50be35fb155298f11948504dd",
+          "bytes": 8474
+        },
+        "json": {
+          "sha256": "b8dfb3ded9891e311a8a817e3b6f68f952e5326ae342e452e6bf9cbcf486f2b9",
+          "bytes": 24370
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S004_66",
+      "source_sha256": "7680ae34aa6476ebc3fa8ee44c981467a8b4d5c5c9634554eaf826f2f224d684",
+      "asr_text": "最近両親を痛めている。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-mbcuqf0l/asr-input/q000015.wav",
+        "text": "最近両親を痛めている。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.84,
+            "text": "最近両親を痛めている。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "最"
+          },
+          {
+            "start": 0.4,
+            "end": 0.64,
+            "text": "近"
+          },
+          {
+            "start": 0.64,
+            "end": 0.88,
+            "text": "両"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "親"
+          },
+          {
+            "start": 1.12,
+            "end": 1.2,
+            "text": "を"
+          },
+          {
+            "start": 1.2,
+            "end": 1.52,
+            "text": "痛"
+          },
+          {
+            "start": 1.52,
+            "end": 1.6,
+            "text": "めて"
+          },
+          {
+            "start": 1.6,
+            "end": 1.84,
+            "text": "いる。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "最",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.64,
+          "text": "近",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "両",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "親",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.52,
+          "text": "痛",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.52,
+          "end": 1.6,
+          "text": "めて",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.6,
+          "end": 1.84,
+          "text": "いる。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "d076bc029be712e14328612220cd8ed4822856a7e5a3336323348a31692347ba",
+          "bytes": 649
+        },
+        "otio": {
+          "sha256": "7c542c69c3f318bd9253fb9dd29daeb3ce85a4420958047e866ce4756de3c2c1",
+          "bytes": 8484
+        },
+        "json": {
+          "sha256": "40675b5c34bf5608dfe9e7012689f25f7496248c8a9f5d0bbee0c18c754953a8",
+          "bytes": 24364
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S005_35",
+      "source_sha256": "1d7ff4970ce76354a3830f27d7f2bd244f875d585714d9c95c9eca54a98fdb05",
+      "asr_text": "来てください。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000016.wav",
+        "text": "来てください。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0,
+            "end": 0.8,
+            "text": "来てください。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0,
+            "end": 0.16,
+            "text": "来"
+          },
+          {
+            "start": 0.16,
+            "end": 0.24,
+            "text": "て"
+          },
+          {
+            "start": 0.24,
+            "end": 0.8,
+            "text": "ください。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.0,
+          "end": 0.16,
+          "text": "来",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "て",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.24,
+          "end": 0.8,
+          "text": "ください。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "aa1152da483d127897e5b7d6194d1affb22d49a041ecd564bc66ef12cfed42db",
+          "bytes": 630
+        },
+        "otio": {
+          "sha256": "471b8d37512cc0a8efd7040f362596e6a1936eb9dd853227c7b10335e8e6c864",
+          "bytes": 7509
+        },
+        "json": {
+          "sha256": "df608ee2b67002288a46899eb52e81a896b2d410a700138585853a7e3e9453c6",
+          "bytes": 17638
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S005_36",
+      "source_sha256": "c1d4dc043e935476d78d96526a9286289f0d42877092bc83d8dc2149e73fb4da",
+      "asr_text": "来てください。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000017.wav",
+        "text": "来てください。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 0.96,
+            "text": "来てください。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.32,
+            "text": "来"
+          },
+          {
+            "start": 0.32,
+            "end": 0.4,
+            "text": "て"
+          },
+          {
+            "start": 0.4,
+            "end": 0.96,
+            "text": "ください。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.32,
+          "text": "来",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.32,
+          "end": 0.4,
+          "text": "て",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.96,
+          "text": "ください。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "f0c6500206c0be6a03d806ef75f1aa0c2465502ed4e99b0385b7c1edc5dbd3b3",
+          "bytes": 636
+        },
+        "otio": {
+          "sha256": "6f9fee9241ea373468ea4de4a265971c23d880c7fac964e5949e80e6160b38f3",
+          "bytes": 8480
+        },
+        "json": {
+          "sha256": "90eca56eee6f68100ec95a2b68cab2168e8d69f47582164487e7888c44f0f6af",
+          "bytes": 17671
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S005_63",
+      "source_sha256": "46febc7a9a875a6d59a6c466d666f47018b9f35d90b76100bc43b7cee844cf1e",
+      "asr_text": "本屋の酒を出す。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000018.wav",
+        "text": "本屋の酒を出す。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "本屋の酒を出す。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "本"
+          },
+          {
+            "start": 0.4,
+            "end": 0.56,
+            "text": "屋"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "の"
+          },
+          {
+            "start": 0.64,
+            "end": 0.96,
+            "text": "酒"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "を"
+          },
+          {
+            "start": 1.04,
+            "end": 1.12,
+            "text": "出"
+          },
+          {
+            "start": 1.12,
+            "end": 1.44,
+            "text": "す。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "本",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.56,
+          "text": "屋",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "の",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "酒",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "出",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "す。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "276e3bb48e8eb1b10e1e348288d04085b07b8bdd35fded46adb250e6d75e13fc",
+          "bytes": 640
+        },
+        "otio": {
+          "sha256": "acda7d02ebd8526cc8f2a2a45520a35a07533a2e738d12372839965b619185d7",
+          "bytes": 8442
+        },
+        "json": {
+          "sha256": "7fae95a79502a275ff82274f4ff92c2f18088d75740ee08468248d271e1bdb93",
+          "bytes": 22952
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S005_64",
+      "source_sha256": "aba141d8d94fcefa9b5f87326cbdcd1c02b9f26b914980c4d66cea56c16d755d",
+      "asr_text": "今夜の酒を出す。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000019.wav",
+        "text": "今夜の酒を出す。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "今夜の酒を出す。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "今"
+          },
+          {
+            "start": 0.4,
+            "end": 0.56,
+            "text": "夜"
+          },
+          {
+            "start": 0.56,
+            "end": 0.64,
+            "text": "の"
+          },
+          {
+            "start": 0.64,
+            "end": 0.96,
+            "text": "酒"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "を"
+          },
+          {
+            "start": 1.04,
+            "end": 1.12,
+            "text": "出"
+          },
+          {
+            "start": 1.12,
+            "end": 1.44,
+            "text": "す。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "今",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.56,
+          "text": "夜",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.64,
+          "text": "の",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.96,
+          "text": "酒",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "出",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "す。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "f3d7a4b4a624ba6ebe7a3dabab20b3793ee3f8a47aa4dc97b38f2d752dfef2e0",
+          "bytes": 640
+        },
+        "otio": {
+          "sha256": "4bedb69299c04fb0283ea97a9280f4c2bd0f300ff449da686ab617d6d0e119a2",
+          "bytes": 8442
+        },
+        "json": {
+          "sha256": "7760ba8b753839f8bb998e760ac7560d7af79e0fb866fd672fd27d38e0f18675",
+          "bytes": 22952
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S006_07",
+      "source_sha256": "56fc9a33c90cd891ecb3af13aaeb1f12f5a314b4e1f59e669ae3b7b7da4c263a",
+      "asr_text": "足が長いです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000020.wav",
+        "text": "足が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.28,
+            "text": "足が長いです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "足"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "が"
+          },
+          {
+            "start": 0.56,
+            "end": 0.63,
+            "text": "長"
+          },
+          {
+            "start": 0.63,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.28,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "足",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.63,
+          "text": "長",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.63,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "4ed92954ededbaa0fb5ba61e0075b48153079822bd42a045f3cc059a0a5ffe96",
+          "bytes": 637
+        },
+        "otio": {
+          "sha256": "a71c06a08eb559452b5e0c1e122fc6e636a27975306d643d7f30c224eba76ca4",
+          "bytes": 8446
+        },
+        "json": {
+          "sha256": "1faf4d7894255ab6a5c0b79073afe3dbed497d93577a2fa5cbc79ecae063a6be",
+          "bytes": 20298
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S006_08",
+      "source_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "asr_text": "箸が長いです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000021.wav",
+        "text": "箸が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 1.28,
+            "text": "箸が長いです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "箸が"
+          },
+          {
+            "start": 0.56,
+            "end": 0.88,
+            "text": "長"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.28,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "箸が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "4fb357c045926566365b21f9aeba5fd3bdefb64ceeaeb6f085edc7e6aa7028fa",
+          "bytes": 636
+        },
+        "otio": {
+          "sha256": "5647a707eda0b238db0153a21d4b085924b2822468df8ca36766e81b76866693",
+          "bytes": 8467
+        },
+        "json": {
+          "sha256": "504e5b6615a4b906ccea7361e362f1a2da63870b76079f578efddcfb92eefd32",
+          "bytes": 18982
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S006_89",
+      "source_sha256": "b0c3ee226dc73baf6a40bd617021b782b2cf26f092c8285c9d43b69ec3227ba0",
+      "asr_text": "かなり暑いようです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000022.wav",
+        "text": "かなり暑いようです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "かなり暑いようです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "かな"
+          },
+          {
+            "start": 0.48,
+            "end": 0.55,
+            "text": "り"
+          },
+          {
+            "start": 0.55,
+            "end": 0.88,
+            "text": "暑"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.12,
+            "text": "よう"
+          },
+          {
+            "start": 1.12,
+            "end": 1.44,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "かな",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.55,
+          "text": "り",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.55,
+          "end": 0.88,
+          "text": "暑",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.12,
+          "text": "よう",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "ea27eac31aa1f418d43cea25d689d62bb61475d6d2d8fc81073242465965a9ba",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "13d9e47bc7b24929c465c35322c09daaf6fb9041530290c1d8aa14e0e057c639",
+          "bytes": 8454
+        },
+        "json": {
+          "sha256": "e8807ab4e608b978e694833d5b7ab17a132aeed957e3b9ef94ffbe180deb20b1",
+          "bytes": 21722
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S006_90",
+      "source_sha256": "d10b080c038a6482a431ad1b12b4bc4a221f745c03ed3a2293ff6faa1bf13494",
+      "asr_text": "かなり暑いようです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000023.wav",
+        "text": "かなり暑いようです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.36,
+            "text": "かなり暑いようです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "かな"
+          },
+          {
+            "start": 0.48,
+            "end": 0.55,
+            "text": "り"
+          },
+          {
+            "start": 0.55,
+            "end": 0.88,
+            "text": "暑"
+          },
+          {
+            "start": 0.88,
+            "end": 0.96,
+            "text": "い"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "よう"
+          },
+          {
+            "start": 1.04,
+            "end": 1.36,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "かな",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.55,
+          "text": "り",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.55,
+          "end": 0.88,
+          "text": "暑",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 0.96,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "よう",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.36,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "ac0fcd8bf775817e8b9cb9f87b057919cc464b43c945fc8510d3d7454dcca8b1",
+          "bytes": 644
+        },
+        "otio": {
+          "sha256": "dfff153a8e278bae5b8ee12553bd221242179486cc1e6f89154ae93e61aa5eaf",
+          "bytes": 8477
+        },
+        "json": {
+          "sha256": "90429626c9bea024dd58e21d44050120ebbe169f3470be073ea17320334776d5",
+          "bytes": 21731
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S007_09",
+      "source_sha256": "717e1175db45a2e1a140000d89ef6440a3f823f19bc1cbdc26136061e16095d0",
+      "asr_text": "秋を見ました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000024.wav",
+        "text": "秋を見ました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 0.96,
+            "text": "秋を見ました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "秋"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "を"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "見"
+          },
+          {
+            "start": 0.72,
+            "end": 0.96,
+            "text": "ました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "秋",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "見",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "ました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "0d34883577cbb4499a29c11b23f2f7ffe1ab5744a39b5b8d3338b107c60a8550",
+          "bytes": 636
+        },
+        "otio": {
+          "sha256": "64dc549a5b18f2b528e829535916bb4e53b1f97615e54b1728825348431b272b",
+          "bytes": 8450
+        },
+        "json": {
+          "sha256": "f9d448dc97d1e1979d3706bdefb291c635a5eb6dd886b17deb886be5e6308afa",
+          "bytes": 18997
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S007_10",
+      "source_sha256": "63f88c9ae89755182aa9144fd44ef8e7e766578a65ac4a6aa3b162fed0ff896e",
+      "asr_text": "牡蠣を見ました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000025.wav",
+        "text": "牡蠣を見ました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 0.96,
+            "text": "牡蠣を見ました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "牡蠣を"
+          },
+          {
+            "start": 0.56,
+            "end": 0.72,
+            "text": "見"
+          },
+          {
+            "start": 0.72,
+            "end": 0.96,
+            "text": "ました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "牡蠣を",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.72,
+          "text": "見",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "text": "ました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "fe96b5ba9dcf82740822c2f6e84926dda53c5e722e1aa64e163e3a6b6a560c97",
+          "bytes": 640
+        },
+        "otio": {
+          "sha256": "adedc23fd05a6cf90329031be2a68a54ffd0e4bfcc126cc13a06b04cd1513406",
+          "bytes": 8444
+        },
+        "json": {
+          "sha256": "6e5d2bf6f5d589ca5f10da09d06c5a0dbf37cb0b27d1dc2477f7f2452dcdb5ba",
+          "bytes": 17705
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S007_49",
+      "source_sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df",
+      "asr_text": "この飴が好きです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000026.wav",
+        "text": "この飴が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.43,
+            "text": "この飴が好きです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "この飴"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "が"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "好"
+          },
+          {
+            "start": 1.04,
+            "end": 1.11,
+            "text": "き"
+          },
+          {
+            "start": 1.11,
+            "end": 1.43,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "この飴",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "好",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.11,
+          "text": "き",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.11,
+          "end": 1.43,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "8ca430b0a450cafe402610cd697efc98f47f746091d29489f12eb992a9d206cc",
+          "bytes": 643
+        },
+        "otio": {
+          "sha256": "432c3130461caa605d681282195f5903ea8d0297a64656dde4e9817de2b82436",
+          "bytes": 8448
+        },
+        "json": {
+          "sha256": "9d0f6c694728396cf41c7f9e3e5aa6c9ed8d8f60777d3246a57ef704412c484e",
+          "bytes": 20352
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S007_50",
+      "source_sha256": "7cf4cb2ca6c98880417166f49a94ff8e42eddc90508dbabccb41348cc6b77118",
+      "asr_text": "この雨が好きです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000027.wav",
+        "text": "この雨が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.36,
+            "text": "この雨が好きです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "この"
+          },
+          {
+            "start": 0.48,
+            "end": 0.72,
+            "text": "雨"
+          },
+          {
+            "start": 0.72,
+            "end": 0.88,
+            "text": "が"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "好"
+          },
+          {
+            "start": 1.12,
+            "end": 1.2,
+            "text": "き"
+          },
+          {
+            "start": 1.2,
+            "end": 1.36,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "この",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.72,
+          "text": "雨",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "好",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "き",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.36,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "fc567b885b8db457e8e725322c7cf4f4982329e20067862fcca8a7fcafa6dc17",
+          "bytes": 642
+        },
+        "otio": {
+          "sha256": "ef659ab29383025d2d92c0778f3dd50ef8c1c4ad2215d5bbad2bd8d8f426cded",
+          "bytes": 8472
+        },
+        "json": {
+          "sha256": "8020314be9746c0634c05dc519528d19cd176b0a6824587ccaa0e6f39f031afc",
+          "bytes": 21682
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S008_17",
+      "source_sha256": "16c34bd4881615f67ddce0bbc4d023b6ad3c040efd8deb313262ca0daa67cf7e",
+      "asr_text": "酒がいいです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000028.wav",
+        "text": "酒がいいです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.12,
+            "text": "酒がいいです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "酒"
+          },
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "が"
+          },
+          {
+            "start": 0.64,
+            "end": 0.8,
+            "text": "いい"
+          },
+          {
+            "start": 0.8,
+            "end": 1.12,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "酒",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "いい",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.12,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "8b55b66791512a6065e8729e942985cdc7c316691986f2bd3c20e68cd8d74508",
+          "bytes": 636
+        },
+        "otio": {
+          "sha256": "544005f619594aa869743682c7eac1b6e3574171b69d3b743378c1f19dd18e87",
+          "bytes": 8449
+        },
+        "json": {
+          "sha256": "9482359fb2da30efac614def4447a39596381f0ac0c3797c7dab9ebc2ae165ff",
+          "bytes": 18980
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S008_18",
+      "source_sha256": "4061f4ec3cfff434f516823f6d3e32c7ac51dc793275a298bb1c78b692879b45",
+      "asr_text": "鮭がいいです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000029.wav",
+        "text": "鮭がいいです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.48,
+            "end": 1.2,
+            "text": "鮭がいいです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "鮭が"
+          },
+          {
+            "start": 0.64,
+            "end": 0.88,
+            "text": "いい"
+          },
+          {
+            "start": 0.88,
+            "end": 1.2,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "鮭が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.88,
+          "text": "いい",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.2,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "c49f98102b07e12d4aad584269f338e917799c6b35d1314cb86123a94ccecda7",
+          "bytes": 637
+        },
+        "otio": {
+          "sha256": "70a20cdd1d174af3df08d515522d0e3a2e552a9353c163e5cc37e7007b9705af",
+          "bytes": 8438
+        },
+        "json": {
+          "sha256": "df3d33ccfe01cda1bfc709b5357c43581ed9baf75117d3ba81ce5cbe9102b62f",
+          "bytes": 17660
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S008_53",
+      "source_sha256": "9de3b7245dd811340b5ada878b38a4941a40937e0e2fcd37b7d2e6af92d8ef09",
+      "asr_text": "古い橋が壊れました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000030.wav",
+        "text": "古い橋が壊れました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.44,
+            "text": "古い橋が壊れました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "古"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "い"
+          },
+          {
+            "start": 0.56,
+            "end": 0.8,
+            "text": "橋"
+          },
+          {
+            "start": 0.8,
+            "end": 0.88,
+            "text": "が"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "壊"
+          },
+          {
+            "start": 1.12,
+            "end": 1.2,
+            "text": "れ"
+          },
+          {
+            "start": 1.2,
+            "end": 1.44,
+            "text": "ました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "古",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "橋",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 0.88,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "壊",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.2,
+          "text": "れ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "4918bcb87494fb848cf91743f157008e0ec1c55084fac8c6a0129de2b3726ff5",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "bfd891e9fb9e949ebc547e27b91a00e08aaa520ac6827c40c4404ac44d1e5dd1",
+          "bytes": 8454
+        },
+        "json": {
+          "sha256": "c40165677944898e9a4e70993b9cd6d5f5b419f1824b05f404fd847b6c51c5d1",
+          "bytes": 23012
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S008_54",
+      "source_sha256": "0d96edb0e1f929eb43fd3d346832b753704ca9ddea3e562a101060d6bcf70166",
+      "asr_text": "古い橋が壊れました。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-4yitun2_/asr-input/q000031.wav",
+        "text": "古い橋が壊れました。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.52,
+            "text": "古い橋が壊れました。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "古"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "い"
+          },
+          {
+            "start": 0.56,
+            "end": 0.8,
+            "text": "橋"
+          },
+          {
+            "start": 0.8,
+            "end": 0.88,
+            "text": "が"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "壊"
+          },
+          {
+            "start": 1.12,
+            "end": 1.28,
+            "text": "れ"
+          },
+          {
+            "start": 1.28,
+            "end": 1.52,
+            "text": "ました。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "古",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "text": "橋",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 0.88,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "壊",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.28,
+          "text": "れ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.28,
+          "end": 1.52,
+          "text": "ました。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "a6993f2dc86fd90645899fb375bd638220ce91090b824ea46519a3a3a4e5b79d",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "10e857da8f8e6f20e6ff8ad49f30956140ecd1022bfae1bf9f98bc28f2794be3",
+          "bytes": 8464
+        },
+        "json": {
+          "sha256": "0036773cefeefd34dc66be3da8a619feb785f36e7880a875b1ea72bdb4bffee7",
+          "bytes": 23024
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S009_43",
+      "source_sha256": "8b2079916c8839bea9b1e65bb1b138b7f1cd2dfc26b867f2ab5fc40639dd614c",
+      "asr_text": "熱いベーコンですね。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000032.wav",
+        "text": "熱いベーコンですね。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.52,
+            "text": "熱いベーコンですね。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "熱"
+          },
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "い"
+          },
+          {
+            "start": 0.64,
+            "end": 0.72,
+            "text": "ベ"
+          },
+          {
+            "start": 0.72,
+            "end": 0.88,
+            "text": "ー"
+          },
+          {
+            "start": 0.88,
+            "end": 1.12,
+            "text": "コ"
+          },
+          {
+            "start": 1.12,
+            "end": 1.36,
+            "text": "ン"
+          },
+          {
+            "start": 1.36,
+            "end": 1.52,
+            "text": "ですね。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "熱",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "ベ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.88,
+          "text": "ー",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.12,
+          "text": "コ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.36,
+          "text": "ン",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.36,
+          "end": 1.52,
+          "text": "ですね。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "92b8ec38aca1d368d54165756214011d1e90076517107e258d45d0ee068fcd1b",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "48a3818ca9a4ee94f037fca0eacfb505d6021432eb304bcb868ef75059b76bf8",
+          "bytes": 8464
+        },
+        "json": {
+          "sha256": "b033bb10ce9b06c9bd23c68bbb772220f0f9787b3488e51132f8df429d21bdf1",
+          "bytes": 23036
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S009_44",
+      "source_sha256": "a1041b7d13c9ff6a55887e6190f1f7840c257cb40b406fceed2d5e3fb6221192",
+      "asr_text": "熱いベーコンですね。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000033.wav",
+        "text": "熱いベーコンですね。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.6,
+            "text": "熱いベーコンですね。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.72,
+            "text": "熱"
+          },
+          {
+            "start": 0.72,
+            "end": 0.8,
+            "text": "い"
+          },
+          {
+            "start": 0.8,
+            "end": 0.96,
+            "text": "ベ"
+          },
+          {
+            "start": 0.96,
+            "end": 1.04,
+            "text": "ー"
+          },
+          {
+            "start": 1.04,
+            "end": 1.2,
+            "text": "コ"
+          },
+          {
+            "start": 1.2,
+            "end": 1.44,
+            "text": "ン"
+          },
+          {
+            "start": 1.44,
+            "end": 1.6,
+            "text": "ですね。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.72,
+          "text": "熱",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "い",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 0.96,
+          "text": "ベ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.96,
+          "end": 1.04,
+          "text": "ー",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.2,
+          "text": "コ",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.44,
+          "text": "ン",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.44,
+          "end": 1.6,
+          "text": "ですね。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "a86a53697a3975ad9bd44829fd79f2290f4ce1ae3239f7d3beca1b5e96314af2",
+          "bytes": 645
+        },
+        "otio": {
+          "sha256": "c1519662be42210f6d10f4c5791cb3bdb823958a84d042aa5974f43b109e3575",
+          "bytes": 8477
+        },
+        "json": {
+          "sha256": "52e34999409523a96671d755231be2dcf43999ef1cae2d2880a6f4dc9ccd9fb3",
+          "bytes": 23012
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S009_91",
+      "source_sha256": "b8e4cfc5d806647ae3498a9701a51d08ea4a62f3714fa8fb4461ddd075773611",
+      "asr_text": "毎日履く習慣がある。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000034.wav",
+        "text": "毎日履く習慣がある。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 2,
+            "text": "毎日履く習慣がある。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "毎"
+          },
+          {
+            "start": 0.4,
+            "end": 0.72,
+            "text": "日履"
+          },
+          {
+            "start": 0.8,
+            "end": 1.2,
+            "text": "く"
+          },
+          {
+            "start": 1.2,
+            "end": 1.68,
+            "text": "習慣"
+          },
+          {
+            "start": 1.76,
+            "end": 2,
+            "text": "がある。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "毎",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "text": "日履",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.2,
+          "text": "く",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.2,
+          "end": 1.68,
+          "text": "習慣",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.76,
+          "end": 2,
+          "text": "がある。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "df1c474098b1e7ebcd534f215946f08d313acfde75717d6cbdeec06a311366b0",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "91838e3c124bd0fe8dfbcdefb67a348964556eaa78dfc75a80e752d88b580d9c",
+          "bytes": 8457
+        },
+        "json": {
+          "sha256": "ec2f489613ca37da28e10bd664bed7f06b3cd6ef23a4d9f14ce7caeca8602e23",
+          "bytes": 20349
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S009_92",
+      "source_sha256": "006b0e04ebd4d958d489e682096ab54521053161e2a94a42e4e785f9709e13ac",
+      "asr_text": "毎日吐く習慣がある。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000035.wav",
+        "text": "毎日吐く習慣がある。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 2.08,
+            "text": "毎日吐く習慣がある。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.4,
+            "text": "毎"
+          },
+          {
+            "start": 0.4,
+            "end": 0.72,
+            "text": "日吐"
+          },
+          {
+            "start": 0.88,
+            "end": 1.2,
+            "text": "く"
+          },
+          {
+            "start": 1.28,
+            "end": 1.84,
+            "text": "習慣"
+          },
+          {
+            "start": 1.84,
+            "end": 2.08,
+            "text": "がある。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.4,
+          "text": "毎",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "text": "日吐",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.88,
+          "end": 1.2,
+          "text": "く",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.28,
+          "end": 1.84,
+          "text": "習慣",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "text": "がある。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "847d60d958a5e6656697669b34362e63c602a3af18e4ac79dfc08769f53ecb49",
+          "bytes": 646
+        },
+        "otio": {
+          "sha256": "dbec8c7601aab365ff046730a106cc14440ebf00ecc3634e4c3a4cc00e6d197d",
+          "bytes": 8471
+        },
+        "json": {
+          "sha256": "1b00d772d3dcd75b224c66ee027b774cb72513c1b7b78e65eef80fa58499a483",
+          "bytes": 20402
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S010_31",
+      "source_sha256": "7d04f1dc3c17360d4ca22dca3d7d90fcd02e3989827a8290fbde8076ecd65afa",
+      "asr_text": "買えるはずだ。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000036.wav",
+        "text": "買えるはずだ。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.08,
+            "end": 1.04,
+            "text": "買えるはずだ。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.08,
+            "end": 0.48,
+            "text": "買"
+          },
+          {
+            "start": 0.48,
+            "end": 0.56,
+            "text": "える"
+          },
+          {
+            "start": 0.56,
+            "end": 0.71,
+            "text": "は"
+          },
+          {
+            "start": 0.71,
+            "end": 0.8,
+            "text": "ず"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "だ。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.08,
+          "end": 0.48,
+          "text": "買",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "える",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.56,
+          "end": 0.71,
+          "text": "は",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.71,
+          "end": 0.8,
+          "text": "ず",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "だ。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "c2bc03d6bf8cc1e8a67e8a6578a037a8e8c4c101aa22bb937301e3481038fa9e",
+          "bytes": 637
+        },
+        "otio": {
+          "sha256": "714ef20740c6b0750e4e769042c71d7c554c6668e1ed9b1386eb67161bccb88c",
+          "bytes": 8450
+        },
+        "json": {
+          "sha256": "3d88b2c255e3513e6a4aa5f75a1fb4a126ffded7ae39b17ffdfc82d0e3066211",
+          "bytes": 20300
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S010_32",
+      "source_sha256": "43c9fc3f2deb9f9d43bddc6f82b06bbe1af5abdd7e3827a609ac22cf4dc3508e",
+      "asr_text": "帰るはずだ。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000037.wav",
+        "text": "帰るはずだ。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 0.96,
+            "text": "帰るはずだ。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.48,
+            "text": "帰"
+          },
+          {
+            "start": 0.48,
+            "end": 0.64,
+            "text": "る"
+          },
+          {
+            "start": 0.64,
+            "end": 0.72,
+            "text": "は"
+          },
+          {
+            "start": 0.72,
+            "end": 0.8,
+            "text": "ず"
+          },
+          {
+            "start": 0.8,
+            "end": 0.96,
+            "text": "だ。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "帰",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "る",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "は",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "ず",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 0.96,
+          "text": "だ。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "74883ff8af4951600770cf352dce4371dc6a09b8398f6c441ae664752258de26",
+          "bytes": 633
+        },
+        "otio": {
+          "sha256": "9fbb6a9ab4aa0f25e8958e4512c0c9f4e055e8009c7b9f5e57425a463b33818d",
+          "bytes": 8474
+        },
+        "json": {
+          "sha256": "b225391b9da5cecd4f8cf30aee6b5cb8cfe0a3e03339455aa858e2007c749317",
+          "bytes": 20264
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S010_49",
+      "source_sha256": "66cd414c1267084b1b0fca5000c639d768a6bd9975ab1ebb6a0ef9112b5e6405",
+      "asr_text": "尾の飴が好きです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000038.wav",
+        "text": "尾の飴が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.16,
+            "end": 1.36,
+            "text": "尾の飴が好きです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.16,
+            "end": 0.24,
+            "text": "尾"
+          },
+          {
+            "start": 0.24,
+            "end": 0.4,
+            "text": "の飴"
+          },
+          {
+            "start": 0.64,
+            "end": 0.72,
+            "text": "が"
+          },
+          {
+            "start": 0.72,
+            "end": 0.8,
+            "text": "好"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "き"
+          },
+          {
+            "start": 1.04,
+            "end": 1.36,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.16,
+          "end": 0.24,
+          "text": "尾",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.24,
+          "end": 0.4,
+          "text": "の飴",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.64,
+          "end": 0.72,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "好",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "き",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.36,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "078774992d1583f965397776a12ee11efb6885e53cd598429ef07c4c8d287a36",
+          "bytes": 642
+        },
+        "otio": {
+          "sha256": "fa5d005a63f83b7b248a9f0013b988a28c26b53a7ca588c27278d441fa4dd776",
+          "bytes": 8472
+        },
+        "json": {
+          "sha256": "907362d18ae8445f40f98292a6fa20b4f8420d6fe19f0429b12208298b782872",
+          "bytes": 21682
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    },
+    {
+      "id": "JP_S010_50",
+      "source_sha256": "14a774331e5ead83ee94b7d592da13ffd715ddc49c20101c5242bf5167d7f74b",
+      "asr_text": "この雨が好きです。",
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-yi9ocj8k/asr-input/q000039.wav",
+        "text": "この雨が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ],
+        "segments": [
+          {
+            "start": 0.24,
+            "end": 1.36,
+            "text": "この雨が好きです。"
+          }
+        ],
+        "tokens": [
+          {
+            "start": 0.24,
+            "end": 0.48,
+            "text": "この"
+          },
+          {
+            "start": 0.48,
+            "end": 0.72,
+            "text": "雨"
+          },
+          {
+            "start": 0.72,
+            "end": 0.8,
+            "text": "が"
+          },
+          {
+            "start": 0.8,
+            "end": 1.04,
+            "text": "好"
+          },
+          {
+            "start": 1.04,
+            "end": 1.12,
+            "text": "き"
+          },
+          {
+            "start": 1.12,
+            "end": 1.36,
+            "text": "です。"
+          }
+        ]
+      },
+      "export_units": [
+        {
+          "start": 0.24,
+          "end": 0.48,
+          "text": "この",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.48,
+          "end": 0.72,
+          "text": "雨",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.72,
+          "end": 0.8,
+          "text": "が",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "好",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.04,
+          "end": 1.12,
+          "text": "き",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        },
+        {
+          "start": 1.12,
+          "end": 1.36,
+          "text": "です。",
+          "speaker": null,
+          "granularity": "token",
+          "method": "native_interval",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": true
+        }
+      ],
+      "warnings": [
+        "speech.cpp Cohere intervals are native tokenizer-piece spans. Byte-fallback characters may share a neighboring token's interval and have no independent boundary; these are not character-level timestamps."
+      ],
+      "exports": {
+        "rpp": {
+          "sha256": "80d7541706af720cee313897da6e1f27d83fbfcc4e0fa6e4e74881dac546aeb9",
+          "bytes": 643
+        },
+        "otio": {
+          "sha256": "ec7a5b44903312336b3ed30f82c8752aef6cc1f62aa587c86a41a1fa456ccece",
+          "bytes": 8460
+        },
+        "json": {
+          "sha256": "320c291403a95bd8742125e2e0b813b988cab0420c294ebb0c30ad45874d4602",
+          "bytes": 21674
+        }
+      },
+      "asr_text_equal_previous_speech": true,
+      "token_values_equal_previous_speech": true
+    }
+  ]
+}

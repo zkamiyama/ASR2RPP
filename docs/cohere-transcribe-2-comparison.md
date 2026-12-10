@@ -1,5 +1,7 @@
 # Cohere Transcribe 2・Anime Whisperの発話内容と時刻の比較
 
+この文書は初回のaudio.cpp構成による比較と、その時点の運用判断を残した履歴です。現行のCohereはUTF-8前処理を修正したspeech.cpp経路を使います。[修正後の40音声の結果と再現手順](validation/cohere-transcribe-2-speech-provider-20261210/README.md)、[原因診断と採用判断](cohere-transcribe-2-timestamp-diagnosis.md#修正後のspeechcppでの実音声検証)を参照してください。以下の旧測定値は変更していません。
+
 ## 比較結果
 
 2026年12月10日（JST）に、公開の日本語40音声を3構成で実行した。**今回の本文CERはAnime Whisperの2構成が6.95%、Cohere Transcribe 2が7.85%だった。** Cohereは共通標本での開始時刻の平均誤差が小さかった一方、8音声で本文の一部に時刻が付かず、時刻付き書き出しが停止した。語に近い区間で編集する用途には今回40件すべてを書き出せたAnime Whisper＋Qwenを運用上の候補とする。アプリの既定ASRはAnime Whisperを維持している。

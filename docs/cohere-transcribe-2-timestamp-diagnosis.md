@@ -6,6 +6,8 @@
 
 元のASR精度、時刻精度、書き出し成功率の測定値は変更しない。8/40の停止は当時の実装で生じた結果として残す。今回特定した前処理の問題を含むため、この停止率だけでCohereモデル自体の時刻付け能力の限界を判断することはできない。
 
+その後、ASR2RPPの`cohere-transcribe-2`をspeech.cpp経路へ切り替え、UTF-8のbyte fallback前処理を修正した。同じ40音声の実行ではRPP・OTIO・JSONを各40件書き出し、以前に欠けた8文字・11出現すべてに独立したnative区間が付いた。[修正後の実音声検証](#修正後のspeechcppでの実音声検証)を追加し、旧構成の測定値は履歴として残す。Cohereのモデル選択肢は1項目で、現在の使い方は[Cohereの設定](cohere-transcribe-2.md)、既存PRの状況は[上流の修正状況](cohere-transcribe-2-upstream-fix.md)で説明する。
+
 ## 調査対象と検証範囲
 
 | 対象 | 固定したバージョン・コミット | 確認した範囲 |
@@ -56,11 +58,11 @@ audio.cppでは[alignment.cppの分割・ラベル生成](https://github.com/0xS
 
 全文の文字保持はNFKC、casefold、Unicodeの空白と句読点（カテゴリP）の除去後に比較した。公式前処理で文字が残るのは32/40件で、残らない8件のIDは元の書き出し失敗と完全に一致した。UTF-8の文字を完成させる診断処理では40/40件の文字が残った。公式前処理が残した文字列も、32件の完了出力と8件の保存済みnative出力の文字列に全40件で一致した。[全40件の結果](validation/cohere-transcribe-2-timestamp-diagnosis-20261210/all40-text-coverage.json)、[照合結果](validation/cohere-transcribe-2-timestamp-diagnosis-20261210/verification.json)
 
-## 修正方針と未確認の範囲
+## 初期診断での修正候補と検証範囲
 
 修正候補は連続するbyte tokenをUTF-8の1文字が完成するまでまとめ、完成した文字をCTCラベル化へ渡す方法である。診断用スクリプトではbyte token以外の分割は保ち、不完全なバイト列を検出した場合は停止する。
 
-この診断処理は製品への修正として適用していない。確認したのはCTCへ渡す文字列とラベルの回復までであり、音声へのCTC割当、開始・終了時刻の正しさ、全40件の書き出し成功は未確認である。実装へ組み込んだあと、同じ音声・採点方法でASR本文、時刻、書き出し失敗を再比較する必要がある。文字が時刻付きtokenの表示に残るだけでは、その文字に適切な時刻が付いたとは判断しない。
+この診断用スクリプトで確認したのはCTCへ渡す文字列とラベルの回復までであり、音声へのCTC割当や開始・終了時刻は評価していない。その後の製品用パッチと実音声の再評価は[後の節](#修正後のspeechcppでの実音声検証)に分けて記録する。文字が時刻付きtokenの表示に残るだけでは、その文字に適切な時刻が付いたとは判断しない。
 
 ## 後続の実装比較と採用判断
 
@@ -98,11 +100,40 @@ speech.cppの全文ASR文字列は以前のaudio.cppの出力と40件すべて�
 
 ### 採用判断とTOMLで変更できる範囲
 
-今回の40音声ではspeech.cppへ替えても欠落文字の独立した時刻は回復せず、対象語の境界取得率・誤差も改善しなかった。**Cohere用の実行providerは`audio_cpp`を維持する。** この追加調査による本体コードと[モデルTOML](../models/cohere-transcribe-2.toml)の変更は行わない。UTF-8 groupingを組み込んだ実装での音声検証は引き続き未実施である。
+今回の40音声ではspeech.cppへ替えても欠落文字の独立した時刻は回復せず、対象語の境界取得率・誤差も改善しなかった。この結果を受けた最初の判断はCohere用providerを`audio_cpp`に維持することだった。その調査時点では本体コードとモデルTOMLを変更していない。
 
-モデルTOMLでは登録済みprovider、対応するモデル重み、公開されたパラメータを選べる。現行の[provider定義](../asr2rpp/model_schema.py)に`speech_cpp`は登録されていないため、TOMLの名前だけを替えてspeech.cppを実行することはできない。speech.cppのCLI・C APIは既存のaudio.cpp経路とは呼出し方と結果形式が異なり、組み込む場合は実行・結果変換に加えて[ビルド](../tools/build_native.py)と[配布パッケージ](../tools/portable_runtime.py)への対応が必要になる。
+その後、speech.cppを使うというユーザーの指定に従い、`speech_cpp`を正式なproviderとして追加した。[cohere-transcribe-2.toml](../models/cohere-transcribe-2.toml)はspeech.cpp v0.15.0と対応するQ8 GGUFを使う。Cohereのモデル選択肢は1項目だけで、以前のaudio.cppの測定は履歴として残す。byte fallbackの文字をCTCラベル化の対象へ戻す修正も加え、修正後の音声時刻を次節で再評価した。
+
+モデルTOMLでは登録済みprovider、対応するモデル重み、公開されたパラメータを選べる。当初のアプリには`speech_cpp`が未登録だったため、TOMLの名前だけを替えてもspeech.cppを実行できなかった。今回の対応では[provider定義](../asr2rpp/model_schema.py)と[実行・結果変換](../asr2rpp/speech_cpp.py)、実行環境の検査、[ビルド](../tools/build_native.py)、[配布パッケージ](../tools/portable_runtime.py)を変更している。現在の`speech_cpp`経路が扱うfamilyは`cohere-transcribe`であり、別のモデル構造をTOMLだけで追加できるようになったわけではない。
 
 既存の`external_json` providerを使う場合も、[ASR2RPPのworker契約](../asr2rpp/worker_client.py)に合わせるwrapperが必要である。この契約は`--request`と`--output`でschema version 1の要求・結果を受け渡す。[今回の測定用スクリプト](validation/cohere-transcribe-2-speech-cpp-20261210/run_comparison.py)はnative出力を採点形式へ変換するためのもので、このworker wrapperは実装していない。
+
+未修正のv0.15.0では文頭の「箸」を隣の「が」の区間へ付けた出力があり、native区間を音声の切り出しに使うと文頭が欠ける可能性があった。Cohereのnative区間に依存せずQwenで整列したい場合は、CLIの`--timing alignment --vad-before-alignment`、またはGUIの「強制アライメント」と「アライメント前にVAD分割する」を選べる。すべてのQwen実行に必要な設定ではない。[設定ガイド](cohere-transcribe-2.md#vadqwenとの組み合わせ)
+
+## 修正後のspeech.cppでの実音声検証
+
+speech.cpp v0.15.0へ[ASR2RPPのパッチ](../native/patches/README.md)を適用し、同じ40音声をLinux CPU・8スレッド・`ja`・`verbatim`・native時刻で再実行した。ASR2RPPからRPP・OTIO・JSONを各40件書き出し、OTIOの読み戻し、JSONの形式、RPPのヘッダー・音声参照、native tokenの本文と時刻の保持を確認した。正解本文と正解時刻は推論へ渡していない。[実行・照合記録](validation/cohere-transcribe-2-speech-provider-20261210/patched40/verification.json)
+
+| 指標 | 未修正speech.cpp | パッチ適用後 |
+|---|---:|---:|
+| 正規化ASR CER（全40件） | 26/331＝7.85% | 26/331＝7.85% |
+| 以前に欠けた文字の独立した1文字区間 | 0/11出現 | 11/11出現 |
+| 対象語の両境界を取得 | 18/40 | 24/40 |
+| 対象語の両境界が100 ms以内 | 15/40 | 21/40 |
+| 最初の出力開始MAE（同じ文頭20件） | 86.22 ms | 24.17 ms |
+
+全文ASRは40件すべて未修正時と同じだった。全tokenの値が変わった8件は、以前に文字が欠けた8件と一致する。従来から両境界を取得できた18件では、個別の開始・終了時刻も変わらなかった。パッチ後に両境界を得た24件の開始MAEは31.62 ms、終了MAEは46.32 msである。旧18件の34.41／49.47 msとは母集団が増えているため、この平均の差を同じ標本の精度改善とは扱わない。[全5構成の採点](validation/cohere-transcribe-2-speech-provider-20261210/patched40/scores.json)
+
+| ID | 正解区間 | 未修正の表示token | 修正後の独立token |
+|---|---|---|---|
+| `JP_S006_08` | 箸：0.16–0.44秒 | 箸が：0.48–0.56秒 | 箸：0.16–0.48秒 |
+| `JP_S007_49` | 飴：0.47–0.67秒 | この飴：0.16–0.40秒 | 飴：0.40–0.64秒 |
+
+「箸」の後の「が」は0.48–0.56秒のままであり、返された区間を文字へ補間した値ではない。「飴」の開始には70 msの誤差が残る。独立した区間を得た11出現にはASRが誤認識した文字も含むため、11/11を認識正解率や人手境界との一致率へ読み替えない。[箸の全出力](validation/cohere-transcribe-2-speech-provider-20261210/patched40/JP_S006_08.export.json)、[飴の全出力](validation/cohere-transcribe-2-speech-provider-20261210/patched40/JP_S007_49.export.json)
+
+Anime Whisper＋Qwenと修正後Cohereの両方で対象語の両境界を得た共通16件では、開始MAEは41.50／27.69 ms、終了MAEは26.21／24.96 msだった。本文の正規化CERはAnimeの6.95%に対してCohereは7.85%のままである。これは短い自然読み上げ40音声での条件付き比較で、アニメ演技、雑音、長尺音声の一般的な順位は示さない。最初の出力開始は引き続きfirst reference word onsetとの比較であり、発話終端は評価していない。
+
+同じパッチ済み実行環境でVADとVAD後のQwenを各2音声で動かし、合計12個の出力を検証した。これは任意の経路の接続確認である。CohereのGPU推論とREAPERでの再生は未評価で、処理速度も比較していない。[保存資料と再現手順](validation/cohere-transcribe-2-speech-provider-20261210/README.md)
 
 ## 文字列検証の再現手順
 

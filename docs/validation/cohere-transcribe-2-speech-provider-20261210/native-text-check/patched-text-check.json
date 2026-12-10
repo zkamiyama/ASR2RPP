@@ -1,0 +1,23 @@
+{
+  "scope": "Real patched native text-check and GGUF metadata, no neural inference",
+  "command": [
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/cohere-transcribe-text-check",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf",
+    "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/text-cases.json"
+  ],
+  "returncode": 0,
+  "stdout": "75 texts, 475 words: tokens differ in 0, words in 0, spans out of order in 0\n",
+  "stderr": "",
+  "source_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+  "git_diff_files": [
+    "src/families/cohere-transcribe/words.cpp",
+    "src/families/cohere-transcribe/words.h"
+  ],
+  "git_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+  "binary_sha256": "afb683bf60acd8099bb9bd9b513403194821a5606fb20d25461a7e0fb77a575e",
+  "oracle_sha256": "69df182cb31e4589465cf943a2bf9a2e674b4cd723ab085cc06afe2064c45534",
+  "asr2rpp_patch": {
+    "file": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+    "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Two fixed example clips per optional timing mode; CPU integration and export contracts only, not corpus accuracy. Qwen uses the separate official audio.cpp v0.9.8 CPU binary.",
+  "summary": {
+    "vad_inputs": 2,
+    "qwen_after_vad_inputs": 2,
+    "successful_outputs_each_format": 4,
+    "rpp_otio_json_total": 12
+  },
+  "invocations": [
+    {
+      "mode": "patched-vad2",
+      "command": [
+        "/workspace/scratch/8e287b6aa164/investigation/speech-provider-env/bin/python",
+        "-m",
+        "asr2rpp.cli",
+        "run",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+        "--asr",
+        "cohere-transcribe-2",
+        "--asr-device",
+        "cpu",
+        "--threads",
+        "8",
+        "--timing",
+        "vad",
+        "--format",
+        "rpp,otio,json",
+        "--output-dir",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/patched-vad2"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "patched-qwen2",
+      "command": [
+        "/workspace/scratch/8e287b6aa164/investigation/speech-provider-env/bin/python",
+        "-m",
+        "asr2rpp.cli",
+        "run",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S006_08.wav",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/corpus/audio/JP_S007_49.wav",
+        "--asr",
+        "cohere-transcribe-2",
+        "--asr-device",
+        "cpu",
+        "--threads",
+        "8",
+        "--timing",
+        "alignment",
+        "--vad-before-alignment",
+        "--align",
+        "qwen-forced-aligner",
+        "--align-device",
+        "cpu",
+        "--align-exe",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-optional-prep/audio-v0.9.8-cpu/audiocpp_cli",
+        "--format",
+        "rpp,otio,json",
+        "--output-dir",
+        "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/patched-qwen2"
+      ],
+      "returncode": 0
+    }
+  ],
+  "records": [
+    {
+      "mode": "patched-vad2",
+      "id": "JP_S006_08",
+      "source_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "asr_text": "箸が長いです。",
+      "units": [
+        {
+          "start": 0.0,
+          "end": 1.34,
+          "text": "箸が長いです。",
+          "speaker": null,
+          "granularity": "segment",
+          "method": "vad_segment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        }
+      ],
+      "timestamp_source": "vad",
+      "runtime": {
+        "asr": {
+          "runtime": "speech_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+          "sha256": "42f6820d0a767da6414087700c1f6276a5711ff982f05cf9153fd8c6f24d1a05",
+          "build": {
+            "repository": "nyosegawa/speech.cpp",
+            "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+            "backend": "cpu",
+            "build_recipe_sha256": "051066fdf8ad7720e9f59ec302eb42f93cba2d7b0a5b848406e89b249d5b24f7",
+            "cuda_architectures": null,
+            "patches": [
+              {
+                "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+                "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+              }
+            ],
+            "upstream_modified": true,
+            "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+            "submodules": {
+              "ggml": "2e0321200c448d94b3528ff69e432125967a8430"
+            },
+            "cmake_target": "speech-cli",
+            "executable": "speech"
+          },
+          "requested_device": "cpu"
+        }
+      },
+      "models": {
+        "asr": {
+          "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+          "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+          "files": {
+            "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+              "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+              "size": 2294619296,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        }
+      },
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-ojfa5mn0/asr-batch/q000000/inputs/q000000r000000.wav",
+        "text": "箸が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ]
+      },
+      "exports": {
+        "json": {
+          "sha256": "9dc95a008914d03e9071174e7754c5d9576b849b40564e4d84b2512889f1ff96",
+          "bytes": 20030
+        },
+        "otio": {
+          "sha256": "88411ccd5f1c890e113f3d1c6d4a05849616a998d741113bcde5a959bbec95ea",
+          "bytes": 7548
+        },
+        "rpp": {
+          "sha256": "1a371d937a7ab36fe8fc803f458d730f520897aeafc1f381d143f8670c6984e1",
+          "bytes": 631
+        }
+      }
+    },
+    {
+      "mode": "patched-vad2",
+      "id": "JP_S007_49",
+      "source_sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df",
+      "asr_text": "この飴が好きです。",
+      "units": [
+        {
+          "start": 0.0,
+          "end": 1.48,
+          "text": "この飴が好きです。",
+          "speaker": null,
+          "granularity": "segment",
+          "method": "vad_segment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        }
+      ],
+      "timestamp_source": "vad",
+      "runtime": {
+        "asr": {
+          "runtime": "speech_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+          "sha256": "42f6820d0a767da6414087700c1f6276a5711ff982f05cf9153fd8c6f24d1a05",
+          "build": {
+            "repository": "nyosegawa/speech.cpp",
+            "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+            "backend": "cpu",
+            "build_recipe_sha256": "051066fdf8ad7720e9f59ec302eb42f93cba2d7b0a5b848406e89b249d5b24f7",
+            "cuda_architectures": null,
+            "patches": [
+              {
+                "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+                "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+              }
+            ],
+            "upstream_modified": true,
+            "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+            "submodules": {
+              "ggml": "2e0321200c448d94b3528ff69e432125967a8430"
+            },
+            "cmake_target": "speech-cli",
+            "executable": "speech"
+          },
+          "requested_device": "cpu"
+        }
+      },
+      "models": {
+        "asr": {
+          "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+          "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+          "files": {
+            "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+              "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+              "size": 2294619296,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        }
+      },
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-ojfa5mn0/asr-batch/q000001/inputs/q000001r000000.wav",
+        "text": "この飴が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ]
+      },
+      "exports": {
+        "json": {
+          "sha256": "b4179a58bb381c3d1806dc293278cf5fc6986e93fa35a4240ee8b70723f6b7a3",
+          "bytes": 20084
+        },
+        "otio": {
+          "sha256": "8ade998bbc2acd876587f372a0cf79baab355b8b0a5db1a74f937ff7a6095092",
+          "bytes": 7520
+        },
+        "rpp": {
+          "sha256": "f1a991ee63379936ee36d483e778e7984367a39c2b6d2cd0eb9f3b866d89c809",
+          "bytes": 637
+        }
+      }
+    },
+    {
+      "mode": "patched-qwen2",
+      "id": "JP_S006_08",
+      "source_sha256": "adf6a2af52a0a3bdfd22d421ed1b39f97c1ab7ce3f745c37c5fb3c526b091246",
+      "asr_text": "箸が長いです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "箸",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.48,
+          "end": 0.56,
+          "text": "が",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.56,
+          "end": 0.88,
+          "text": "長",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.96,
+          "end": 1.28,
+          "text": "いです",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        }
+      ],
+      "timestamp_source": "forced_alignment",
+      "runtime": {
+        "asr": {
+          "runtime": "speech_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+          "sha256": "42f6820d0a767da6414087700c1f6276a5711ff982f05cf9153fd8c6f24d1a05",
+          "build": {
+            "repository": "nyosegawa/speech.cpp",
+            "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+            "backend": "cpu",
+            "build_recipe_sha256": "051066fdf8ad7720e9f59ec302eb42f93cba2d7b0a5b848406e89b249d5b24f7",
+            "cuda_architectures": null,
+            "patches": [
+              {
+                "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+                "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+              }
+            ],
+            "upstream_modified": true,
+            "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+            "submodules": {
+              "ggml": "2e0321200c448d94b3528ff69e432125967a8430"
+            },
+            "cmake_target": "speech-cli",
+            "executable": "speech"
+          },
+          "requested_device": "cpu"
+        },
+        "align": {
+          "runtime": "audio_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/investigation/speech-optional-prep/audio-v0.9.8-cpu/audiocpp_cli",
+          "sha256": "98a825b7bb49e3737dbdbed6a75626e19280d1a571492fececbd434b995bf872",
+          "build": {},
+          "requested_device": "cpu"
+        }
+      },
+      "models": {
+        "asr": {
+          "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+          "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+          "files": {
+            "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+              "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+              "size": 2294619296,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        },
+        "align": {
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "revision": "83c5d96c03023ff5a7712570d057ce26c8769f98",
+          "files": {
+            "Qwen3-ForcedAligner-0.6B-GGUF/qwen3-forced-aligner-0.6b-q8_0.gguf": {
+              "sha256": "75209490b11cec2b0db749ca5f4ff92266f58efd30f7fd04d9eb2a3ac9cc929f",
+              "size": 1129966496,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        }
+      },
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-egcs45wq/asr-batch/q000000/inputs/q000000r000000.wav",
+        "text": "箸が長いです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ]
+      },
+      "exports": {
+        "json": {
+          "sha256": "be4fdf04e29f76061ef6a21fcbec6213cadb01b8eaf29395165fbbd298996e70",
+          "bytes": 25905
+        },
+        "otio": {
+          "sha256": "2410998e206093ca8402a83d344e88e5914c2ad0c1f9d1b6fb56753bdbd1ad8c",
+          "bytes": 8470
+        },
+        "rpp": {
+          "sha256": "6631b58d457fea8c63029cfb73207dc87aa89b4cf26ca8deb7df07682c2aa540",
+          "bytes": 634
+        }
+      }
+    },
+    {
+      "mode": "patched-qwen2",
+      "id": "JP_S007_49",
+      "source_sha256": "fa97559a99e8bf684d94a07138dce4672b80606e4acfaaee6d6d696eb7d1c0df",
+      "asr_text": "この飴が好きです。",
+      "units": [
+        {
+          "start": 0.16,
+          "end": 0.48,
+          "text": "この",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.48,
+          "end": 0.64,
+          "text": "飴",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.64,
+          "end": 0.8,
+          "text": "が",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "text": "好",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        },
+        {
+          "start": 1.04,
+          "end": 1.44,
+          "text": "きです",
+          "speaker": null,
+          "granularity": "word",
+          "method": "forced_alignment",
+          "owner_start": null,
+          "owner_end": null,
+          "joins_previous": null
+        }
+      ],
+      "timestamp_source": "forced_alignment",
+      "runtime": {
+        "asr": {
+          "runtime": "speech_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/ASR2RPP/engines/speech_cpp-cpu/speech",
+          "sha256": "42f6820d0a767da6414087700c1f6276a5711ff982f05cf9153fd8c6f24d1a05",
+          "build": {
+            "repository": "nyosegawa/speech.cpp",
+            "commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+            "backend": "cpu",
+            "build_recipe_sha256": "051066fdf8ad7720e9f59ec302eb42f93cba2d7b0a5b848406e89b249d5b24f7",
+            "cuda_architectures": null,
+            "patches": [
+              {
+                "path": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+                "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+              }
+            ],
+            "upstream_modified": true,
+            "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+            "submodules": {
+              "ggml": "2e0321200c448d94b3528ff69e432125967a8430"
+            },
+            "cmake_target": "speech-cli",
+            "executable": "speech"
+          },
+          "requested_device": "cpu"
+        },
+        "align": {
+          "runtime": "audio_cpp",
+          "binary": "/workspace/scratch/8e287b6aa164/investigation/speech-optional-prep/audio-v0.9.8-cpu/audiocpp_cli",
+          "sha256": "98a825b7bb49e3737dbdbed6a75626e19280d1a571492fececbd434b995bf872",
+          "build": {},
+          "requested_device": "cpu"
+        }
+      },
+      "models": {
+        "asr": {
+          "repo": "sakasegawa/cohere-transcribe-2.0-GGUF",
+          "revision": "2216e3e003943341daeebb0bdcd82cf9f749c188",
+          "files": {
+            "cohere-transcribe-2.1B-v2.0-Q8_0.gguf": {
+              "sha256": "1c4cd29d85424305b0f9b0b16b730a153e36fd0dd80f1e66a0f2f120c31caf7a",
+              "size": 2294619296,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        },
+        "align": {
+          "repo": "audio-cpp/audio.cpp-gguf",
+          "revision": "83c5d96c03023ff5a7712570d057ce26c8769f98",
+          "files": {
+            "Qwen3-ForcedAligner-0.6B-GGUF/qwen3-forced-aligner-0.6b-q8_0.gguf": {
+              "sha256": "75209490b11cec2b0db749ca5f4ff92266f58efd30f7fd04d9eb2a3ac9cc929f",
+              "size": 1129966496,
+              "retained": true
+            }
+          },
+          "verification": "sha256 (content rechecked at model resolution)"
+        }
+      },
+      "native": {
+        "file": "/workspace/scratch/8e287b6aa164/investigation/speech-provider-validation/home/cache/queue-egcs45wq/asr-batch/q000001/inputs/q000001r000000.wav",
+        "text": "この飴が好きです。",
+        "stop": "complete",
+        "languages": [
+          "ja"
+        ]
+      },
+      "exports": {
+        "json": {
+          "sha256": "9f84b5f3f37d60cd3a6156fa6337f88dda5a45575ffddd27063619a2a8fff75f",
+          "bytes": 26930
+        },
+        "otio": {
+          "sha256": "9cf2f152c76e1c5b83fab0303c570f5baa1deec4fdf1224067a82c6ab081fe67",
+          "bytes": 8442
+        },
+        "rpp": {
+          "sha256": "166a43c2fc15912b0401216116de0b92469a9a90f67d6fc73575d2ff3236a166",
+          "bytes": 640
+        }
+      }
+    }
+  ]
+}

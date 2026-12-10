@@ -1,0 +1,40 @@
+{
+  "scope": "Manual expected source byte ranges with real patched Words/GGUF metadata; no measured timestamps or neural inference",
+  "compile_command": [
+    "/usr/bin/c++",
+    "-std=c++17",
+    "-O2",
+    "-static-libstdc++",
+    "-static-libgcc",
+    "-I/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/src/families",
+    "-I/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/src/common",
+    "-I/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/ggml/include",
+    "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/check_source_offsets.cpp",
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/libcoheretranscribe.a",
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/libspeechcommon.a",
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/ggml/src/libggml.a",
+    "-ldl",
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/ggml/src/libggml-cpu.a",
+    "/workspace/scratch/8e287b6aa164/investigation/asr2rpp-speech-patched-build/speech_cpp/build-cpu/ggml/src/libggml-base.a",
+    "-lm",
+    "-o",
+    "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/check_source_offsets"
+  ],
+  "compile_stdout": "",
+  "compile_stderr": "",
+  "command": [
+    "/workspace/scratch/8e287b6aa164/research/cohere-upstream-fix/native-review/check_source_offsets",
+    "/workspace/scratch/8e287b6aa164/investigation/speech-runtime-v0.15.0/cohere-transcribe-2.1B-v2.0-Q8_0.gguf"
+  ],
+  "returncode": 0,
+  "stdout": "adjacent: 2 exact byte ranges\nrepeat: 2 exact byte ranges\nfour-byte: 3 exact byte ranges\nnfkc-three: 4 exact byte ranges\nnfkc-two: 4 exact byte ranges\nmixed-width: 3 exact byte ranges\npunctuation: 4 exact byte ranges\nlatin-expansion: 4 exact byte ranges\nsurrounded: 3 exact byte ranges\n9 cases, 29 exact source byte ranges passed\n",
+  "stderr": "",
+  "source_commit": "13bb86b506776965308efc64808303d2fdc37cb7",
+  "upstream_diff_sha256": "771885ad4ce67cc1a46d69eb529b4e0b1f5047d704105a23aaa14461e3664055",
+  "check_cpp_sha256": "48b99e4eaae8827e956df7c7a8b24608dc1560139b8e13873ceda8251ccdef2a",
+  "check_binary_sha256": "3d6cfa0b4a18ff5914154fc60d70c7ad01f30748e40b88fe7a877286dfb9ba16",
+  "asr2rpp_patch": {
+    "file": "native/patches/speech-cpp-cohere-byte-fallback.patch",
+    "sha256": "ffff11fdf244d57615a17f7ca5b0a8b24946f159c699b048073204979f49230a"
+  }
+}

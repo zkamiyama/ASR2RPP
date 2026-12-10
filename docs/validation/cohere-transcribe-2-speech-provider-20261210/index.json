@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "files": {
+    "JP_S006_08.export.json": {
+      "sha256": "504e5b6615a4b906ccea7361e362f1a2da63870b76079f578efddcfb92eefd32",
+      "bytes": 18982
+    },
+    "JP_S007_49.export.json": {
+      "sha256": "9d0f6c694728396cf41c7f9e3e5aa6c9ed8d8f60777d3246a57ef704412c484e",
+      "bytes": 20352
+    },
+    "README.md": {
+      "sha256": "b901fccf9d3b5647a6e8fc92c33e6372aa2674515408a06c7aaf2a8e3e10bf7e",
+      "bytes": 11051
+    },
+    "collect_provider_comparison.py": {
+      "sha256": "8d183014b96c7c40e5b6042c01189670eb9c0e5f19f6e84a3f21e1a506a58672",
+      "bytes": 8100
+    },
+    "environment.json": {
+      "sha256": "bd53a6bfd3cc2dab7cf11703ad47b28385d8b4b5f6c13be2b87d3ce8d76bf2be",
+      "bytes": 955
+    },
+    "native-text-check/check_source_offsets.cpp": {
+      "sha256": "48b99e4eaae8827e956df7c7a8b24608dc1560139b8e13873ceda8251ccdef2a",
+      "bytes": 2900
+    },
+    "native-text-check/generate_text_oracle.py": {
+      "sha256": "a00e5ae072472ed1c9f84be8ae8891811ebaf5038c4aee43ac3248320cc047a4",
+      "bytes": 8164
+    },
+    "native-text-check/patched-text-check.json": {
+      "sha256": "995adca1a883723d2846be6b129f0690516d0a0fad20d96589ac0c5d3943b4c8",
+      "bytes": 1200
+    },
+    "native-text-check/public-files.json": {
+      "sha256": "7f5e042f17c8c4c825caa675f8313f3216cfd005469df83e556deefa277a729f",
+      "bytes": 1539
+    },
+    "native-text-check/review-journal.jsonl": {
+      "sha256": "dc495d296cd196fd1d2a51447febdaabc3dc6900289c0cc3c94c0472a1f485bf",
+      "bytes": 4080
+    },
+    "native-text-check/source-offset-check.json": {
+      "sha256": "18b55e431a47c96e7eeb4b81d0a485311b2be94b56ad72e90868d34eccb5d52c",
+      "bytes": 2633
+    },
+    "native-text-check/synthetic-ctc-check.json": {
+      "sha256": "aab15fc54c4d09ba818426d6a1ce5e71f3ae3b830128d67fa038653df826c1fc",
+      "bytes": 116
+    },
+    "native-text-check/synthetic-ctc-provenance.json": {
+      "sha256": "7c19f272a0f355f0220f4fe83ffa3243c1089ae56b5ec34a05c2c73ebb3b344a",
+      "bytes": 2507
+    },
+    "native-text-check/text-cases.json": {
+      "sha256": "69df182cb31e4589465cf943a2bf9a2e674b4cd723ab085cc06afe2064c45534",
+      "bytes": 92734
+    },
+    "native-text-check/text-oracle-provenance.json": {
+      "sha256": "41c65e56c12a8f7033fc89aafad59592ff3d8446e68d3172914dd6cd56f3ea6a",
+      "bytes": 2680
+    },
+    "native-text-check/unpatched-text-check.json": {
+      "sha256": "46fb62b257de5fc66fb677443049572dfacf3df423b9e9723cc73dbc43ee9814",
+      "bytes": 1764
+    },
+    "native40-exports.json": {
+      "sha256": "2c81c29320fc1b9122a072cc6725a56ddce42457efeb846130e1086beccc00ae",
+      "bytes": 153884
+    },
+    "optional-smoke.json": {
+      "sha256": "cd43cf3ca8ee2f176dc93f426ffceeb0e08a036ab7865f6d163296e2ce9ddd0b",
+      "bytes": 18085
+    },
+    "patched40/JP_S006_08.export.json": {
+      "sha256": "1dfe8526d2b5935a636c4271781411c7ba02de58187f225c066f8cc968525912",
+      "bytes": 21971
+    },
+    "patched40/JP_S007_49.export.json": {
+      "sha256": "d222b3ddf7e1fcb08d926da903569527f0a31ab90c1d8bb8bbc64540fc7b8450",
+      "bytes": 23335
+    },
+    "patched40/invocation.json": {
+      "sha256": "788d549c1ac6ad920c54dd714533bffb965192195a432739ff82daf034cd0a1a",
+      "bytes": 7080
+    },
+    "patched40/native-app.log": {
+      "sha256": "3d056a922454c00d3630e083640378cfce98a85f28fbddb9a62f741f79192291",
+      "bytes": 19120
+    },
+    "patched40/predictions.json": {
+      "sha256": "5cd0113ca12c0abc31c70765d581ba2e10265bfb8be61da84e9aa45a14cfd176",
+      "bytes": 180430
+    },
+    "patched40/scores.json": {
+      "sha256": "61653ee77e279bad43c4c60b990c49e191e615ca938c06e799dbc110c482faf3",
+      "bytes": 939288
+    },
+    "patched40/verification.json": {
+      "sha256": "a892e6328a996b8f64f50df4108a30fda0e4590cabaf77f55865b9421a10741f",
+      "bytes": 224507
+    },
+    "probe_transformers_pr.py": {
+      "sha256": "db19b636b01c68887f9ae77395bda333222e69c35187c668383ed0d5c42b8dd0",
+      "bytes": 5248
+    },
+    "transformers-pr51946-text-probe.json": {
+      "sha256": "7db91477a583c95f4cc46055396b70411e3028b518d51796add4203f8ed3f71b",
+      "bytes": 39122
+    }
+  },
+  "scope": "Saved evidence, scripts and reports; audio and model weights are obtained from their separately pinned sources."
+}

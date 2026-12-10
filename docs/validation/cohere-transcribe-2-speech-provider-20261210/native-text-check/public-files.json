@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "purpose": "Public-safe native preprocessing regression evidence; source implementation and tokenizer JSON are fetched separately by fixed commit/revision, never vendored here.",
+  "files": {
+    "generate_text_oracle.py": {
+      "sha256": "a00e5ae072472ed1c9f84be8ae8891811ebaf5038c4aee43ac3248320cc047a4",
+      "bytes": 8164
+    },
+    "text-cases.json": {
+      "sha256": "69df182cb31e4589465cf943a2bf9a2e674b4cd723ab085cc06afe2064c45534",
+      "bytes": 92734
+    },
+    "text-oracle-provenance.json": {
+      "sha256": "41c65e56c12a8f7033fc89aafad59592ff3d8446e68d3172914dd6cd56f3ea6a",
+      "bytes": 2680
+    },
+    "unpatched-text-check.json": {
+      "sha256": "46fb62b257de5fc66fb677443049572dfacf3df423b9e9723cc73dbc43ee9814",
+      "bytes": 1764
+    },
+    "patched-text-check.json": {
+      "sha256": "995adca1a883723d2846be6b129f0690516d0a0fad20d96589ac0c5d3943b4c8",
+      "bytes": 1200
+    },
+    "check_source_offsets.cpp": {
+      "sha256": "48b99e4eaae8827e956df7c7a8b24608dc1560139b8e13873ceda8251ccdef2a",
+      "bytes": 2900
+    },
+    "source-offset-check.json": {
+      "sha256": "18b55e431a47c96e7eeb4b81d0a485311b2be94b56ad72e90868d34eccb5d52c",
+      "bytes": 2633
+    },
+    "review-journal.jsonl": {
+      "sha256": "dc495d296cd196fd1d2a51447febdaabc3dc6900289c0cc3c94c0472a1f485bf",
+      "bytes": 4080
+    }
+  },
+  "excluded": [
+    "check_source_offsets executable",
+    "third-party source implementations",
+    "full tokenizer JSON",
+    "model GGUF",
+    "audio files"
+  ]
+}
