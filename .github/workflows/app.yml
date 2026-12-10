@@ -2,7 +2,8 @@ name: ASR2RPP application
 on:
   push:
     branches: [main, feat/provider-timing-runtime, feat/queue-gui, feat/vad-region-timestamps, feat/pipeline-performance, fix/restart-catalog]
-    paths: ['asr2rpp/**', 'native/**', 'rpp_writer.py', 'models/**', 'assets/**', 'tests/**', 'tools/**', 'THIRD_PARTY.md', 'README.md', 'README.ja.md', '.gitattributes', 'docs/**', '*.py', 'pyproject.toml', '.github/workflows/app.yml', 'ci-trigger.txt']
+    # Release evidence describes an existing build and does not need a new one.
+    paths: ['asr2rpp/**', 'native/**', 'rpp_writer.py', 'models/**', 'assets/**', 'tests/**', 'tools/**', 'THIRD_PARTY.md', 'README.md', 'README.ja.md', '.gitattributes', 'docs/**', '*.py', 'pyproject.toml', '.github/workflows/app.yml', 'ci-trigger.txt', '!docs/validation/ci-*.json']
   pull_request:
   workflow_dispatch:
 permissions:

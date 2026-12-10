@@ -7,3 +7,4 @@ native/patches/*.patch text eol=lf whitespace=-blank-at-eol
 
 # Signed release evidence hashes must survive core.autocrlf Windows checkouts.
 docs/validation/windows-*.json text eol=lf
+docs/validation/ci-*.json text eol=lf

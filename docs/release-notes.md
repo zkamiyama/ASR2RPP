@@ -13,7 +13,7 @@
 
 [実測結果と再現手順](https://github.com/zkamiyama/ASR2RPP/tree/main/docs/validation/cohere-transcribe-2-speech-provider-20261210) · [原因と修正内容](https://github.com/zkamiyama/ASR2RPP/blob/main/docs/cohere-transcribe-2-timestamp-diagnosis.md) · [使い方](https://github.com/zkamiyama/ASR2RPP/blob/main/docs/cohere-transcribe-2.md)
 
-0.5.0の正式公開には、今回の配布ZIPを使ったWindows実機の全22モデル検証が必要です。上記の精度比較はその実機検証の代わりではありません。
+配布版はWindowsのCIテストとWindows・macOSの配布ジョブの成功を条件に、ZIPのcommit・バージョン・SHA-256を照合して公開します。Windows実機での全22モデル推論は必須にせず、CohereのGPU推論は未評価です。
 
 ### インストール
 

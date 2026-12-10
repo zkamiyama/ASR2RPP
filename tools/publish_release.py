@@ -1,7 +1,8 @@
-"""Publish only exact CI ZIPs approved by physical-Windows validation.
+"""Publish exact CI ZIPs with an approved, versioned validation record.
 
 This workflow is activated by release-ready.json, never by a successful build
-alone. Different existing assets and failed or source-only matrices are rejected.
+alone. Schema 3 accepts successful package CI; historical physical-Windows
+validation records retain their original schema 1/2 requirements.
 """
 from __future__ import annotations
 import hashlib
@@ -17,6 +18,7 @@ import zipfile
 
 REPOSITORY = 'zkamiyama/ASR2RPP'
 API = 'https://api.github.com/repos/' + REPOSITORY
+CI_REQUIRED_JOBS = {'test', 'windows', 'macos-arm64', 'linux-native'}
 
 
 class RedirectWithoutCredentials(urllib.request.HTTPRedirectHandler):
@@ -34,7 +36,7 @@ def sha(path):
 
 def approval_version(approval):
     schema = approval.get('schema_version')
-    if type(schema) is not int or schema not in (1, 2):
+    if type(schema) is not int or schema not in (1, 2, 3):
         raise ValueError('Invalid release approval schema')
     tag = approval.get('tag', '')
     if not isinstance(tag, str) or not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
@@ -42,16 +44,31 @@ def approval_version(approval):
     # Schema 1 is retained only for recovery of the already published release.
     # New versions cannot opt out of the versioned evidence/catalog contract.
     if schema == 1 and tag != 'v0.3.0':
-        raise ValueError('New releases require approval schema 2')
+        raise ValueError('New releases require approval schema 2 or 3')
     return tag[1:]
 
 
 def load_validation(approval, root=Path('.')):
     version = approval_version(approval)
-    evidence_path = root / 'docs' / 'validation' / ('windows-' + version + '.json')
+    prefix = 'ci-' if approval['schema_version'] == 3 else 'windows-'
+    evidence_path = root / 'docs' / 'validation' / (prefix + version + '.json')
     if sha(evidence_path) != approval.get('validation_sha256'):
         raise ValueError('Validation record changed after approval')
     return evidence_path, json.loads(evidence_path.read_text(encoding='utf-8'))
+
+
+def verify_catalog(approval, validation):
+    ids = approval.get('expected_model_ids')
+    if (not isinstance(ids, list) or not ids
+            or any(not isinstance(model_id, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', model_id) for model_id in ids)
+            or len(set(ids)) != len(ids)):
+        raise ValueError('Expected catalog IDs must be nonempty and unique')
+    hashes = validation.get('definition_hashes')
+    if not isinstance(hashes, dict) or set(hashes) != set(ids):
+        raise ValueError('Evidence must cover exactly the approved catalog IDs')
+    if any(not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)
+           for digest in hashes.values()):
+        raise ValueError('Missing model definition digest')
 
 
 def verify_approval(approval, validation):
@@ -70,6 +87,18 @@ def verify_approval(approval, validation):
         digest = package.get('sha256', '')
         if not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest):
             raise ValueError('Missing archive digest')
+    if approval['schema_version'] == 3:
+        if validation.get('passed') is not True or validation.get('validation_mode') != 'ci-package':
+            raise ValueError('Successful package CI evidence is required')
+        if validation.get('package_commit') != commit or validation.get('package_version') != version:
+            raise ValueError('CI evidence belongs to a different source or release version')
+        if validation.get('packages') != packages:
+            raise ValueError('CI evidence does not describe these exact packages')
+        if (validation.get('physical_hardware') is not False
+                or validation.get('full_catalog_inference') is not False):
+            raise ValueError('CI evidence must not claim physical or full-catalog inference validation')
+        verify_catalog(approval, validation)
+        return commit
     if validation.get('passed') is not True or validation.get('validation_mode') != 'frozen-package':
         raise ValueError('Physical Windows frozen-package validation is required')
     if validation.get('package_commit') != commit or validation.get('package_sha256') != packages['windows']['sha256']:
@@ -91,18 +120,39 @@ def verify_approval(approval, validation):
         if (validation.get('platform') != 'windows' or validation.get('physical_hardware') is not True
                 or not isinstance(validation.get('hardware'), str) or not validation['hardware'].strip()):
             raise ValueError('Explicit physical Windows hardware evidence is required')
-        ids = approval.get('expected_model_ids')
-        if (not isinstance(ids, list) or not ids
-                or any(not isinstance(model_id, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', model_id) for model_id in ids)
-                or len(set(ids)) != len(ids)):
-            raise ValueError('Expected catalog IDs must be nonempty and unique')
-        hashes = validation.get('definition_hashes')
-        if not isinstance(hashes, dict) or set(cases) != set(ids) or set(hashes) != set(ids):
+        verify_catalog(approval, validation)
+        if set(cases) != set(approval['expected_model_ids']):
             raise ValueError('Evidence must cover exactly the approved catalog IDs')
-        if any(not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)
-               for digest in hashes.values()):
-            raise ValueError('Missing model definition digest')
     return commit
+
+
+def verify_ci_artifact(approval, key, run, jobs, artifact):
+    """Check live GitHub provenance before downloading an approved archive."""
+    record = approval['packages'][key]
+    commit = approval['source_commit']
+    if run.get('head_sha') != commit:
+        raise ValueError('CI source commit mismatch')
+    required_job = 'windows' if key == 'windows' else 'macos-arm64'
+    if not any(j['name'] == required_job and j.get('conclusion') == 'success' for j in jobs):
+        raise ValueError('Platform CI job did not pass')
+    if artifact.get('expired') or artifact.get('workflow_run', {}).get('head_sha') != commit:
+        raise ValueError('Expired or mismatched artifact')
+    if approval['schema_version'] == 3:
+        if (run.get('id') != record['run_id'] or run.get('status') != 'completed'
+                or run.get('conclusion') != 'success'):
+            raise ValueError('The approved CI run must have completed successfully')
+        if (run.get('path') != '.github/workflows/app.yml'
+                or run.get('head_branch') != 'main'
+                or run.get('event') not in {'push', 'workflow_dispatch'}):
+            raise ValueError('Release CI must build main with the application workflow')
+        passed_jobs = {j['name'] for j in jobs if j.get('conclusion') == 'success'}
+        if not CI_REQUIRED_JOBS <= passed_jobs:
+            raise ValueError('All required application CI jobs must pass')
+        platform = 'Windows-x64' if key == 'windows' else 'macOS-arm64'
+        if (artifact.get('id') != record['artifact_id']
+                or artifact.get('workflow_run', {}).get('id') != record['run_id']
+                or artifact.get('name') != f'ASR2RPP-{platform}-{record["run_id"]}'):
+            raise ValueError('Artifact does not belong to the approved platform CI run')
 
 
 def main():
@@ -128,15 +178,9 @@ def main():
     files = []
     for key, record in approval['packages'].items():
         run = request(f'{API}/actions/runs/{record["run_id"]}')
-        if run.get('head_sha') != commit:
-            raise ValueError('CI source commit mismatch')
         jobs = request(f'{API}/actions/runs/{record["run_id"]}/jobs?per_page=100')['jobs']
-        required_job = 'windows' if key == 'windows' else 'macos-arm64'
-        if not any(j['name'] == required_job and j['conclusion'] == 'success' for j in jobs):
-            raise ValueError('Platform CI job did not pass')
         artifact = request(f'{API}/actions/artifacts/{record["artifact_id"]}')
-        if artifact.get('expired') or artifact['workflow_run']['head_sha'] != commit:
-            raise ValueError('Expired or mismatched artifact')
+        verify_ci_artifact(approval, key, run, jobs, artifact)
         name = 'ASR2RPP-Windows-x64.zip' if key == 'windows' else 'ASR2RPP-macOS-arm64.zip'
         wrapper = output/(key+'-artifact.zip')
         req = urllib.request.Request(artifact['archive_download_url'], headers={'Authorization': 'Bearer '+token})
@@ -169,7 +213,7 @@ def main():
                     raise ValueError('Unexpected font in package')
                 if any(p in lower for p in ('cublas','cudnn','cudart','ggml-cuda','ctranslate2.dll')):
                     raise ValueError('Forbidden GPU dependency in package')
-            if key == 'windows':
+            if key == 'windows' or approval['schema_version'] == 3:
                 hashes = {Path(n).stem: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()
                           if n.startswith(prefix+'/models/') and n.endswith('.toml')}
                 if hashes != validation['definition_hashes']:
@@ -177,7 +221,7 @@ def main():
         files.append(archive)
     checksum = output/'SHA256SUMS.txt'
     checksum.write_text(''.join(sha(f)+'  '+f.name+'\n' for f in files), encoding='utf-8')
-    evidence = output/'VALIDATION-Windows.json'
+    evidence = output/('VALIDATION-CI.json' if approval['schema_version'] == 3 else 'VALIDATION-Windows.json')
     shutil.copy2(evidence_path, evidence)
     files.extend([checksum, evidence])
     try:
